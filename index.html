@@ -505,7 +505,7 @@ body.hot-mode main{max-width:1440px}
 #hot-panel .ref td,#hot-panel .ref th{padding:4px 8px;border-bottom:1px solid #edf1f6;text-align:right}
 #hot-panel .ref td:first-child,#hot-panel .ref th:first-child{text-align:left}
 @media (max-width:1000px){#hot-panel .hk{grid-template-columns:1fr}#hot-panel .hk-side{position:static}}
-@media print{body.hot-mode .header,body.hot-mode .site-menu,body.hot-mode .menu-backdrop,#hot-panel .tools,#hot-panel .add,#hot-panel .palette,#hot-panel .fix{display:none!important}body.hot-mode main{padding:0;max-width:none}#hot-panel .hk{display:block}#hot-panel .hk-side{position:static}#hot-panel details>*{display:block}#hot-panel .card{break-inside:avoid-page;margin-bottom:10px}#hot-panel .scene .plume,#hot-panel .scene .sup{animation:none}#hot-panel .tscroll{overflow:visible}#hot-panel .steps{min-width:0;font-size:.75rem}#hot-panel .steps tr{break-inside:avoid}#hot-panel .card.ref,#hot-panel .card:has(.steps){break-inside:auto}}
+@media print{body.hot-mode .header,body.hot-mode .site-menu,body.hot-mode .menu-backdrop,#hot-panel .tools,#hot-panel .add,#hot-panel .palette,#hot-panel .linkbtn,#hot-panel .stepper button,#hot-panel .eq-edit .rm,#hot-panel .hk-noprint{display:none!important}#hot-panel{-webkit-print-color-adjust:exact;print-color-adjust:exact}#hot-panel .hk-cond{display:grid!important}body.hot-mode main{padding:0;max-width:none}#hot-panel .hk{display:flex;flex-direction:column;align-items:stretch;gap:0}#hot-panel .hk-main,#hot-panel .hk-side{display:contents}#hot-panel .hk-main>.card:nth-last-child(-n+2){order:2}#hot-panel .warns{margin-bottom:10px}#hot-panel details>*{display:block}#hot-panel .card{break-inside:avoid-page;margin-bottom:10px}#hot-panel .scene .plume,#hot-panel .scene .sup{animation:none}#hot-panel .tscroll{overflow:visible}#hot-panel .steps{min-width:0;font-size:.75rem}#hot-panel .steps tr{break-inside:avoid}#hot-panel #hk-check{break-inside:avoid}#hot-panel .steps tr.sec,#hot-panel .card h2,#hot-panel .card h3,#hot-panel details>summary{break-after:avoid}#hot-panel .card.ref,#hot-panel .card:has(.steps),#hot-panel .card:has(#hk-crit){break-inside:auto}#hot-panel #hk-crit fieldset{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -1708,7 +1708,7 @@ body.hot-mode main{max-width:1440px}
  <div class="card">
   <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px">
    <h2 style="margin:0">Зонты и оборудование</h2>
-   <span class="hint">Нажмите на оборудование, чтобы изменить мощность, размеры и тип</span>
+   <span class="hint hk-noprint">Нажмите на оборудование, чтобы изменить мощность, размеры и тип</span>
   </div>
   <div class="hoods" id="hk-hoods"></div>
  </div>
@@ -7897,7 +7897,7 @@ body.hot-mode main{max-width:1440px}
       return '<label title="' + esc(r[5]) + '">' + r[1] + (r[2] && r[2] !== "—" ? ", " + r[2] : "") + '<input data-p="' + k + '" ' + NUMIN + ' value="' + esc(dv(v)) + '"></label>';
     };
     h += '<div class="wide">Климат и помещение</div>' + P.filter((r) => r[4] === "c").map(field).join("");
-    h += '<div class="wide">Коэффициенты методики — наведите курсор, чтобы увидеть основание</div>' + P.filter((r) => r[4] === "k").map(field).join("");
+    h += '<div class="wide">Коэффициенты методики<span class="hk-noprint"> — наведите курсор, чтобы увидеть основание</span></div>' + P.filter((r) => r[4] === "k").map(field).join("");
     $("hk-cond").innerHTML = h;
   }
 
@@ -8036,7 +8036,8 @@ body.hot-mode main{max-width:1440px}
     el("path", { d: "M2 " + (yF - 46) + " L36 " + (yF - 46), stroke: "#6c8aa8", "stroke-width": 2.5, "stroke-dasharray": "5 5", fill: "none" }, svg);
     el("path", { d: "M30 " + (yF - 51) + " L38 " + (yF - 46) + " L30 " + (yF - 41), stroke: "#6c8aa8", "stroke-width": 2.5, fill: "none" }, svg);
     el("text", { x: 4, y: yF - 58, "font-size": 15, fill: "#4d6782", "font-weight": 600 }, svg, "Переток " + f(R.Lc, 0));
-    el("text", { x: 4, y: yF - 24, "font-size": 14, fill: "#7d8fa5" }, svg, f(R.p.tc, 0) + " °C");
+    // t перетока — сразу за стрелкой, внутри проёма: не касается стены и не залезает на оборудование (оно начинается от x = 144)
+    el("text", { x: 44, y: yF - 41, "font-size": 14, fill: "#627388" }, svg, f(R.p.tc, 0) + " °C");
     if (R.Lv > 1) {
       el("path", { d: "M920 " + (yC + 40) + " L920 " + (yC - 40), stroke: "#8a6d55", "stroke-width": 2.5, fill: "none", "stroke-dasharray": "5 4" }, svg);
       el("text", { x: 912, y: 22, "text-anchor": "end", "font-size": 15, fill: "#6d5643", "font-weight": 600 }, svg, "общеобменная ↑ " + f(R.Lv, 0));
@@ -8276,7 +8277,21 @@ body.hot-mode main{max-width:1440px}
     file.text().then((txt) => { var j = JSON.parse(txt), s = j && j.data; if (!s || !s.p || !Array.isArray(s.hoods) || !Array.isArray(s.eq)) throw 0; S = clean(s, j.format === FMT); uid = Math.max(1, ...S.hoods.map((h) => h.id), ...S.eq.map((x) => x.id)) + 1; rebuild(); })
       .catch(() => alert("Файл не похож на расчёт горячего цеха с этого сайта.")).finally(() => { e.target.value = ""; });
   });
-  $("hk-print").addEventListener("click", () => { $("hk-how").open = true; document.querySelectorAll("#hot-panel details").forEach((d) => { d.open = true; }); update(); window.print(); });
+  $("hk-print").addEventListener("click", () => window.print());
+  // Печать любым способом (кнопка, Ctrl+P, меню браузера): раскрыть «Как посчитано» и «Методику», после печати вернуть как было
+  var prOpen = null;
+  window.addEventListener("beforeprint", () => {
+    if ($("hot-panel").hidden) return;
+    var ds = Array.from(document.querySelectorAll("#hot-panel details"));
+    prOpen = ds.map((d) => d.open);
+    ds.forEach((d) => { d.open = true; });
+    update();
+  });
+  window.addEventListener("afterprint", () => {
+    if (!prOpen) return;
+    document.querySelectorAll("#hot-panel details").forEach((d, i) => { d.open = prOpen[i]; });
+    prOpen = null; update();
+  });
 
   var built = false;
   window.__hotRender = function () { if (!built) { built = true; ref(); rebuild(); } else update(); };
