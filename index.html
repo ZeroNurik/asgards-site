@@ -384,7 +384,7 @@ body.hot-mode main{max-width:1440px}
 #hot-panel .chip b{color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 #hot-panel .chip.on{background:#eaf3ff;border-color:#82afe7;color:#185da7}
 #hot-panel .hk-cond{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 14px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
-#hot-panel .hk-cond label{font-size:.75rem;color:var(--muted);display:block}
+#hot-panel .hk-cond label{font-size:.75rem;color:var(--muted);display:flex;flex-direction:column;justify-content:space-between}
 #hot-panel .hk-cond input,#hot-panel .hk-cond select{display:block;width:100%;margin-top:4px;border:1px solid #c9d4e1;border-radius:6px;padding:7px 8px;font-size:.875rem;color:var(--ink);background:#fff}
 #hot-panel .hk-cond .wide{grid-column:1/-1;font-size:.75rem;color:var(--muted);margin:4px 0 -2px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
 #hot-panel .scene{width:100%;height:auto;display:block;border-radius:10px}
@@ -419,7 +419,7 @@ body.hot-mode main{max-width:1440px}
 #hot-panel .stepper button{border:0;background:none;width:24px;height:26px;color:#185da7;font-size:1rem;padding:0}
 #hot-panel .stepper span{min-width:22px;text-align:center;font-size:.8125rem;font-weight:600}
 #hot-panel .eq-edit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:4px 10px 10px}
-#hot-panel .eq-edit label{font-size:.75rem;color:var(--muted)}
+#hot-panel .eq-edit label{font-size:.75rem;color:var(--muted);display:flex;flex-direction:column;justify-content:space-between}
 #hot-panel .eq-edit input,#hot-panel .eq-edit select{display:block;width:100%;margin-top:3px;border:1px solid #c9d4e1;border-radius:5px;padding:5px 6px;font-size:.8125rem;background:#fff;color:var(--ink)}
 #hot-panel .eq-edit .full{grid-column:1/-1}
 #hot-panel .eq-edit .calc{grid-column:1/-1;font-size:.75rem;color:var(--muted);background:#f3f6fa;border-radius:6px;padding:6px 8px;line-height:1.5}
@@ -436,6 +436,7 @@ body.hot-mode main{max-width:1440px}
 #hot-panel .warn{color:var(--hk-warn);background:var(--hk-warn-bg)}
 #hot-panel .hood-dim{display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;font-size:.75rem;color:var(--muted)}
 #hot-panel .hood-card.dims .hood-dim{display:grid}
+#hot-panel .hood-dim label{display:flex;flex-direction:column;justify-content:space-between}
 #hot-panel .hood-dim input{display:block;width:100%;margin-top:3px;border:1px solid #c9d4e1;border-radius:5px;padding:4px 5px;font-size:.78rem}
 #hot-panel .linkbtn{border:0;background:none;color:#185da7;font-size:.75rem;padding:0;text-decoration:underline;text-underline-offset:3px}
 /* правая колонка */
@@ -7642,7 +7643,10 @@ body.hot-mode main{max-width:1440px}
     ["qNar", "Наружный воздух на работающего", "м³/ч", 100, "k", AV + ", п. 11.2.4"]
   ];
 
-  var num = (v) => (v === "" || v === null || v === undefined) ? NaN : (typeof v === "number" ? v : parseFloat(String(v).replace(",", ".")));
+  var num = (v) => { if (typeof v === "number") return v; if (v === null || v === undefined) return NaN; var t = String(v).trim().replace(",", "."); return t === "" ? NaN : Number(t); };
+  // Число в поле ввода показывается с запятой, как в остальном тексте; читается и с запятой, и с точкой
+  var dv = (v) => (v === null || v === undefined) ? "" : String(v).replace(".", ",");
+  var NUMIN = 'type="text" inputmode="decimal" autocomplete="off" spellcheck="false"';
   var uid = 1;
   function mkEq(t, hood, over) {
     var T = TY[t];
@@ -7890,7 +7894,7 @@ body.hot-mode main{max-width:1440px}
     var h = "";
     var field = (r) => {
       var k = r[0], v = S.p[k];
-      return '<label title="' + esc(r[5]) + '">' + r[1] + (r[2] && r[2] !== "—" ? ", " + r[2] : "") + '<input data-p="' + k + '" type="number" step="any" inputmode="decimal" value="' + esc(v) + '"></label>';
+      return '<label title="' + esc(r[5]) + '">' + r[1] + (r[2] && r[2] !== "—" ? ", " + r[2] : "") + '<input data-p="' + k + '" ' + NUMIN + ' value="' + esc(dv(v)) + '"></label>';
     };
     h += '<div class="wide">Климат и помещение</div>' + P.filter((r) => r[4] === "c").map(field).join("");
     h += '<div class="wide">Коэффициенты методики — наведите курсор, чтобы увидеть основание</div>' + P.filter((r) => r[4] === "k").map(field).join("");
@@ -7915,7 +7919,7 @@ body.hot-mode main{max-width:1440px}
     var o = (list, v) => list.map((x) => { var val = Array.isArray(x) ? x[0] : x, t = Array.isArray(x) ? x[1] : x; return '<option value="' + esc(val) + '"' + (String(val) === String(v) ? " selected" : "") + ">" + esc(t) + "</option>"; }).join("");
     var cats = '<option value="">— выберите —</option>' + A1.map((a) => '<option value="' + esc(a[1]) + '"' + (a[1] === e.cat ? " selected" : "") + ">" + a[1] + " — " + a[2] + (a[3] ? " / " + a[3] : "") + "</option>").join("");
     var hoods = [[0, "без зонта"]].concat(S.hoods.map((h) => [h.id, h.name]));
-    var inp = (k, lab, cls) => '<label class="' + (cls || "") + '">' + lab + '<input data-e="' + e.id + '" data-k="' + k + '" ' + (k === "name" ? 'type="text"' : 'type="number" step="any" inputmode="decimal"') + ' value="' + esc(e[k]) + '"></label>';
+    var inp = (k, lab, cls) => '<label class="' + (cls || "") + '">' + lab + '<input data-e="' + e.id + '" data-k="' + k + '" ' + (k === "name" ? 'type="text" value="' + esc(e[k]) : NUMIN + ' value="' + esc(dv(e[k]))) + '"></label>';
     var sel = (k, lab, html, cls) => '<label class="' + (cls || "") + '">' + lab + '<select data-e="' + e.id + '" data-k="' + k + '">' + html + "</select></label>";
     return '<div class="eq-edit">' + inp("name", "Наименование", "full") +
       inp("QT", "Мощность 1 шт, кВт") + sel("fuel", "Энергия", o([["эл", "электричество"], ["газ", "газ"], ["тв", "уголь, дрова"]], e.fuel)) + sel("hood", "Зонт", o(hoods, e.hood)) +
@@ -7937,8 +7941,8 @@ body.hot-mode main{max-width:1440px}
         '<div class="hood-head"><input data-hz="' + z.id + '" data-k="name" value="' + esc(z.name) + '" aria-label="Название зонта"><span class="L" data-L="' + z.id + '"></span></div>' +
         '<div class="hood-sub"><span class="seg"><button type="button" data-type="стена" data-hz2="' + z.id + '" class="' + (z.type === "стена" ? "on" : "") + '">у стены</button><button type="button" data-type="остров" data-hz2="' + z.id + '" class="' + (z.type === "остров" ? "on" : "") + '">островной</button></span>' +
         '<span data-dim="' + z.id + '"></span><button type="button" class="linkbtn" data-dims="' + z.id + '">' + (z.auto ? "задать размеры" : "размеры авто") + "</button></div>" +
-        '<div class="hood-dim"><label>Длина, м<input data-hz="' + z.id + '" data-k="Lz" type="number" step="any" value="' + esc(z.Lz) + '"></label><label>Ширина, м<input data-hz="' + z.id + '" data-k="Bz" type="number" step="any" value="' + esc(z.Bz) + '"></label>' +
-        '<label>Низ, м<input data-hz="' + z.id + '" data-k="H" type="number" step="any" placeholder="' + esc(S.p.Hz) + '" value="' + esc(z.H) + '"></label><label>Паспорт, м³/ч<input data-hz="' + z.id + '" data-k="man" type="number" step="any" value="' + esc(z.man) + '"></label></div>' +
+        '<div class="hood-dim"><label>Длина, м<input data-hz="' + z.id + '" data-k="Lz" ' + NUMIN + ' value="' + esc(dv(z.Lz)) + '"></label><label>Ширина, м<input data-hz="' + z.id + '" data-k="Bz" ' + NUMIN + ' value="' + esc(dv(z.Bz)) + '"></label>' +
+        '<label>Низ, м<input data-hz="' + z.id + '" data-k="H" ' + NUMIN + ' placeholder="' + esc(dv(S.p.Hz)) + '" value="' + esc(dv(z.H)) + '"></label><label>Паспорт, м³/ч<input data-hz="' + z.id + '" data-k="man" ' + NUMIN + ' value="' + esc(dv(z.man)) + '"></label></div>' +
         '<label class="hood-sub" style="cursor:pointer"><input type="checkbox" data-doors="' + z.id + '"' + (z.doors ? " checked" : "") + "> у оборудования дверцы спереди (вылет ≥ 0,4 м)</label>" +
         '<div class="eqs">' + S.eq.filter((e) => e.hood === z.id).map((e) => eqLine({ e: e })).join("") + "</div>" +
         (UI.palette === z.id ? palette(z.id) : '<button type="button" class="add" data-pal="' + z.id + '">+ оборудование под этот зонт</button>') +
@@ -8190,7 +8194,7 @@ body.hot-mode main{max-width:1440px}
   // Критерии: радиокнопки с пунктами норм
   function buildCrit() {
     var rb = (name, val, cur, title, src, extra) => '<label class="opt' + (cur === val ? " on" : "") + '"><input type="radio" name="' + name + '" value="' + val + '"' + (cur === val ? " checked" : "") + '><span><b>' + title + "</b>" + (extra || "") + "<small>" + src + "</small></span></label>";
-    var own = (k) => ' <input type="number" step="any" inputmode="decimal" data-cr="' + k + '" value="' + esc(S.p[k]) + '" aria-label="Своё значение, °C"> °C';
+    var own = (k) => ' <input ' + NUMIN + ' data-cr="' + k + '" value="' + esc(dv(S.p[k])) + '" aria-label="Своё значение, °C"> °C';
     $("hk-crit").innerHTML =
       '<fieldset><legend>Допустимая температура в цехе</legend>' +
       rb("hk-crit", "sp", S.p.crit, "25 °C", "СП РК 3.02-121-2012, п. 4.4.4.6: «в горячем цехе - 25°С»") +
