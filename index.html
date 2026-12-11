@@ -506,6 +506,90 @@ body.hot-mode main{max-width:1440px}
 #hot-panel .ref td:first-child,#hot-panel .ref th:first-child{text-align:left}
 @media (max-width:1000px){#hot-panel .hk{grid-template-columns:1fr}#hot-panel .hk-side{position:static}}
 @media print{body.hot-mode .header,body.hot-mode .site-menu,body.hot-mode .menu-backdrop,#hot-panel .tools,#hot-panel .add,#hot-panel .palette,#hot-panel .linkbtn,#hot-panel .stepper button,#hot-panel .eq-edit .rm,#hot-panel .hk-noprint{display:none!important}#hot-panel{-webkit-print-color-adjust:exact;print-color-adjust:exact}#hot-panel .hk-cond{display:grid!important}body.hot-mode main{padding:0;max-width:none}#hot-panel .hk{display:flex;flex-direction:column;align-items:stretch;gap:0}#hot-panel .hk-main,#hot-panel .hk-side{display:contents}#hot-panel .hk-main>.card:nth-last-child(-n+2){order:2}#hot-panel .warns{margin-bottom:10px}#hot-panel details>*{display:block}#hot-panel .card{break-inside:avoid-page;margin-bottom:10px}#hot-panel .scene .plume,#hot-panel .scene .sup{animation:none}#hot-panel .tscroll{overflow:visible}#hot-panel .steps{min-width:0;font-size:.75rem}#hot-panel .steps tr{break-inside:avoid}#hot-panel #hk-check{break-inside:avoid}#hot-panel .steps tr.sec,#hot-panel .card h2,#hot-panel .card h3,#hot-panel details>summary{break-after:avoid}#hot-panel .card.ref,#hot-panel .card:has(.steps),#hot-panel .card:has(#hk-crit){break-inside:auto}#hot-panel #hk-crit fieldset{break-inside:avoid}}
+#pool-panel{--pk-ok:#1f7a4a;--pk-ok-bg:#e5f4ea;--pk-bad:#c0392b;--pk-bad-bg:#fbe9e6;--pk-warn:#8a5a00;--pk-warn-bg:#fff3d6;--pk-info:#185da7;--pk-info-bg:#eaf3ff}
+body.pool-mode main{max-width:1440px}
+#pool-panel .pk{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+#pool-panel .pk-main{display:flex;flex-direction:column;gap:18px;min-width:0}
+#pool-panel .pk-side{position:sticky;top:12px;display:flex;flex-direction:column;gap:14px}
+#pool-panel .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+#pool-panel .card h2{margin:0 0 12px;font-size:1rem}
+#pool-panel .hrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+#pool-panel .hrow h2{margin:0}
+#pool-panel input.obj{display:block;width:100%;border:0;border-bottom:1px dashed #c9d4e1;font-size:1.125rem;font-weight:600;color:var(--ink);padding:4px 2px;background:none}
+#pool-panel .lead{margin:10px 0 0;font-size:.8125rem;color:#394d65;line-height:1.5}
+#pool-panel .hint{font-size:.75rem;color:var(--muted);line-height:1.45}
+#pool-panel p.hint{margin:12px 0 0}
+#pool-panel .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px 14px}
+#pool-panel .grid label{font-size:.75rem;color:var(--muted);display:flex;flex-direction:column;justify-content:space-between;line-height:1.3}
+#pool-panel .grid .wide{grid-column:1/-1;font-size:.75rem;color:var(--muted);margin:4px 0 -2px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+#pool-panel input[data-k],#pool-panel .baths input,#pool-panel .baths select{display:block;width:100%;margin-top:4px;border:1px solid #c9d4e1;border-radius:6px;padding:7px 8px;font-size:.875rem;color:var(--ink);background:#fff;font-variant-numeric:tabular-nums}
+#pool-panel input.err,#pool-panel select.err{border-color:var(--pk-bad);background:var(--pk-bad-bg)}
+#pool-panel .grid .auto{font-size:.72rem;color:var(--muted);margin-top:3px}
+#pool-panel .baths{width:100%;min-width:600px;border-collapse:collapse;font-size:.8125rem;font-variant-numeric:tabular-nums}
+#pool-panel .baths th{font-size:.75rem;color:var(--muted);font-weight:600;text-align:left;padding:0 6px 4px;border-bottom:2px solid var(--line)}
+#pool-panel .baths td{padding:6px;border-bottom:1px solid #edf1f6;vertical-align:middle}
+#pool-panel .baths input,#pool-panel .baths select{margin-top:0}
+#pool-panel .baths td.r{text-align:right;white-space:nowrap;font-weight:600}
+#pool-panel .baths .rm{border:0;background:none;color:var(--pk-bad);font-size:1.1rem;padding:0 4px;line-height:1}
+#pool-panel .add{margin-top:10px;border:1px dashed #a9c3e3;border-radius:9px;background:#f7fbff;color:#185da7;padding:8px;font-size:.8125rem;width:100%}
+#pool-panel .add:hover{background:#eaf3ff}
+#pool-panel .per{width:100%;min-width:560px;border-collapse:collapse;font-size:.8125rem;font-variant-numeric:tabular-nums}
+#pool-panel .per th{font-size:.75rem;color:var(--muted);font-weight:600;padding:0 8px 4px;border-bottom:2px solid var(--line);text-align:right;vertical-align:bottom}
+#pool-panel .per td{padding:7px 8px;border-bottom:1px solid #edf1f6;text-align:right;white-space:nowrap}
+#pool-panel .per th:first-child,#pool-panel .per td:first-child{text-align:left;white-space:normal}
+#pool-panel .per tr.top td{background:#fffbea;font-weight:600}
+#pool-panel .per td small{display:block;font-weight:400;color:var(--muted);font-size:.72rem}
+#pool-panel .big{font-size:2.4rem;font-weight:700;letter-spacing:-.03em;color:var(--ink);line-height:1.1;font-variant-numeric:tabular-nums;margin-top:4px}
+#pool-panel .big small{font-size:1rem;font-weight:500;color:var(--muted)}
+#pool-panel .state{display:inline-block;margin-top:8px;font-size:.8125rem;font-weight:600;padding:5px 9px;border-radius:6px}
+#pool-panel .state:empty{display:none}
+#pool-panel .vtext{font-size:.8125rem;color:#394d65;line-height:1.5;margin-top:8px}
+#pool-panel .ok{color:var(--pk-ok);background:var(--pk-ok-bg)}
+#pool-panel .bad{color:var(--pk-bad);background:var(--pk-bad-bg)}
+#pool-panel .warn{color:var(--pk-warn);background:var(--pk-warn-bg)}
+#pool-panel .info{color:var(--pk-info);background:var(--pk-info-bg)}
+#pool-panel .crit fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+#pool-panel .crit .opt{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:9px;padding:8px 10px;cursor:pointer;font-size:.8125rem;color:#394d65;line-height:1.35}
+#pool-panel .crit .opt.on{border-color:#82afe7;background:#f3f8ff}
+#pool-panel .crit .opt input[type=radio]{margin:2px 0 0;accent-color:#1765c1;flex:none}
+#pool-panel .crit .opt b{color:var(--ink)}
+#pool-panel .crit .opt small{display:block;color:var(--muted);font-size:.75rem;line-height:1.4;margin-top:3px}
+#pool-panel .crit .opt .cur{display:block;font-weight:500;color:#185da7;font-size:.78rem;margin-top:3px}
+#pool-panel .crit .need{margin:8px 0 0;font-size:.78rem;padding:7px 10px;border-radius:7px;color:var(--pk-warn);background:var(--pk-warn-bg)}
+#pool-panel .crit .hint{margin:8px 0 0}
+#pool-panel .sum{width:100%;border-collapse:collapse;font-size:.8125rem;font-variant-numeric:tabular-nums}
+#pool-panel .sum td{padding:6px 0;border-bottom:1px solid #edf1f6;vertical-align:top;color:#394d65;line-height:1.35}
+#pool-panel .sum tr:last-child td{border-bottom:0}
+#pool-panel .sum td.v{text-align:right;white-space:nowrap;font-weight:600;color:var(--ink);padding-left:10px}
+#pool-panel .sum td small{display:block;color:var(--muted);font-size:.72rem}
+#pool-panel .sum tr.sub td{padding-top:12px;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+#pool-panel .warns{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+#pool-panel .warns:empty{display:none}
+#pool-panel .warns li{font-size:.78rem;padding:7px 10px;border-radius:7px;line-height:1.4}
+#pool-panel .tools{display:flex;flex-wrap:wrap;gap:6px}
+#pool-panel .tools button{flex:1 1 auto;border:1px solid var(--line);border-radius:6px;background:#fff;color:#185da7;padding:6px 10px;font-size:.8125rem;white-space:nowrap}
+#pool-panel .tools button:hover{background:#f0f6ff}
+#pool-panel details.how>summary{font-weight:600;font-size:.9375rem;padding:2px 0}
+#pool-panel .nw{white-space:nowrap}
+#pool-panel .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#pool-panel .steps{width:100%;min-width:640px;border-collapse:collapse;font-size:.8125rem;margin-top:12px;font-variant-numeric:tabular-nums}
+#pool-panel .steps th{padding:5px 6px;border-bottom:2px solid var(--line);font-size:.75rem;color:var(--muted);font-weight:600;vertical-align:bottom}
+#pool-panel .steps td{padding:5px 6px;border-bottom:1px solid #edf1f6;vertical-align:top}
+#pool-panel .steps tr:not(.sec)>td:first-child{color:var(--muted);text-align:right;width:1.8em}
+#pool-panel .steps td:nth-child(5){white-space:nowrap;color:#394d65;padding-left:4px}
+#pool-panel .steps td.f{font-family:Consolas,Menlo,monospace;font-size:.76rem;color:#394d65}
+#pool-panel .steps td.v{text-align:right;font-weight:600;white-space:nowrap}
+#pool-panel .steps td.s{color:var(--muted);font-size:.75rem}
+#pool-panel .steps tr.sec td{background:#edf2f8;font-weight:600}
+#pool-panel .steps tr.key td{background:#fffbea}
+#pool-panel .ref{font-size:.8rem;line-height:1.55;color:#394d65}
+#pool-panel .ref h3{margin:14px 0 4px;font-size:.875rem}
+#pool-panel .ref ul{margin:4px 0;padding-left:18px}
+#pool-panel .ref table{border-collapse:collapse;font-size:.8125rem;font-variant-numeric:tabular-nums}
+#pool-panel .ref td,#pool-panel .ref th{padding:4px 8px;border-bottom:1px solid #edf1f6;text-align:left}
+#pool-panel .ref td.n{text-align:right;white-space:nowrap}
+@media (max-width:1000px){#pool-panel .pk{grid-template-columns:1fr}#pool-panel .pk-side{position:static}}
+@media print{body.pool-mode .header,body.pool-mode .site-menu,body.pool-mode .menu-backdrop,#pool-panel .tools,#pool-panel .add,#pool-panel .rm,#pool-panel .pk-noprint{display:none!important}#pool-panel{-webkit-print-color-adjust:exact;print-color-adjust:exact}body.pool-mode main{padding:0;max-width:none}#pool-panel .pk{display:flex;flex-direction:column;align-items:stretch;gap:0}#pool-panel .pk-main,#pool-panel .pk-side{display:contents}#pool-panel .pk-side>*{order:1}#pool-panel .pk-main>.card:nth-last-child(-n+2){order:2}#pool-panel .warns{margin-bottom:10px}#pool-panel details>*{display:block}#pool-panel .card{break-inside:avoid-page;margin-bottom:10px;padding:12px 14px}#pool-panel .tscroll{overflow:visible}#pool-panel .baths,#pool-panel .per,#pool-panel .steps{min-width:0}#pool-panel .steps{font-size:.75rem}#pool-panel .steps tr{break-inside:avoid}#pool-panel .steps tr.sec,#pool-panel .card h2,#pool-panel details>summary{break-after:avoid}#pool-panel .card.ref,#pool-panel .card:has(.steps){break-inside:auto}#pool-panel .baths select{appearance:none;-webkit-appearance:none}}
 </style>
 </head>
 <body>
@@ -546,6 +630,7 @@ body.hot-mode main{max-width:1440px}
 </ul></div>
 <div class="menu-group"><h2>Методики расчёта</h2><ul>
 <li><a href="#hot-shop" data-go="calc-hot">Горячий цех<small>Ассимиляция теплоизбытков, Р НП АВОК 7.3-2007</small></a></li>
+<li><a href="#pool" data-go="calc-pool">Бассейн<small>Воздухообмен по испарению, Р НП АВОК 7.5-2020</small></a></li>
 </ul></div>
 </nav>
 
@@ -1761,6 +1846,69 @@ body.hot-mode main{max-width:1440px}
   <button type="button" id="hk-open">Открыть файл</button>
   <button type="button" id="hk-print">Печать</button>
   <input type="file" id="hk-file" accept=".json,application/json" hidden>
+ </div>
+</aside>
+</div>
+</section>
+<section id="pool-panel" aria-label="Бассейн: воздухообмен по испарению" hidden>
+<div class="pk">
+<div class="pk-main">
+ <div class="card">
+  <input class="obj" id="pk-obj" type="text" placeholder="Название объекта" aria-label="Объект">
+  <p class="lead">Расход наружного воздуха для зала с ванной по испарению с поверхности воды, Р НП АВОК 7.5-2020, раздел 6. Приток подбирается по самому влажному периоду и не меньше нормы на людей.</p>
+ </div>
+ <div class="card">
+  <h2>Зал и вода</h2>
+  <div class="grid" id="pk-zal"></div>
+ </div>
+ <div class="card">
+  <div class="hrow"><h2>Ванны</h2><span class="hint pk-noprint">β — коэффициент испарения по таблице 7 АВОК 7.5-2020</span></div>
+  <div class="tscroll"><table class="baths" id="pk-baths"></table></div>
+  <button type="button" class="add" id="pk-add">+ Добавить ванну</button>
+ </div>
+ <div class="card">
+  <h2>Люди</h2>
+  <div class="grid" id="pk-ppl"></div>
+ </div>
+ <div class="card">
+  <h2>Наружный воздух</h2>
+  <div class="grid out" id="pk-out"></div>
+  <p class="hint" id="pk-out-note"></p>
+ </div>
+ <div class="card">
+  <h2>Расход по периодам</h2>
+  <div class="tscroll"><table class="per" id="pk-per"></table></div>
+ </div>
+ <div class="card">
+  <details class="how" id="pk-how"><summary>Как посчитано — формулы и подстановка</summary><div class="tscroll"><table class="steps" id="pk-steps"></table></div></details>
+ </div>
+ <div class="card ref">
+  <details><summary style="font-weight:600;font-size:.9375rem">Методика и источники</summary><div id="pk-ref"></div></details>
+ </div>
+</div>
+<aside class="pk-side" aria-label="Результат">
+ <div class="card">
+  <div style="font-size:.8125rem;color:var(--muted)">Приток наружного воздуха</div>
+  <div class="big" id="pk-big"></div>
+  <span class="state" id="pk-state"></span>
+  <div class="vtext" id="pk-vtext"></div>
+ </div>
+ <div class="card crit">
+  <h2>Давление пара у воды p<sub>D.W</sub></h2>
+  <div id="pk-pdw"></div>
+ </div>
+ <div class="card">
+  <h2>Итоги</h2>
+  <table class="sum" id="pk-sum"></table>
+ </div>
+ <ul class="warns" id="pk-warns"></ul>
+ <div class="tools">
+  <button type="button" id="pk-example">Пример</button>
+  <button type="button" id="pk-clear">Очистить</button>
+  <button type="button" id="pk-save">Сохранить файл</button>
+  <button type="button" id="pk-open">Открыть файл</button>
+  <button type="button" id="pk-print">Печать</button>
+  <input type="file" id="pk-file" accept=".json,application/json" hidden>
  </div>
 </aside>
 </div>
@@ -4814,7 +4962,8 @@ body.hot-mode main{max-width:1440px}
     r3: ["Радиальные вентиляторы", "АВЗ RAD 300 / RAD 300-SE · подбор по сети и мощности двигателя", "Оцифровка каталога"],
     axt: ["Осевые вентиляторы", "АВЗ AXT · дымоудаление · рабочая точка по характеристике сети", "Оцифровка каталога"],
     axf: ["Осевые вентиляторы", "АВЗ AXF · магистральные · рабочая точка по характеристике сети", "Оцифровка каталога"],
-    hot: ["Горячий цех", "Ассимиляция теплоизбытков · Р НП АВОК 7.3-2007 · критерии СП РК 3.02-121-2012", "Расчёт по методике"]
+    hot: ["Горячий цех", "Ассимиляция теплоизбытков · Р НП АВОК 7.3-2007 · критерии СП РК 3.02-121-2012", "Расчёт по методике"],
+    pool: ["Бассейн", "Воздухообмен по испарению с зеркала воды · Р НП АВОК 7.5-2020 · СП РК 3.02-144-2022", "Расчёт по методике"]
   };
   var toggle = $("menu-toggle"), menu = $("site-menu"), backdrop = $("menu-backdrop");
   // Wide screens: duct layout fills the window from its top edge, so only the tables scroll.
@@ -4857,6 +5006,8 @@ body.hot-mode main{max-width:1440px}
     familyTabs.hidden = true;
     document.body.classList.remove("duct-mode");
     $("hot-panel").hidden = true;
+    $("pool-panel").hidden = true;
+    document.body.classList.remove("pool-mode");
     document.body.classList.remove("hot-mode");
     $("k1-panel").hidden = true;
     $("ktd-panel").hidden = true;
@@ -4878,6 +5029,8 @@ body.hot-mode main{max-width:1440px}
     familyTabs.hidden = true;
     document.body.classList.remove("duct-mode");
     $("hot-panel").hidden = true;
+    $("pool-panel").hidden = true;
+    document.body.classList.remove("pool-mode");
     document.body.classList.remove("hot-mode");
     $("ktd-panel").hidden = true;
     $("rad-panel").hidden = true;
@@ -4899,6 +5052,8 @@ body.hot-mode main{max-width:1440px}
     familyTabs.hidden = true;
     document.body.classList.remove("duct-mode");
     $("hot-panel").hidden = true;
+    $("pool-panel").hidden = true;
+    document.body.classList.remove("pool-mode");
     document.body.classList.remove("hot-mode");
     $("rad-panel").hidden = true;
     $("r3-panel").hidden = true;
@@ -4920,6 +5075,8 @@ body.hot-mode main{max-width:1440px}
     familyTabs.hidden = true;
     document.body.classList.remove("duct-mode");
     $("hot-panel").hidden = true;
+    $("pool-panel").hidden = true;
+    document.body.classList.remove("pool-mode");
     document.body.classList.remove("hot-mode");
     $("r3-panel").hidden = true;
     $("axt-panel").hidden = true;
@@ -4941,6 +5098,8 @@ body.hot-mode main{max-width:1440px}
     familyTabs.hidden = true;
     document.body.classList.remove("duct-mode");
     $("hot-panel").hidden = true;
+    $("pool-panel").hidden = true;
+    document.body.classList.remove("pool-mode");
     document.body.classList.remove("hot-mode");
     $("axt-panel").hidden = true;
     $("axf-panel").hidden = true;
@@ -4962,6 +5121,8 @@ body.hot-mode main{max-width:1440px}
     familyTabs.hidden = true;
     document.body.classList.remove("duct-mode");
     $("hot-panel").hidden = true;
+    $("pool-panel").hidden = true;
+    document.body.classList.remove("pool-mode");
     document.body.classList.remove("hot-mode");
     $("axf-panel").hidden = true;
     $("axt-panel").hidden = false;
@@ -4983,6 +5144,8 @@ body.hot-mode main{max-width:1440px}
     familyTabs.hidden = true;
     document.body.classList.remove("duct-mode");
     $("hot-panel").hidden = true;
+    $("pool-panel").hidden = true;
+    document.body.classList.remove("pool-mode");
     document.body.classList.remove("hot-mode");
     $("axf-panel").hidden = false;
     setHead("axf");
@@ -5003,6 +5166,8 @@ body.hot-mode main{max-width:1440px}
     familyTabs.hidden = true;
     document.body.classList.remove("duct-mode");
     $("hot-panel").hidden = true;
+    $("pool-panel").hidden = true;
+    document.body.classList.remove("pool-mode");
     document.body.classList.remove("hot-mode");
     $("fan-panel").hidden = false;
     setHead("fan");
@@ -5023,6 +5188,8 @@ body.hot-mode main{max-width:1440px}
     familyTabs.hidden = true;
     document.body.classList.remove("duct-mode");
     $("hot-panel").hidden = true;
+    $("pool-panel").hidden = true;
+    document.body.classList.remove("pool-mode");
     document.body.classList.remove("hot-mode");
     $("valve-panel").hidden = false;
     setHead("valve");
@@ -5043,6 +5210,8 @@ body.hot-mode main{max-width:1440px}
     familyTabs.hidden = true;
     document.body.classList.add("duct-mode");
     $("hot-panel").hidden = true;
+    $("pool-panel").hidden = true;
+    document.body.classList.remove("pool-mode");
     document.body.classList.remove("hot-mode");
     $("duct-panel").hidden = false;
     setHead("duct");
@@ -5065,6 +5234,8 @@ body.hot-mode main{max-width:1440px}
     familyTabs.hidden = false;
     document.body.classList.remove("duct-mode");
     $("hot-panel").hidden = true;
+    $("pool-panel").hidden = true;
+    document.body.classList.remove("pool-mode");
     document.body.classList.remove("hot-mode");
     setHead("grilles");
     if (tabId) $(tabId).click();
@@ -5076,10 +5247,24 @@ body.hot-mode main{max-width:1440px}
     familyTabs.hidden = true;
     document.body.classList.remove("duct-mode");
     document.body.classList.add("hot-mode");
+    $("pool-panel").hidden = true;
+    document.body.classList.remove("pool-mode");
     $("hot-panel").hidden = false;
     setHead("hot");
     markCurrent("calc-hot");
     if (window.__hotRender) window.__hotRender();
+  }
+  function showPool() {
+    grillePanels.forEach((id) => { $(id).hidden = true; });
+    ["duct-panel", "valve-panel", "fan-panel", "roof-panel", "k1-panel", "ktd-panel", "rad-panel", "r3-panel", "axt-panel", "axf-panel", "hot-panel"].forEach((id) => { $(id).hidden = true; });
+    familyTabs.hidden = true;
+    document.body.classList.remove("duct-mode");
+    document.body.classList.remove("hot-mode");
+    document.body.classList.add("pool-mode");
+    $("pool-panel").hidden = false;
+    setHead("pool");
+    markCurrent("calc-pool");
+    if (window.__poolRender) window.__poolRender();
   }
   function syncFromHash() {
     if (location.hash === "#duct-speed" || location.hash === "#duct-flow") showDuct(location.hash === "#duct-flow" ? "flow" : "speed");
@@ -5092,6 +5277,7 @@ body.hot-mode main{max-width:1440px}
     else if (location.hash === "#avz-axt") showAXT();
     else if (location.hash === "#avz-axf") showAXF();
     else if (location.hash === "#hot-shop") showHot();
+    else if (location.hash === "#pool") showPool();
     else if (location.hash === "#avz-rff" || location.hash === "#avz-rfs" || location.hash === "#avz-kv") showRoof(location.hash.slice(5));
     else showGrilles(null);
   }
@@ -5115,6 +5301,9 @@ body.hot-mode main{max-width:1440px}
     } else if (go === "calc-hot") {
       history.replaceState(null, "", "#hot-shop");
       showHot();
+    } else if (go === "calc-pool") {
+      history.replaceState(null, "", "#pool");
+      showPool();
     } else if (go === "fan-axf") {
       history.replaceState(null, "", "#avz-axf");
       showAXF();
@@ -8297,6 +8486,387 @@ body.hot-mode main{max-width:1440px}
   window.__hotRender = function () { if (!built) { built = true; ref(); rebuild(); } else update(); };
   window.__hotCalc = () => calc(S); window.__hotState = () => S; window.__hotSelfCheck = selfCheck;
   if (!$("hot-panel").hidden) window.__hotRender();
+})();
+</script>
+<script id="pool-calc">
+// Бассейн: воздухообмен по Р НП АВОК 7.5-2020, раздел 6. Чистый расчёт без страницы — его же проверяет tests/pool.test.mjs
+(function (g) {
+  var RD = 461.52, RA = 287.05, CP = 1.005;
+  // Таблица 7: коэффициент испарения β, м/ч
+  var BETA = [
+    ["priv", "Частный бассейн", 21],
+    ["deep", "Общественный, глубина более 1,35 м", 28],
+    ["shal", "Общественный, глубина менее 1,35 м", 40],
+    ["wave", "С волнообразованием", 50],
+    ["slide", "С водными горками", 50],
+    ["idle", "Нерабочее время, ванна открыта", 7],
+    ["cover", "Нерабочее время, ванна под укрытием", 0.7],
+    ["own", "Своё значение", null]
+  ];
+  // [ключ, подпись, единица, значение примера, группа]
+  var P = [
+    ["tR", "Температура воздуха в зале", "°C", 30, "zal"],
+    ["phi", "Относительная влажность в зале", "%", 60, "zal"],
+    ["tW", "Температура воды", "°C", 28, "zal"],
+    ["pB", "Барометрическое давление", "гПа", 967.7, "zal"],
+    ["Vz", "Объём зала", "м³", 4777.33, "zal"],
+    ["Lsw", "Наружный воздух на пловца", "м³/ч", 80, "ppl"],
+    ["Nsp", "Зрителей", "чел.", 0, "ppl"],
+    ["Lsp", "Наружный воздух на зрителя", "м³/ч", 20, "ppl"],
+    ["tT", "Тёплый период: температура", "°C", 28.6, "out"],
+    ["phT", "Тёплый период: относительная влажность", "%", 43, "out"],
+    ["tP", "Переходные условия: температура", "°C", 10, "out"],
+    ["IP", "Переходные условия: энтальпия", "кДж/кг", 26.5, "out"],
+    ["tX", "Холодный период: температура", "°C", -31.2, "out"],
+    ["phX", "Холодный период: относительная влажность", "%", 74, "out"],
+    ["EX", "Холодный период: давление насыщенного пара", "Па", 34, "out"],
+    ["kEx", "Вытяжка больше притока на", "%", 5, "bal"],
+    ["Vcl", "Расход по заданию (для сравнения)", "м³/ч", "", "bal"]
+  ];
+  var OPT = { Nsw: 1, Vcl: 1 };
+  var num = (v) => { if (typeof v === "number") return v; if (v === null || v === undefined) return NaN; var t = String(v).trim().replace(",", "."); return t === "" ? NaN : Number(t); };
+  // Формула (3): давление насыщенного пара над водой, Па; применима при 15 °C < t < 34 °C
+  var pSat = (t) => 0.07091714 * t * t * t - 0.36056428 * t * t + 73.85746228 * t + 437.2307;
+  // Формула (8): влагосодержание, г/кг сухого воздуха
+  var xOf = (pD, pB) => 0.622 * pD / (pB - pD) * 1000;
+  function defaults() { var p = { obj: "", Nsw: "" }; P.forEach((r) => { p[r[0]] = r[3]; }); return p; }
+  function example() {
+    return { pdw: "", p: Object.assign(defaults(), { obj: "Пример: зал с двумя ваннами" }), baths: [
+      { name: "Большая ванна", A: 275, bt: "deep", beta: "" },
+      { name: "Малая ванна", A: 25.39, bt: "shal", beta: "" }
+    ] };
+  }
+  function betaOf(b) { var r = BETA.find((x) => x[0] === b.bt); return !r || r[0] === "own" ? num(b.beta) : r[2]; }
+
+  // s = { pdw: "water" | "air" | "", p: {...}, baths: [{ name, A, bt, beta }] }
+  function calc(s, pdwOverride) {
+    var p = {}, bad = [], W = [], pdw = pdwOverride || s.pdw;
+    P.forEach((r) => { p[r[0]] = num(s.p[r[0]]); });
+    p.Nsw = num(s.p.Nsw);
+    var need = (k, ok) => { var v = p[k]; if (OPT[k] && (s.p[k] === "" || s.p[k] == null)) return; if (!(isFinite(v) && ok(v))) bad.push(k); };
+    var any = () => true, pos = (v) => v > 0, nn = (v) => v >= 0, pct = (v) => v > 0 && v <= 100;
+    need("tR", any); need("phi", pct); need("tW", any); need("pB", (v) => v >= 500 && v <= 1100); need("Vz", pos);
+    need("Lsw", nn); need("Nsp", (v) => nn(v) && Number.isInteger(v)); need("Lsp", nn);
+    need("tT", any); need("phT", pct); need("tP", any); need("IP", any); need("tX", any); need("phX", pct); need("EX", pos);
+    need("kEx", nn); need("Vcl", pos); need("Nsw", (v) => nn(v) && Number.isInteger(v));
+    var baths = s.baths.map((b, i) => {
+      var A = num(b.A), beta = betaOf(b), okA = isFinite(A) && A > 0, okB = isFinite(beta) && beta > 0;
+      if (!okA) bad.push("A" + i); if (!okB) bad.push("b" + i);
+      return { name: b.name, A: A, beta: beta, bt: b.bt };
+    });
+    if (!baths.length) W.push(["bad", "Нет ни одной ванны — добавьте ванну"]);
+    var Pa = p.pB * 100, R = { p: p, Pa: Pa, baths: baths, bad: bad, W: W, pdw: pdw };
+    R.ok = !bad.length && baths.length > 0;
+    if (bad.length) W.push(["bad", "Проверьте выделенные поля: там не число или значение вне допустимых пределов"]);
+    if (!R.ok) return R;
+
+    if (!(p.tR > 15 && p.tR < 34) || !(p.tW > 15 && p.tW < 34)) W.push(["warn", "Формула (3) применима при 15 °C < t < 34 °C, а температура воздуха или воды вне этих пределов"]);
+    if (!(p.tT > 15 && p.tT < 34)) W.push(["warn", "Тёплый период: формула (3) применима при 15 °C < t < 34 °C"]);
+    R.psW = pSat(p.tW); R.psR = pSat(p.tR);
+    R.pDL = p.phi / 100 * R.psR;
+    R.xDL = xOf(R.pDL, Pa);
+    R.T = (p.tR + p.tW) / 2 + 273.15;
+    R.rho = Pa / (RA * (p.tR + 273.15));
+    R.sumA = baths.reduce((a, b) => a + b.A, 0);
+    R.sumBA = baths.reduce((a, b) => a + b.beta * b.A, 0);
+    R.NswAuto = Math.floor(R.sumA / 5 + 1e-9);
+    R.Nsw = s.p.Nsw === "" || s.p.Nsw == null ? R.NswAuto : p.Nsw;
+    R.Vppl = R.Nsw * p.Lsw + p.Nsp * p.Lsp;
+    R.V4 = 4 * p.Vz; R.V15 = 15 * p.Vz;
+    // наружный воздух по периодам
+    R.pDAt = p.phT / 100 * pSat(p.tT); R.xT = xOf(R.pDAt, Pa);
+    R.xP = (p.IP - CP * p.tP) / (2500 + 1.8068 * p.tP) * 1000;
+    R.pDAx = p.phX / 100 * p.EX; R.xX = xOf(R.pDAx, Pa);
+    if (p.tW > p.tR) W.push(["warn", "Вода теплее воздуха. АВОК 7.5-2020 и СП РК 3.02-144-2022 (п. 10.1.5) исходят из воздуха теплее воды на 1–2 °C"]);
+    if (p.phi < 50 || p.phi > 65) W.push(["warn", "Влажность в зале вне 50–65 % — рекомендация СП РК 3.02-144-2022, п. 10.1.4"]);
+
+    R.has = pdw === "water" || pdw === "air";
+    if (!R.has) return R;
+    R.pDW = pdw === "water" ? R.psW : R.psR;
+    R.dp = R.pDW - R.pDL;
+    baths.forEach((b) => { b.M = b.beta / (RD * R.T) * R.dp * b.A; });
+    R.M = baths.reduce((a, b) => a + b.M, 0);
+    if (R.dp <= 0) W.push(["warn", "p_D.W не больше p_D.L: по формуле (1) испарения нет"]);
+    var per = (key, name, x) => {
+      var d = R.xDL - x, o = { key: key, name: name, x: x, dx: d };
+      if (d > 0) { o.G = R.M * 1000 / d; o.V = o.G / R.rho; }
+      else { o.G = o.V = NaN; o.dry = true; }
+      return o;
+    };
+    R.per = [per("t", "Тёплый период", R.xT), per("p", "Переходные условия", R.xP), per("x", "Холодный период", R.xX)];
+    R.per.forEach((o) => { if (o.dry) W.push(["bad", o.name + ": наружный воздух не суше воздуха в зале (" + o.x.toFixed(1).replace(".", ",") + " ≥ " + R.xDL.toFixed(1).replace(".", ",") + " г/кг), удалить влагу им нельзя"]); });
+    var cand = R.per.filter((o) => !o.dry).map((o) => [o.V, o.key]).concat([[R.Vppl, "ppl"]]);
+    R.dryFail = R.per.some((o) => o.dry);
+    var top = cand.reduce((a, c) => (c[0] > a[0] ? c : a), [-1, ""]);
+    R.Vsup = top[0]; R.by = top[1];
+    R.Vex = R.Vsup * (1 + p.kEx / 100);
+    R.n = R.Vsup / p.Vz;
+    var Vx = R.per[2].V;
+    R.VoutW = Math.max(isFinite(Vx) ? Vx : 0, R.Vppl);
+    R.Qw = R.VoutW * R.rho * CP * (p.tR - p.tX) / 3600;
+    // Сравнение: п. 6.4 для холодного и переходного периодов — x_D.A = 9 г/кг, x_D.L = 14,3 г/кг
+    R.p143 = 14.3 * Pa / (622 + 14.3);
+    R.Vavok = R.sumBA / (RD * R.T) * (R.pDW - R.p143) * 1000 / (14.3 - 9) / R.rho;
+    if (R.xT > 9) W.push(["info", "Тёплый период: наружный воздух влажнее 9 г/кг — по п. 6.4 расчёт ведут по климатическим данным, как здесь"]);
+    if (R.n < 4) W.push(["warn", "Кратность " + R.n.toFixed(1).replace(".", ",") + " 1/ч — меньше 4 по п. 5.9 АВОК 7.5-2020"]);
+    if (R.n > 15) W.push(["warn", "Кратность больше 15 1/ч по п. 5.9 АВОК 7.5-2020"]);
+    return R;
+  }
+  g.PoolCalc = { calc: calc, P: P, BETA: BETA, defaults: defaults, example: example, pSat: pSat, xOf: xOf, num: num, betaOf: betaOf };
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script>
+(function () {
+  // Раздел «Бассейн»: ввод, вывод, файл, печать. Расчёт — window.PoolCalc (блок pool-calc)
+  var $ = (id) => document.getElementById(id);
+  var PC = window.PoolCalc, KEY = "pool-v1", FMT = "pool-v1", AV = "Р НП АВОК 7.5-2020";
+  var NUMIN = 'type="text" inputmode="decimal" autocomplete="off" spellcheck="false"';
+  var dv = (v) => (v === null || v === undefined) ? "" : String(v).replace(".", ",");
+  var esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  var nfs = {};
+  function f(v, d) { if (typeof v !== "number" || !isFinite(v)) return "—"; if (!nfs[d]) nfs[d] = new Intl.NumberFormat("ru-RU", { minimumFractionDigits: d, maximumFractionDigits: d }); return nfs[d].format(v); }
+  var u = (v, d, unit) => f(v, d) + " " + unit;
+  var BYNAME = { t: "по тёплому периоду", p: "по переходным условиям", x: "по холодному периоду", ppl: "по норме на людей" };
+  var LAB = {}; PC.P.forEach((r) => { LAB[r[0]] = r; });
+  // Короткие подписи полей (полные — в PC.P)
+  var SHORT = { tT: "Температура", phT: "Относительная влажность", tP: "Температура", IP: "Удельная энтальпия", tX: "Температура", phX: "Относительная влажность", EX: "Давление насыщенного пара надо льдом при tн,х" };
+
+  // ---------- состояние ----------
+  function clean(s, fresh) {
+    var str = (v) => (v == null ? "" : typeof v === "number" || typeof v === "string" ? String(v) : "");
+    var p = PC.defaults(), src = s && typeof s.p === "object" && s.p ? s.p : {};
+    Object.keys(p).forEach((k) => { if (Object.prototype.hasOwnProperty.call(src, k)) p[k] = str(src[k]); });
+    var types = PC.BETA.map((b) => b[0]);
+    var baths = (Array.isArray(s && s.baths) ? s.baths : []).filter((b) => b && typeof b === "object").slice(0, 20).map((b) => ({
+      name: str(b.name).slice(0, 80), A: str(b.A), bt: types.includes(b.bt) ? b.bt : "own", beta: str(b.beta)
+    }));
+    // Выбор p_D.W считается сделанным только в данных этого формата; в чужом или старом файле он сбрасывается
+    var pdw = fresh && (s.pdw === "water" || s.pdw === "air") ? s.pdw : "";
+    return { pdw: pdw, p: p, baths: baths };
+  }
+  var S;
+  try { S = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { S = null; }
+  S = S && S.format === FMT && S.data ? clean(S.data, true) : clean(PC.example(), false);
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ format: FMT, data: S })); } catch (e) { /* без сохранения */ } }
+
+  // ---------- поля ----------
+  function field(k, extra) {
+    var r = LAB[k], lab = SHORT[k] || r[1];
+    return '<label>' + lab + ', ' + r[2] + '<input data-k="' + k + '" ' + NUMIN + ' value="' + esc(dv(S.p[k])) + '">' + (extra || "") + "</label>";
+  }
+  var wide = (t) => '<div class="wide">' + t + "</div>";
+  function buildFields() {
+    $("pk-obj").value = S.p.obj || "";
+    $("pk-zal").innerHTML = ["tR", "phi", "tW", "pB", "Vz"].map((k) => field(k)).join("") + wide("Вытяжка и сравнение") + field("kEx") + field("Vcl");
+    $("pk-ppl").innerHTML = '<label>Пловцов одновременно, чел.<input data-k="Nsw" ' + NUMIN + ' value="' + esc(dv(S.p.Nsw)) + '" placeholder=""><span class="auto" id="pk-nsw-auto"></span></label>' + field("Lsw") + field("Nsp") + field("Lsp");
+    $("pk-out").innerHTML = wide("Тёплый период") + field("tT") + field("phT") + wide("Переходные условия") + field("tP") + field("IP") + wide("Холодный период") + field("tX") + field("phX") + field("EX");
+    $("pk-out-note").innerHTML = "Пример — Астана: 28,6 °C (обеспеченность 0,98), 43 % (15 ч июля), 967,7 гПа (июль) — СП РК 2.04-01-2017*, табл. 3.2*; −31,2 °C (пятидневка 0,92), 74 % (15 ч января) — табл. 3.1*; 34 Па при −31 °C — СП РК 2.04-107-2022, табл. Щ.1; переходные 10 °C и 26,5 кДж/кг — СП РК 4.02-101-2012*, п. 5.3.3*. Для тёплого периода СП РК 4.02-101-2012*, п. 5.3.1* предписывает параметры А для вентиляции и Б для кондиционирования — какие брать, решает проектировщик.";
+    buildBaths();
+  }
+  function buildBaths() {
+    var opts = (sel) => PC.BETA.map((b) => '<option value="' + b[0] + '"' + (b[0] === sel ? " selected" : "") + ">" + esc(b[1]) + (b[2] != null ? " — " + dv(b[2]) : "") + "</option>").join("");
+    $("pk-baths").innerHTML = '<thead><tr><th>Ванна</th><th style="width:7em">Площадь зеркала, м²</th><th>Вид бассейна, β по табл. 7, м/ч</th><th style="width:6em">β, м/ч</th><th style="width:6.5em;text-align:right">Испарение, кг/ч</th><th></th></tr></thead><tbody>' +
+      S.baths.map((b, i) => '<tr><td><input data-b="' + i + '" data-f="name" type="text" value="' + esc(b.name) + '" aria-label="Название ванны"></td>' +
+        '<td><input data-b="' + i + '" data-f="A" ' + NUMIN + ' value="' + esc(dv(b.A)) + '" aria-label="Площадь зеркала, м²"></td>' +
+        '<td><select data-b="' + i + '" data-f="bt" aria-label="Вид бассейна">' + opts(b.bt) + "</select></td>" +
+        '<td>' + (b.bt === "own" ? '<input data-b="' + i + '" data-f="beta" ' + NUMIN + ' value="' + esc(dv(b.beta)) + '" aria-label="β, м/ч">' : '<span class="nw">' + dv(PC.betaOf(b)) + "</span>") + "</td>" +
+        '<td class="r" data-m="' + i + '"></td><td><button type="button" class="rm" data-rm="' + i + '" aria-label="Удалить ванну" title="Удалить ванну">×</button></td></tr>').join("") + "</tbody>";
+  }
+
+  // ---------- вывод ----------
+  function markErr(R) {
+    document.querySelectorAll("#pool-panel .err").forEach((n) => n.classList.remove("err"));
+    R.bad.forEach((k) => {
+      var m = /^([Ab])(\d+)$/.exec(k), n;
+      if (m) n = document.querySelector('#pool-panel [data-b="' + m[2] + '"][data-f="' + (m[1] === "A" ? "A" : "beta") + '"]') || document.querySelector('#pool-panel [data-b="' + m[2] + '"][data-f="bt"]');
+      else n = document.querySelector('#pool-panel [data-k="' + k + '"]');
+      if (n) n.classList.add("err");
+    });
+  }
+  function side(R) {
+    var st = $("pk-state");
+    st.className = "state";
+    if (!R.ok) { $("pk-big").textContent = "—"; st.textContent = "Проверьте исходные данные"; st.classList.add("bad"); $("pk-vtext").textContent = ""; }
+    else if (!R.has) { $("pk-big").textContent = "—"; st.textContent = "Выберите, как принять p_D.W"; st.classList.add("warn"); $("pk-vtext").textContent = "Без этого выбора расход не считается: варианты дают разный результат."; }
+    else if (R.dryFail) { $("pk-big").textContent = "—"; st.textContent = "Наружным воздухом влагу не удалить"; st.classList.add("bad"); $("pk-vtext").textContent = "В одном из периодов наружный воздух не суше воздуха в зале. Нужна осушка или другие параметры."; }
+    else {
+      $("pk-big").innerHTML = f(R.Vsup, 0) + " <small>м³/ч</small>";
+      st.textContent = "Определяет: " + BYNAME[R.by]; st.classList.add("ok");
+      $("pk-vtext").innerHTML = "Вытяжка " + u(R.Vex, 0, "м³/ч") + " (больше притока на " + f(R.p.kEx, 0) + " %). Кратность " + u(R.n, 2, "1/ч") + ".";
+    }
+    // выбор p_D.W: у каждого варианта — свой приток
+    var alt = { water: PC.calc(S, "water"), air: PC.calc(S, "air") };
+    var cur = (A) => A.ok && !A.dryFail ? "приток " + u(A.Vsup, 0, "м³/ч") + ", испарение " + u(A.M, 1, "кг/ч") : A.ok ? "наружным воздухом влагу не удалить" : "";
+    var o = (v, title, note) => '<label class="opt' + (S.pdw === v ? " on" : "") + '"><input type="radio" name="pk-pdw" value="' + v + '"' + (S.pdw === v ? " checked" : "") + "><span><b>" + title + "</b><small>" + note + '</small><span class="cur">' + cur(alt[v]) + "</span></span></label>";
+    $("pk-pdw").innerHTML = '<fieldset><legend class="hint" style="margin:0 0 6px">Пояснение к формуле (1) и примеры АВОК 7.5-2020 расходятся, поэтому вариант выбирает проектировщик.</legend>' +
+      o("water", "По температуре воды", "Как в примерах 6.1 и 6.2: p<sub>D.W</sub> по t воды (при 28 °C — 3 779 Па).") +
+      o("air", "По температуре воздуха", "По тексту пояснения к формуле (1): «при заданной температуре воздуха».") + "</fieldset>" +
+      (S.pdw ? "" : '<p class="need">Выберите вариант — без него итоги не считаются.</p>');
+    // итоги
+    var rows = [], row = (a, v, s) => rows.push("<tr><td>" + a + (s ? "<small>" + s + "</small>" : "") + '</td><td class="v">' + v + "</td></tr>");
+    var go = R.ok && R.has;
+    row("Испарение с зеркала воды", go ? u(R.M, 1, "кг/ч") : "—", "формула (1), сумма по ваннам");
+    row("Приток", go && !R.dryFail ? u(R.Vsup, 0, "м³/ч") : "—", go && !R.dryFail ? BYNAME[R.by] : "");
+    row("Вытяжка", go && !R.dryFail ? u(R.Vex, 0, "м³/ч") : "—", "п. 5.11: до 5 % больше притока; установку считают без дисбаланса");
+    row("Кратность", go && !R.dryFail ? u(R.n, 2, "1/ч") : "—", "п. 5.9: от 4 до 15 1/ч");
+    row("Наружный воздух зимой", go ? u(R.VoutW, 0, "м³/ч") : "—", "больший из холодного периода и нормы на людей");
+    row("Тепло на нагрев наружного воздуха зимой", go ? u(R.Qw, 1, "кВт") : "—", "только нагрев этого воздуха от tн,х до tв; без рециркуляции, теплопотерь зала и испарения");
+    rows.push('<tr class="sub"><td colspan="2">Для сравнения</td></tr>');
+    row("Кратность 4 1/ч", R.ok ? u(R.V4, 0, "м³/ч") : "—", "нижняя граница п. 5.9");
+    row("По п. 6.4: x<sub>D.A</sub> 9 г/кг, x<sub>D.L</sub> 14,3 г/кг", go ? u(R.Vavok, 0, "м³/ч") : "—", "упрощённо для холодного и переходного периодов");
+    if (R.ok && isFinite(R.p.Vcl)) row("По заданию", u(R.p.Vcl, 0, "м³/ч"), go && !R.dryFail ? "расчётный приток " + (R.Vsup >= R.p.Vcl ? "больше" : "меньше") + " на " + u(Math.abs(R.Vsup / R.p.Vcl - 1) * 100, 0, "%") : "");
+    $("pk-sum").innerHTML = rows.join("");
+    $("pk-warns").innerHTML = R.W.map((w) => '<li class="' + w[0] + '">' + esc(w[1]) + "</li>").join("");
+  }
+  function perTable(R) {
+    var go = R.ok && R.has, p = R.p, n0 = R.ok ? R.NswAuto : NaN;
+    $("pk-nsw-auto").textContent = R.ok ? "Пусто — по 5 м² зеркала на человека: " + n0 + " чел." : "";
+    $("pk-nsw-auto").parentNode.querySelector("input").placeholder = R.ok ? String(n0) : "";
+    S.baths.forEach((b, i) => { var c = document.querySelector('#pool-panel [data-m="' + i + '"]'); if (c) c.textContent = go && R.baths[i] ? f(R.baths[i].M, 1) : "—"; });
+    var head = '<thead><tr><th>Период</th><th>Наружный воздух</th><th>x<sub>D.A</sub>, г/кг</th><th>x<sub>D.L</sub> − x<sub>D.A</sub>, г/кг</th><th>G, кг/ч</th><th>L, м³/ч</th></tr></thead>';
+    if (!R.ok) { $("pk-per").innerHTML = head + '<tbody><tr><td colspan="6">Исправьте выделенные поля</td></tr></tbody>'; return; }
+    var cond = { t: f(p.tT, 1) + " °C, " + f(p.phT, 0) + " %", p: f(p.tP, 1) + " °C, " + f(p.IP, 1) + " кДж/кг", x: f(p.tX, 1) + " °C, " + f(p.phX, 0) + " %" };
+    var xs = { t: R.xT, p: R.xP, x: R.xX };
+    var body = ["t", "p", "x"].map((k, i) => {
+      var o = go ? R.per[i] : null;
+      return "<tr" + (go && R.by === k && !R.dryFail ? ' class="top"' : "") + "><td>" + ["Тёплый период", "Переходные условия", "Холодный период"][i] + "</td><td>" + cond[k] + "</td><td>" + f(xs[k], 2) + "</td><td>" + (go ? f(o.dx, 2) : "—") + "</td><td>" + (go ? (o.dry ? "не удалить" : f(o.G, 0)) : "—") + "</td><td>" + (go ? (o.dry ? "—" : f(o.V, 0)) : "—") + "</td></tr>";
+    }).join("");
+    body += "<tr" + (go && R.by === "ppl" && !R.dryFail ? ' class="top"' : "") + "><td>Норма на людей<small>п. 6.4: " + f(p.Lsw, 0) + " м³/ч на пловца, " + f(p.Lsp, 0) + " на зрителя</small></td><td>" + R.Nsw + " пловцов, " + f(p.Nsp, 0) + " зрителей</td><td></td><td></td><td></td><td>" + f(R.Vppl, 0) + "</td></tr>";
+    $("pk-per").innerHTML = head + "<tbody>" + body + "</tbody>";
+  }
+  function steps(R) {
+    if (!$("pk-how").open) return;
+    var rows = [], n = 0, p = R.p;
+    var sec = (t) => rows.push('<tr class="sec"><td colspan="6">' + t + "</td></tr>");
+    var st = (name, formula, subst, val, unit, src, key) => { n++; rows.push("<tr" + (key ? ' class="key"' : "") + "><td>" + n + "</td><td>" + name + '</td><td class="f">' + formula + (subst ? "<br>= " + subst : "") + '</td><td class="v">' + val + "</td><td>" + unit + '</td><td class="s">' + src + "</td></tr>"); };
+    var head = '<thead><tr><th style="text-align:right">№</th><th style="text-align:left">Величина</th><th style="text-align:left">Формула и подстановка</th><th style="text-align:right">Значение</th><th></th><th style="text-align:left">Основа</th></tr></thead>';
+    if (!R.ok) { $("pk-steps").innerHTML = head + '<tbody><tr><td colspan="6">Исправьте выделенные поля</td></tr></tbody>'; return; }
+    var poly = (t) => "0,07091714·" + f(t, 1) + "³ − 0,36056428·" + f(t, 1) + "² + 73,85746228·" + f(t, 1) + " + 437,2307";
+    sec("Испарение с зеркала воды");
+    st("p насыщенного пара при t воды", "p = 0,07091714·t³ − 0,36056428·t² + 73,85746228·t + 437,2307", poly(p.tW), f(R.psW, 1), "Па", "формула (3), 15 < t < 34 °C");
+    st("p насыщенного пара при t воздуха", "то же при tв", poly(p.tR), f(R.psR, 1), "Па", "формула (3)");
+    st("p<sub>D.W</sub>", "выбор проектировщика", "", R.has ? f(R.pDW, 1) : "не выбрано", R.has ? "Па" : "", R.has ? (R.pdw === "water" ? "по t воды, как в примерах 6.1, 6.2" : "по t воздуха, по пояснению к формуле (1)") : "");
+    st("p<sub>D.L</sub>", "p<sub>D.L</sub> = φ·p(tв) / 100", f(p.phi, 0) + "·" + f(R.psR, 1) + " / 100", f(R.pDL, 1), "Па", "формула (2)");
+    st("T", "T = (tв + tводы) / 2 + 273,15", "(" + f(p.tR, 1) + " + " + f(p.tW, 1) + ") / 2 + 273,15", f(R.T, 2), "К", "к формуле (1)");
+    if (R.has) {
+      R.baths.forEach((b) => st("M, " + esc(b.name || "ванна"), "M = β / (R<sub>D</sub>·T)·(p<sub>D.W</sub> − p<sub>D.L</sub>)·A", f(b.beta, 1) + " / (461,52·" + f(R.T, 2) + ")·(" + f(R.pDW, 1) + " − " + f(R.pDL, 1) + ")·" + f(b.A, 2), f(b.M, 2), "кг/ч", "формула (1), табл. 7"));
+      st("Испарение всего", "ΣM", "", f(R.M, 2), "кг/ч", "", true);
+    }
+    sec("Воздух в зале");
+    st("p<sub>B</sub>", "барометрическое давление", f(p.pB, 1) + " гПа·100", f(R.Pa, 0), "Па", "");
+    st("x<sub>D.L</sub>", "x = 0,622·p / (p<sub>B</sub> − p)·10³", "0,622·" + f(R.pDL, 1) + " / (" + f(R.Pa, 0) + " − " + f(R.pDL, 1) + ")·10³", f(R.xDL, 3), "г/кг", "формула (8)");
+    st("ρ", "ρ = p<sub>B</sub> / (287,05·(tв + 273,15))", f(R.Pa, 0) + " / (287,05·" + f(p.tR + 273.15, 2) + ")", f(R.rho, 4), "кг/м³", "к формуле (9): при параметрах в зале");
+    sec("Наружный воздух по периодам");
+    st("x<sub>D.A</sub>, тёплый", "p = φн·p(tн) / 100; x — по формуле (8)", f(p.phT, 0) + "·" + f(PC.pSat(p.tT), 1) + " / 100 = " + f(R.pDAt, 1) + " Па", f(R.xT, 3), "г/кг", "формулы (3), (8)");
+    st("x<sub>D.A</sub>, переходные", "x = (I − 1,005·t) / (2500 + 1,8068·t)·10³", "(" + f(p.IP, 2) + " − 1,005·" + f(p.tP, 1) + ") / (2500 + 1,8068·" + f(p.tP, 1) + ")·10³", f(R.xP, 3), "г/кг", "по I-d, энтальпия влажного воздуха");
+    st("x<sub>D.A</sub>, холодный", "p = φн·E / 100; x — по формуле (8)", f(p.phX, 0) + "·" + f(p.EX, 0) + " / 100 = " + f(R.pDAx, 2) + " Па", f(R.xX, 3), "г/кг", "формула (8); E надо льдом");
+    if (R.has) R.per.forEach((o) => {
+      st("G, " + o.name.toLowerCase(), "G = M·10³ / (x<sub>D.L</sub> − x<sub>D.A</sub>)", f(R.M, 2) + "·10³ / (" + f(R.xDL, 3) + " − " + f(o.x, 3) + ")", o.dry ? "не удалить" : f(o.G, 1), o.dry ? "" : "кг/ч", "формула (7)");
+      if (!o.dry) st("L, " + o.name.toLowerCase(), "L = G / ρ", f(o.G, 1) + " / " + f(R.rho, 4), f(o.V, 0), "м³/ч", "формула (9)");
+    });
+    sec("Люди");
+    st("Пловцов", S.p.Nsw === "" ? "N = ⌊ΣA / 5⌋" : "задано", S.p.Nsw === "" ? "⌊" + f(R.sumA, 2) + " / 5⌋" : "", String(R.Nsw), "чел.", S.p.Nsw === "" ? "СП РК 3.02-144-2022, табл. 1: 5 м² на человека" : "");
+    st("Норма наружного воздуха", "L = N·Lпл + Nзр·Lзр", R.Nsw + "·" + f(p.Lsw, 0) + " + " + f(p.Nsp, 0) + "·" + f(p.Lsp, 0), f(R.Vppl, 0), "м³/ч", "п. 6.4");
+    if (R.has && !R.dryFail) {
+      sec("Итог");
+      st("Приток", "наибольший из периодов и нормы на людей", "", f(R.Vsup, 0), "м³/ч", BYNAME[R.by], true);
+      st("Вытяжка", "L·(1 + k / 100)", f(R.Vsup, 0) + "·(1 + " + f(p.kEx, 0) + " / 100)", f(R.Vex, 0), "м³/ч", "п. 5.11");
+      st("Кратность", "n = L / Vзала", f(R.Vsup, 0) + " / " + f(p.Vz, 2), f(R.n, 2), "1/ч", "п. 5.9: 4–15");
+    }
+    if (R.has) {
+      sec("Зима");
+      st("Наружный воздух зимой", "max(Lхолодный, Lлюди)", "", f(R.VoutW, 0), "м³/ч", "");
+      st("Тепло на нагрев", "Q = L·ρ·1,005·(tв − tн,х) / 3600", f(R.VoutW, 0) + "·" + f(R.rho, 4) + "·1,005·(" + f(p.tR, 1) + " − (" + f(p.tX, 1) + ")) / 3600", f(R.Qw, 2), "кВт", "только наружный воздух", true);
+      sec("Для сравнения");
+      st("p при 14,3 г/кг", "p = 14,3·p<sub>B</sub> / (622 + 14,3)", "14,3·" + f(R.Pa, 0) + " / 636,3", f(R.p143, 1), "Па", "п. 6.4, формула (8)");
+      st("L по п. 6.4", "Σ(β·A) / (R<sub>D</sub>·T)·(p<sub>D.W</sub> − p)·10³ / (14,3 − 9) / ρ", f(R.sumBA, 2) + " / (461,52·" + f(R.T, 2) + ")·(" + f(R.pDW, 1) + " − " + f(R.p143, 1) + ")·10³ / 5,3 / " + f(R.rho, 4), f(R.Vavok, 0), "м³/ч", "п. 6.4");
+      st("Кратность 4 1/ч", "4·Vзала", "4·" + f(p.Vz, 2), f(R.V4, 0), "м³/ч", "п. 5.9");
+    }
+    $("pk-steps").innerHTML = head + "<tbody>" + rows.join("") + "</tbody>";
+  }
+  function ref() {
+    var sc = selfCheck();
+    $("pk-ref").innerHTML =
+      "<h3>Методика</h3><p>" + AV + ", раздел 6 (утверждены приказом НП «АВОК» от 06.12.2019, взамен Р НП АВОК 7.5-2012): формулы (1)–(3), (7)–(9), таблицы 7 и 8, пункты 5.9, 5.11, 6.4, примеры 6.1 и 6.2. Это рекомендации НП «АВОК» (Россия); обязательная сила в РК не подтверждена.</p>" +
+      "<h3>Давление пара у поверхности воды</h3><p>В пояснении к формуле (1) p<sub>D.W</sub> — «давление водяных паров насыщенного воздуха при заданной температуре воздуха», а в примерах 6.1 и 6.2 подставлено давление при температуре воды (28 °C → 3 779 Па, 32 °C → 4 755 Па). Поэтому на странице оба варианта, выбор за проектировщиком.</p>" +
+      "<h3>Коэффициент испарения β, таблица 7</h3><table><tbody>" + PC.BETA.filter((b) => b[2] != null).map((b) => "<tr><td>" + b[1] + '</td><td class="n">' + dv(b[2]) + " м/ч</td></tr>").join("") + "</tbody></table><p class=\"hint\">По примечанию к таблице коэффициенты уже учитывают обходные дорожки.</p>" +
+      "<h3>Нормы РК</h3><ul>" +
+      "<li>СП РК 3.02-144-2022, п. 10.1.4: влажность в залах с чашами бассейнов рекомендуется 50–65 %; п. 10.1.5: при теплотехническом расчёте — 67 %, воздух на 1–2 °C теплее воды; табл. 1: для купания и игр — 5 м² зеркала на человека.</li>" +
+      "<li>СП РК 4.02-101-2012*, п. 5.3.1*: параметры А — вентиляция в тёплый период, Б — холодный период и кондиционирование; п. 5.3.3*: переходные условия 10 °C и 26,5 кДж/кг.</li>" +
+      "<li>СП РК 2.04-01-2017* (изм. от 13.05.2025 № 71-НҚ): климат для примера, Астана, табл. 3.1* и 3.2*.</li>" +
+      "<li>СП РК 2.04-107-2022, табл. Щ.1: давление насыщенного пара надо льдом (при −31 °C — 34 Па). Формула (3) для отрицательных температур не применима, поэтому E вводится вручную.</li></ul>" +
+      "<h3>Что не входит</h3><ul><li>Тепло зимой — только нагрев наружного воздуха; рециркуляция, теплопотери зала, нагрев воды и тепло испарения не учитываются.</li><li>Температура и охлаждение притока здесь не считаются.</li></ul>" +
+      "<h3>Самопроверка</h3><table><thead><tr><th>Величина</th><th>В АВОК</th><th>Здесь</th></tr></thead><tbody>" + sc.map((r) => "<tr><td>" + r[0] + '</td><td class="n">' + r[1] + '</td><td class="n">' + r[2] + "</td></tr>").join("") + "</tbody></table>";
+  }
+  function selfCheck() {
+    var M = (beta, tw, tr, A) => beta / (461.52 * ((tw + tr) / 2 + 273.15)) * (PC.pSat(tw) - 0.6 * PC.pSat(tr)) * A;
+    return [
+      ["p при 28 °C, табл. 8, Па", "3 779", f(PC.pSat(28), 0)],
+      ["p при 30 °C, табл. 8, Па", "4 243", f(PC.pSat(30), 0)],
+      ["p при 32 °C, табл. 8, Па", "4 755", f(PC.pSat(32), 0)],
+      ["Пример 6.1, большая ванна: β 21, 200 м², 28/30 °C, кг/ч (в примере T = 302 К и давления округлены)", "37,2", f(M(21, 28, 30, 200), 1)],
+      ["Пример 6.1, малая ванна: β 21, 10 м², 32/30 °C, кг/ч", "3,3", f(M(21, 32, 30, 10), 1)],
+      ["Пример 6.2: β 28, 1250 м², 28/30 °C, кг/ч", "310", f(M(28, 28, 30, 1250), 0)]
+    ];
+  }
+
+  function update() {
+    var R = PC.calc(S);
+    markErr(R); perTable(R); side(R); steps(R); save();
+    return R;
+  }
+  function rebuild() { buildFields(); update(); }
+
+  // ---------- события ----------
+  var panel = $("pool-panel");
+  panel.addEventListener("input", (e) => {
+    var t = e.target;
+    if (t.id === "pk-obj") { S.p.obj = t.value; save(); return; }
+    if (t.dataset.k) { S.p[t.dataset.k] = t.value; update(); return; }
+    if (t.dataset.b != null && t.tagName === "INPUT") { S.baths[+t.dataset.b][t.dataset.f] = t.value; update(); }
+  });
+  panel.addEventListener("change", (e) => {
+    var t = e.target;
+    if (t.name === "pk-pdw") { S.pdw = t.value; update(); return; }
+    if (t.tagName === "SELECT" && t.dataset.b != null) { S.baths[+t.dataset.b].bt = t.value; buildBaths(); update(); }
+  });
+  panel.addEventListener("click", (e) => {
+    var b = e.target.closest("[data-rm]"); if (!b) return;
+    S.baths.splice(+b.dataset.rm, 1); buildBaths(); update();
+  });
+  $("pk-add").addEventListener("click", () => { S.baths.push({ name: "Ванна " + (S.baths.length + 1), A: "", bt: "deep", beta: "" }); buildBaths(); update(); });
+  $("pk-how").addEventListener("toggle", () => update());
+  $("pk-example").addEventListener("click", () => { if (confirm("Заменить данные примером?")) { var c = S.pdw; S = clean(PC.example(), false); S.pdw = c; rebuild(); } });
+  $("pk-clear").addEventListener("click", () => { if (!confirm("Очистить зал, ванны и название? Наружный воздух и нормы останутся.")) return; ["obj", "Vz", "Nsw", "Vcl"].forEach((k) => { S.p[k] = ""; }); S.baths = [{ name: "Ванна 1", A: "", bt: "deep", beta: "" }]; rebuild(); });
+  $("pk-save").addEventListener("click", () => {
+    var name = (S.p.obj || "бассейн").replace(/[\\/:*?"<>|]+/g, "_").slice(0, 60), a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({ format: FMT, date: new Date().toISOString().slice(0, 10), data: S }, null, 1)], { type: "application/json" }));
+    a.download = "Бассейн — " + name + ".json"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  });
+  $("pk-open").addEventListener("click", () => $("pk-file").click());
+  $("pk-file").addEventListener("change", (e) => {
+    var file = e.target.files[0]; if (!file) return;
+    file.text().then((txt) => { var j = JSON.parse(txt), s = j && j.data; if (!s || !s.p || !Array.isArray(s.baths)) throw 0; S = clean(s, j.format === FMT); rebuild(); })
+      .catch(() => alert("Файл не похож на расчёт бассейна с этого сайта.")).finally(() => { e.target.value = ""; });
+  });
+  $("pk-print").addEventListener("click", () => window.print());
+  // Печать любым способом: раскрыть «Как посчитано» и «Методику», потом вернуть как было
+  var prOpen = null;
+  window.addEventListener("beforeprint", () => {
+    if (panel.hidden) return;
+    var ds = Array.from(panel.querySelectorAll("details"));
+    prOpen = ds.map((d) => d.open); ds.forEach((d) => { d.open = true; }); update();
+  });
+  window.addEventListener("afterprint", () => {
+    if (!prOpen) return;
+    panel.querySelectorAll("details").forEach((d, i) => { d.open = prOpen[i]; });
+    prOpen = null; update();
+  });
+
+  var built = false;
+  window.__poolRender = function () { if (!built) { built = true; ref(); rebuild(); } else update(); };
+  window.__poolState = () => S; window.__poolCalc = () => PC.calc(S);
+  if (!panel.hidden) window.__poolRender();
 })();
 </script>
 </body>
