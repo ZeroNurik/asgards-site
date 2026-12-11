@@ -106,3 +106,14 @@ test("холодный период не удаляет влагу — зимн�
   assert.ok(R.ok && R.dryFail);
   assert.ok(Number.isNaN(R.VoutW) && Number.isNaN(R.Qw));
 });
+
+test("вода холоднее точки испарения — нет отрицательных расходов", () => {
+  const s = PC.example();
+  s.pdw = "water";
+  s.p.tW = "20";
+  const R = PC.calc(s);
+  assert.ok(R.ok && R.noEvap && R.stop);
+  for (const o of R.per) assert.ok(Number.isNaN(o.V));
+  assert.ok(Number.isNaN(R.VoutW) && Number.isNaN(R.Qw));
+  assert.ok(R.W.some((w) => w[0] === "bad"));
+});

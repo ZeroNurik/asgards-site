@@ -8586,10 +8586,13 @@ body.pool-mode main{max-width:1440px}
     R.dp = R.pDW - R.pDL;
     baths.forEach((b) => { b.M = b.beta / (RD * R.T) * R.dp * b.A; });
     R.M = baths.reduce((a, b) => a + b.M, 0);
-    if (R.dp <= 0) W.push(["warn", "p_D.W не больше p_D.L: по формуле (1) испарения нет"]);
+    // p_D.W не больше p_D.L: испарения нет, расходы по испарению не считаются (иначе выйдут отрицательными)
+    R.noEvap = !(R.dp > 0);
+    if (R.noEvap) W.push(["bad", "Давление пара у воды p_D.W не больше, чем в воздухе зала p_D.L: по формуле (1) испарения нет, расход по испарению не считается. Проверьте температуры воды и воздуха, влажность и выбор p_D.W"]);
     var per = (key, name, x) => {
       var d = R.xDL - x, o = { key: key, name: name, x: x, dx: d };
-      if (d > 0) { o.G = R.M * 1000 / d; o.V = o.G / R.rho; }
+      if (R.noEvap) { o.G = o.V = NaN; }
+      else if (d > 0) { o.G = R.M * 1000 / d; o.V = o.G / R.rho; }
       else { o.G = o.V = NaN; o.dry = true; }
       return o;
     };
@@ -8597,12 +8600,13 @@ body.pool-mode main{max-width:1440px}
     R.per.forEach((o) => { if (o.dry) W.push(["bad", o.name + ": наружный воздух не суше воздуха в зале (" + o.x.toFixed(1).replace(".", ",") + " ≥ " + R.xDL.toFixed(1).replace(".", ",") + " г/кг), удалить влагу им нельзя"]); });
     var cand = R.per.filter((o) => !o.dry).map((o) => [o.V, o.key]).concat([[R.Vppl, "ppl"]]);
     R.dryFail = R.per.some((o) => o.dry);
+    R.stop = R.dryFail || R.noEvap;
     var top = cand.reduce((a, c) => (c[0] > a[0] ? c : a), [-1, ""]);
     R.Vsup = top[0]; R.by = top[1];
     R.Vex = R.Vsup * (1 + p.kEx / 100);
     R.n = R.Vsup / p.Vz;
     // Если холодным наружным воздухом влагу не удалить, зимний расход и тепло не считаются
-    R.VoutW = R.per[2].dry ? NaN : Math.max(R.per[2].V, R.Vppl);
+    R.VoutW = R.per[2].dry || R.noEvap ? NaN : Math.max(R.per[2].V, R.Vppl);
     R.Qw = R.VoutW * R.rho * CP * (p.tR - p.tX) / 3600;
     // Сравнение: п. 6.4 для холодного и переходного периодов — x_D.A = 9 г/кг, x_D.L = 14,3 г/кг
     R.p143 = 14.3 * Pa / (622 + 14.3);
@@ -8690,6 +8694,7 @@ body.pool-mode main{max-width:1440px}
     st.className = "state";
     if (!R.ok) { $("pk-big").textContent = "—"; st.textContent = "Проверьте исходные данные"; st.classList.add("bad"); $("pk-vtext").textContent = ""; }
     else if (!R.has) { $("pk-big").textContent = "—"; st.textContent = "Выберите, как принять давление пара у воды"; st.classList.add("warn"); $("pk-vtext").textContent = "Без этого выбора расход не считается: варианты дают разный результат."; }
+    else if (R.noEvap) { $("pk-big").textContent = "—"; st.textContent = "Испарения нет при этих параметрах"; st.classList.add("bad"); $("pk-vtext").textContent = "При таких параметрах вода не испаряется, расход по испарению не считается. Проверьте исходные данные."; }
     else if (R.dryFail) { $("pk-big").textContent = "—"; st.textContent = "Наружным воздухом влагу не удалить"; st.classList.add("bad"); $("pk-vtext").textContent = "В одном из периодов наружный воздух не суше воздуха в зале. Нужна осушка или другие параметры."; }
     else {
       $("pk-big").innerHTML = f(R.Vsup, 0) + " <small>м³/ч</small>";
@@ -8698,7 +8703,7 @@ body.pool-mode main{max-width:1440px}
     }
     // выбор p_D.W: у каждого варианта — свой приток
     var alt = { water: PC.calc(S, "water"), air: PC.calc(S, "air") };
-    var cur = (A) => A.ok && !A.dryFail ? "приток " + u(A.Vsup, 0, "м³/ч") + ", испарение " + u(A.M, 1, "кг/ч") : A.ok ? "наружным воздухом влагу не удалить" : "";
+    var cur = (A) => A.ok && !A.stop ? "приток " + u(A.Vsup, 0, "м³/ч") + ", испарение " + u(A.M, 1, "кг/ч") : A.ok && A.noEvap ? "испарения нет" : A.ok ? "наружным воздухом влагу не удалить" : "";
     var o = (v, title, note) => '<label class="opt' + (S.pdw === v ? " on" : "") + '"><input type="radio" name="pk-pdw" value="' + v + '"' + (S.pdw === v ? " checked" : "") + "><span><b>" + title + "</b><small>" + note + '</small><span class="cur">' + cur(alt[v]) + "</span></span></label>";
     $("pk-pdw").innerHTML = '<fieldset><legend class="hint" style="margin:0 0 6px">Пояснение к формуле (1) и примеры АВОК 7.5-2020 расходятся, поэтому вариант выбирает проектировщик.</legend>' +
       o("water", "По температуре воды", "Как в примерах 6.1 и 6.2: p<sub>D.W</sub> по t воды (при 28 °C — 3 779 Па).") +
@@ -8707,16 +8712,16 @@ body.pool-mode main{max-width:1440px}
     // итоги
     var rows = [], row = (a, v, s) => rows.push("<tr><td>" + a + (s ? "<small>" + s + "</small>" : "") + '</td><td class="v">' + v + "</td></tr>");
     var go = R.ok && R.has;
-    row("Испарение с зеркала воды", go ? u(R.M, 1, "кг/ч") : "—", "формула (1), сумма по ваннам");
-    row("Приток", go && !R.dryFail ? u(R.Vsup, 0, "м³/ч") : "—", go && !R.dryFail ? BYNAME[R.by] : "");
-    row("Вытяжка", go && !R.dryFail ? u(R.Vex, 0, "м³/ч") : "—", "п. 5.11: до 5 % больше притока; установку считают без дисбаланса");
-    row("Кратность", go && !R.dryFail ? u(R.n, 2, "1/ч") : "—", "п. 5.9: от 4 до 15 1/ч");
-    row("Наружный воздух зимой", go && !R.dryFail ? u(R.VoutW, 0, "м³/ч") : "—", "больший из холодного периода и нормы на людей");
-    row("Тепло на нагрев наружного воздуха зимой", go && !R.dryFail ? u(R.Qw, 1, "кВт") : "—", "только нагрев этого воздуха от tн,х до tв; без рециркуляции, теплопотерь зала и испарения");
+    row("Испарение с зеркала воды", go ? (R.noEvap ? "нет" : u(R.M, 1, "кг/ч")) : "—", "формула (1), сумма по ваннам");
+    row("Приток", go && !R.stop ? u(R.Vsup, 0, "м³/ч") : "—", go && !R.stop ? BYNAME[R.by] : "");
+    row("Вытяжка", go && !R.stop ? u(R.Vex, 0, "м³/ч") : "—", "п. 5.11: до 5 % больше притока; установку считают без дисбаланса");
+    row("Кратность", go && !R.stop ? u(R.n, 2, "1/ч") : "—", "п. 5.9: от 4 до 15 1/ч");
+    row("Наружный воздух зимой", go && !R.stop ? u(R.VoutW, 0, "м³/ч") : "—", "больший из холодного периода и нормы на людей");
+    row("Тепло на нагрев наружного воздуха зимой", go && !R.stop ? u(R.Qw, 1, "кВт") : "—", "только нагрев этого воздуха от tн,х до tв; без рециркуляции, теплопотерь зала и испарения");
     rows.push('<tr class="sub"><td colspan="2">Для сравнения</td></tr>');
     row("Кратность 4 1/ч", R.ok ? u(R.V4, 0, "м³/ч") : "—", "нижняя граница п. 5.9");
     row("По п. 6.4: x<sub>D.A</sub> 9 г/кг, x<sub>D.L</sub> 14,3 г/кг", go ? u(R.Vavok, 0, "м³/ч") : "—", "упрощённо для холодного и переходного периодов");
-    if (R.ok && isFinite(R.p.Vcl)) row("По заданию", u(R.p.Vcl, 0, "м³/ч"), go && !R.dryFail ? "расчётный приток " + (R.Vsup >= R.p.Vcl ? "больше" : "меньше") + " на " + u(Math.abs(R.Vsup / R.p.Vcl - 1) * 100, 0, "%") : "");
+    if (R.ok && isFinite(R.p.Vcl)) row("По заданию", u(R.p.Vcl, 0, "м³/ч"), go && !R.stop ? "расчётный приток " + (R.Vsup >= R.p.Vcl ? "больше" : "меньше") + " на " + u(Math.abs(R.Vsup / R.p.Vcl - 1) * 100, 0, "%") : "");
     $("pk-sum").innerHTML = rows.join("");
     $("pk-warns").innerHTML = R.W.map((w) => '<li class="' + w[0] + '">' + esc(w[1]) + "</li>").join("");
   }
@@ -8724,16 +8729,16 @@ body.pool-mode main{max-width:1440px}
     var go = R.ok && R.has, p = R.p, n0 = R.ok ? R.NswAuto : NaN;
     $("pk-nsw-auto").textContent = R.ok ? "Пусто — по 5 м² зеркала на человека: " + n0 + " чел." : "";
     $("pk-nsw-auto").parentNode.querySelector("input").placeholder = R.ok ? String(n0) : "";
-    S.baths.forEach((b, i) => { var c = document.querySelector('#pool-panel [data-m="' + i + '"]'); if (c) c.textContent = go && R.baths[i] ? f(R.baths[i].M, 1) : "—"; });
+    S.baths.forEach((b, i) => { var c = document.querySelector('#pool-panel [data-m="' + i + '"]'); if (c) c.textContent = go && R.baths[i] ? (R.noEvap ? "нет" : f(R.baths[i].M, 1)) : "—"; });
     var head = '<thead><tr><th>Период</th><th>Наружный воздух</th><th>x<sub>D.A</sub>, г/кг</th><th>x<sub>D.L</sub> − x<sub>D.A</sub>, г/кг</th><th>G, кг/ч</th><th>L, м³/ч</th></tr></thead>';
     if (!R.ok) { $("pk-per").innerHTML = head + '<tbody><tr><td colspan="6">Исправьте выделенные поля</td></tr></tbody>'; return; }
     var cond = { t: f(p.tT, 1) + " °C, " + f(p.phT, 0) + " %", p: f(p.tP, 1) + " °C, " + f(p.IP, 1) + " кДж/кг", x: f(p.tX, 1) + " °C, " + f(p.phX, 0) + " %" };
     var xs = { t: R.xT, p: R.xP, x: R.xX };
     var body = ["t", "p", "x"].map((k, i) => {
       var o = go ? R.per[i] : null;
-      return "<tr" + (go && R.by === k && !R.dryFail ? ' class="top"' : "") + "><td>" + ["Тёплый период", "Переходные условия", "Холодный период"][i] + "</td><td>" + cond[k] + "</td><td>" + f(xs[k], 2) + "</td><td>" + (go ? f(o.dx, 2) : "—") + "</td><td>" + (go ? (o.dry ? "не удалить" : f(o.G, 0)) : "—") + "</td><td>" + (go ? (o.dry ? "—" : f(o.V, 0)) : "—") + "</td></tr>";
+      return "<tr" + (go && R.by === k && !R.stop ? ' class="top"' : "") + "><td>" + ["Тёплый период", "Переходные условия", "Холодный период"][i] + "</td><td>" + cond[k] + "</td><td>" + f(xs[k], 2) + "</td><td>" + (go ? f(o.dx, 2) : "—") + "</td><td>" + (go ? (o.dry ? "не удалить" : f(o.G, 0)) : "—") + "</td><td>" + (go ? (o.dry ? "—" : f(o.V, 0)) : "—") + "</td></tr>";
     }).join("");
-    body += "<tr" + (go && R.by === "ppl" && !R.dryFail ? ' class="top"' : "") + "><td>Норма на людей<small>п. 6.4: " + f(p.Lsw, 0) + " м³/ч на пловца, " + f(p.Lsp, 0) + " на зрителя</small></td><td>" + R.Nsw + " пловцов, " + f(p.Nsp, 0) + " зрителей</td><td></td><td></td><td></td><td>" + f(R.Vppl, 0) + "</td></tr>";
+    body += "<tr" + (go && R.by === "ppl" && !R.stop ? ' class="top"' : "") + "><td>Норма на людей<small>п. 6.4: " + f(p.Lsw, 0) + " м³/ч на пловца, " + f(p.Lsp, 0) + " на зрителя</small></td><td>" + R.Nsw + " пловцов, " + f(p.Nsp, 0) + " зрителей</td><td></td><td></td><td></td><td>" + f(R.Vppl, 0) + "</td></tr>";
     $("pk-per").innerHTML = head + "<tbody>" + body + "</tbody>";
   }
   function steps(R) {
@@ -8769,7 +8774,7 @@ body.pool-mode main{max-width:1440px}
     sec("Люди");
     st("Пловцов", S.p.Nsw === "" ? "N = ⌊ΣA / 5⌋" : "задано", S.p.Nsw === "" ? "⌊" + f(R.sumA, 2) + " / 5⌋" : "", String(R.Nsw), "чел.", S.p.Nsw === "" ? "СП РК 3.02-144-2022, табл. 1: 5 м² на человека" : "");
     st("Норма наружного воздуха", "L = N·Lпл + Nзр·Lзр", R.Nsw + "·" + f(p.Lsw, 0) + " + " + f(p.Nsp, 0) + "·" + f(p.Lsp, 0), f(R.Vppl, 0), "м³/ч", "п. 6.4");
-    if (R.has && !R.dryFail) {
+    if (R.has && !R.stop) {
       sec("Итог");
       st("Приток", "наибольший из периодов и нормы на людей", "", f(R.Vsup, 0), "м³/ч", BYNAME[R.by], true);
       st("Вытяжка", "L·(1 + k / 100)", f(R.Vsup, 0) + "·(1 + " + f(p.kEx, 0) + " / 100)", f(R.Vex, 0), "м³/ч", "п. 5.11");
