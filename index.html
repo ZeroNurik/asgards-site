@@ -8687,7 +8687,7 @@ body.pool-mode main{max-width:1440px}
     var st = $("pk-state");
     st.className = "state";
     if (!R.ok) { $("pk-big").textContent = "—"; st.textContent = "Проверьте исходные данные"; st.classList.add("bad"); $("pk-vtext").textContent = ""; }
-    else if (!R.has) { $("pk-big").textContent = "—"; st.textContent = "Выберите, как принять p_D.W"; st.classList.add("warn"); $("pk-vtext").textContent = "Без этого выбора расход не считается: варианты дают разный результат."; }
+    else if (!R.has) { $("pk-big").textContent = "—"; st.textContent = "Выберите, как принять давление пара у воды"; st.classList.add("warn"); $("pk-vtext").textContent = "Без этого выбора расход не считается: варианты дают разный результат."; }
     else if (R.dryFail) { $("pk-big").textContent = "—"; st.textContent = "Наружным воздухом влагу не удалить"; st.classList.add("bad"); $("pk-vtext").textContent = "В одном из периодов наружный воздух не суше воздуха в зале. Нужна осушка или другие параметры."; }
     else {
       $("pk-big").innerHTML = f(R.Vsup, 0) + " <small>м³/ч</small>";
