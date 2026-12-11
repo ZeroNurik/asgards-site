@@ -7524,7 +7524,7 @@ body.hot-mode main{max-width:1440px}
 (function () {
   // hot-shop v2 — горячий цех в разрезе, Р НП АВОК 7.3-2007
   var $ = (id) => document.getElementById(id);
-  var KEY = "hot-shop-v3", AV = "Р НП АВОК 7.3-2007", C_AIR = 1005, K_CONV = 0.005;
+  var KEY = "hot-shop-v4", FMT = "hot-shop-v4", AV = "Р НП АВОК 7.3-2007", C_AIR = 1005, K_CONV = 0.005;
   var NS = "http://www.w3.org/2000/svg";
 
   // Табл. А.1: явные тепловыделения, Вт/кВт (эл. / газ)
@@ -7652,35 +7652,37 @@ body.hot-mode main{max-width:1440px}
     ] };
   }
   // Данные из файла и localStorage приводятся к ожидаемым типам: id — целые, перечисления — из списков, текст — строкой
-  function clean(s) {
+  function clean(s, fresh) {
     var str = (v) => (v == null ? "" : typeof v === "number" || typeof v === "string" ? String(v) : "");
-    var pick = (v, list, d) => (list.includes(v) ? v : d), seen = {}, next = 1, map = {};
-    var idOk = (v) => { var n = Number(v); return Number.isInteger(n) && n > 0 && !seen[n] ? n : null; };
-    s.hoods.concat(s.eq).forEach((x) => { var n = Number(x && x.id); if (Number.isInteger(n)) next = Math.max(next, n + 1); });
+    var pick = (v, list, d) => (list.includes(v) ? v : d), seen = Object.create(null), next = 1, map = new Map(), MAXID = 1e9;
+    var own = (o, k) => typeof k === "string" && Object.prototype.hasOwnProperty.call(o, k);
+    var idOk = (v) => { var n = Number(v); return Number.isSafeInteger(n) && n > 0 && n < MAXID && !seen[n] ? n : null; };
+    s.hoods.concat(s.eq).forEach((x) => { var n = Number(x && x.id); if (Number.isSafeInteger(n) && n > 0 && n < MAXID) next = Math.max(next, n + 1); });
     var newId = (v) => { var n = idOk(v); if (n == null) n = next++; seen[n] = true; return n; };
     var hoods = s.hoods.filter((z) => z && typeof z === "object").map((z) => {
-      var id = newId(z.id); if (map[z.id] === undefined) map[z.id] = id;
+      var id = newId(z.id); if (!map.has(String(z.id))) map.set(String(z.id), id);
       return { id: id, name: str(z.name), type: pick(z.type, ["стена", "остров"], "стена"), auto: z.auto !== false, Lz: str(z.Lz), Bz: str(z.Bz), H: str(z.H), doors: !!z.doors, man: str(z.man) };
     });
     var eq = s.eq.filter((e) => e && typeof e === "object").map((e) => {
-      var n = Math.floor(Number(e.n)), hood = map[e.hood];
-      return { id: newId(e.id), t: TY[e.t] ? e.t : "other", name: str(e.name), n: n >= 0 ? n : 1, fuel: pick(e.fuel, ["эл", "газ", "тв"], "эл"), QT: str(e.QT), cat: str(e.cat), sub: str(e.sub),
+      var n = Math.floor(Number(e.n)), hood = map.get(String(e.hood));
+      return { id: newId(e.id), t: own(TY, e.t) ? e.t : "other", name: str(e.name), n: n >= 0 && n <= 1000 ? n : 1, fuel: pick(e.fuel, ["эл", "газ", "тв"], "эл"), QT: str(e.QT), cat: str(e.cat), sub: str(e.sub),
         A: str(e.A), B: str(e.B), h: str(e.h), pos: pick(e.pos, ["свободно", "у стены", "в углу"], "у стены"), hood: hood === undefined ? 0 : hood, assumed: !!e.assumed };
     });
-    var p = defaults(); Object.keys(p).forEach((k) => { if (s.p[k] !== undefined) p[k] = str(s.p[k]); });
-    migrate(p);
+    var p = defaults(); Object.keys(p).forEach((k) => { if (own(s.p, k)) p[k] = str(s.p[k]); });
+    migrate(p, fresh);
     return { p: p, hoods: hoods, eq: eq };
   }
   var S;
   try { S = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { S = null; }
-  if (!S || !S.p || !Array.isArray(S.hoods) || !Array.isArray(S.eq)) S = example();
-  S = clean(S);
+  if (!S || !S.p || !Array.isArray(S.hoods) || !Array.isArray(S.eq)) { S = example(); S.p.t0m = ""; S.p.t0 = ""; }
+  S = clean(S, true);
   uid = Math.max(1, ...S.hoods.map((h) => h.id), ...S.eq.map((e) => e.id)) + 1;
-  function migrate(p) {
-    // черновик v2: crit "1" = tн + 5 ≤ 27, "2" = tн + 5 без ограничения (вариант убран), t0 числом
-    if (p.crit === "1") p.crit = "avok"; else if (p.crit !== "sp" && p.crit !== "avok" && p.crit !== "own") p.crit = "";
-    // t0 по умолчанию не выбрана; число из старого файла без выбора сохраняется как «своё значение»
-    if (!["sp", "avok", "own"].includes(p.t0m)) p.t0m = isFinite(num(p.t0)) ? "own" : "";
+  function migrate(p, fresh) {
+    // Выбор критерия и t0 считается сделанным только в данных версии v4. В черновике v2 и в v3 у них были
+    // значения по умолчанию (crit "1", t0 35 °C, t0m "avok"), поэтому выбор сбрасывается, а числа остаются в полях «своё значение»
+    if (!fresh) { p.crit = ""; p.t0m = ""; }
+    if (!["sp", "avok", "own"].includes(p.crit)) p.crit = "";
+    if (!["sp", "avok", "own"].includes(p.t0m)) p.t0m = "";
   }
   var UI = { open: null, palette: null, cond: false, sel: null };
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* без сохранения */ } }
@@ -7697,7 +7699,19 @@ body.hot-mode main{max-width:1440px}
     var W = [], rho = (t) => p.pBar * 1000 / (287.05 * (t + 273.15));
     p.t0 = s.p.t0m === "sp" ? 42 : s.p.t0m === "avok" ? 35 : s.p.t0m === "own" ? num(s.p.t0) : NaN;
     if (s.p.t0m === "own" && isNaN(p.t0)) W.push(["bad", "Не задана своя температура удаляемого через зонты воздуха"]);
-    var T0SRCv = T0SRC[s.p.t0m] || "";
+    var T0SRCv = T0SRC[s.p.t0m] || "", err = 0, bad = (m) => { W.push(["bad", m]); err++; };
+    var pos = (x) => isFinite(x) && x > 0, nn = (x) => isFinite(x) && x >= 0, fr = (x) => isFinite(x) && x > 0 && x <= 1;
+    var badP = P.filter((r) => {
+      var k = r[0], v = p[k];
+      if (["F", "H", "pBar", "a", "Kko", "Hz"].includes(k)) return !pos(v);
+      if (["Ko", "Kot"].includes(k)) return !fr(v);
+      if (k === "Kk") return !(isFinite(v) && v >= 0 && v <= 1);
+      if (["N", "qL", "qOsv", "qNar", "dmin", "dmax", "dc"].includes(k)) return !nn(v);
+      if (["tA", "tc", "tv", "dtZab", "dtVent"].includes(k)) return !isFinite(v);
+      return false;
+    });
+    if (badP.length) bad("Проверьте условия: " + badP.map((r) => r[1]).join(", ") + " — пусто или вне допустимого диапазона");
+    if (isFinite(p.dmin) && isFinite(p.dmax) && p.dmin > p.dmax) bad("Переток мин. больше макс. (п. 7.1)");
     var hoods = s.hoods.map((z) => ({ z: z, items: [] })), byId = {};
     hoods.forEach((h) => { byId[h.z.id] = h; h.H = isNaN(num(h.z.H)) ? p.Hz : num(h.z.H); });
     var assumed = 0;
@@ -7708,10 +7722,10 @@ body.hot-mode main{max-width:1440px}
       r.kSub = subK(e);
       r.kya = base == null ? NaN : base * r.kSub;
       var nm = e.name || TY[e.t][1];
-      if (!e.cat) W.push(["bad", nm + ": выберите категорию по табл. А.1"]);
-      else if (base == null) W.push(["bad", nm + ": в табл. А.1 нет Кя для газа в категории «" + e.cat + "»" + (e.fuel === "тв" ? " (для твёрдого топлива берётся газовый столбец)" : "") + " — смените категорию"]);
+      if (!e.cat) bad(nm + ": выберите категорию по табл. А.1");
+      else if (base == null) bad(nm + ": в табл. А.1 нет Кя для газа в категории «" + e.cat + "»" + (e.fuel === "тв" ? " (для твёрдого топлива берётся газовый столбец)" : "") + " — смените категорию");
       if (e.fuel === "тв") W.push(["warn", nm + ": в табл. А.1 нет твёрдого топлива. Кя взят из газового столбца — это инженерная оценка, не данные методики. Формула (5) (продукты сгорания газа) к углю и дровам не применяется: задайте расход зонта по паспорту печи"]);
-      if (isNaN(r.QT)) W.push(["bad", nm + ": не задана мощность"]);
+      if (!pos(r.QT)) bad(nm + ": мощность должна быть больше нуля");
       if (e.assumed) assumed++;
       r.sens = r.n * (r.QT || 0) * (r.kya || 0) * p.Kot;
       r.hd = byId[e.hood] || null;
@@ -7723,7 +7737,9 @@ body.hot-mode main{max-width:1440px}
         r.Lk = K_CONV * Math.cbrt(r.Qk) * Math.pow(r.z + 1.7 * r.D, 5 / 3) * r.r;
         r.Lr = e.fuel === "газ" ? 3.75e-7 * r.QT * 1000 * p.Ko : 0; // формула (5) — только газ
         r.nLk = r.n * r.Lk; r.nLr = r.n * r.Lr;
-        if (!(r.z > 0)) W.push(["bad", nm + ": поверхность выше низа зонта"]);
+        if (!pos(r.A) || !pos(r.B)) bad(nm + ": размеры A и B должны быть больше нуля");
+        else if (!nn(r.h)) bad(nm + ": задайте высоту поверхности");
+        else if (!(r.z > 0)) bad(nm + ": поверхность выше низа зонта");
         r.hd.items.push(r);
       }
       return r;
@@ -7757,19 +7773,21 @@ body.hot-mode main{max-width:1440px}
       if (hd.ok === false) W.push(["warn", z.name + ": вылет меньше требуемого по п. 5.2.3.1 (нужно " + f(hd.req, 2) + " м спереди и " + f(hd.xmin, 2) + " м с боков)"]);
       L0 += hd.L0;
     });
-    var R = { p: p, eq: eq, hoods: hoods, W: W, L0: L0, rho: rho, hasEq: L0 > 0, hasT0: isFinite(p.t0), t0Src: T0SRCv };
+    var R = { p: p, eq: eq, hoods: hoods, W: W, L0: L0, rho: rho, hasEq: eq.some((r) => r.hd), hasT0: isFinite(p.t0), t0Src: T0SRCv };
     R.rho0 = rho(p.t0); R.G0 = L0 * R.rho0 / 3600;
     R.V = p.F * p.H; R.n0 = L0 / R.V; R.Lvmin = R.n0 > 20 ? 0 : 0.1 * L0;
     R.rhov = rho(p.tv); R.Gout = R.G0 + R.Lvmin * R.rhov / 3600; R.rhoc = rho(p.tc);
     var dmin = p.dmin / 100, dmax = p.dmax / 100, dc = p.dc / 100;
     R.Gcmin = dmin * L0 * R.rhoc / 3600; R.Gcmax = dmax * L0 * R.rhoc / 3600;
     R.tp0 = p.tA + p.dtZab + p.dtVent;
-    R.cooled = !isNaN(p.tOhl) && p.tOhl < R.tp0 - 0.05; R.tp = R.cooled ? p.tOhl : R.tp0; R.rhop = rho(R.tp);
+    R.cooled = isFinite(p.tOhl) && p.tOhl < R.tp0 - 0.05; R.tp = R.cooled ? p.tOhl : R.tp0; R.rhop = rho(R.tp);
     R.Gpbal = R.Gout - dc * L0 * R.rhoc / 3600;
     R.Lpbal = R.Gpbal / rho(R.tp) * 3600;
-    R.given = !isNaN(p.Lzad);
+    R.given = isFinite(p.Lzad) && p.Lzad >= 0;
+    if (!R.given && isFinite(p.dc) && isFinite(p.dmin) && isFinite(p.dmax) && (p.dc < p.dmin || p.dc > p.dmax)) W.push(["warn", "Доля перетока " + f(p.dc, 0) + " % вне " + f(p.dmin, 0) + "–" + f(p.dmax, 0) + " % по п. 7.1"]);
     R.Gp = R.given ? p.Lzad * R.rhop / 3600 : R.Gpbal; R.Lp = R.Gp / R.rhop * 3600;
     R.Gc = R.given ? Math.min(R.Gcmax, Math.max(R.Gcmin, R.Gout - R.Gp)) : dc * L0 * R.rhoc / 3600;
+    if (R.hasT0 && L0 > 0 && R.Gp < 0) bad("Приток по балансу отрицательный: переток больше вытяжки. Уменьшите долю перетока");
     R.Lc = R.Gc / R.rhoc * 3600; R.dcf = L0 > 0 ? R.Lc / L0 : NaN;
     R.Lv = Math.max(0, (R.Gp + R.Gc - R.G0) / R.rhov * 3600);
     if (R.given && R.Gp + R.Gc < R.Gout - 1e-4) W.push(["bad", "Приток мал: даже с перетоком " + f(p.dmax, 0) + " % не покрывает вытяжку. Увеличьте расход или нажмите «по балансу»"]);
@@ -7782,24 +7800,51 @@ body.hot-mode main{max-width:1440px}
     R.Ql = p.N * p.qL; R.Qosv = p.qOsv * p.F; R.Qd = isNaN(p.Qdop) ? 0 : p.Qdop;
     R.Q = R.Qob + R.Ql + R.Qosv + R.Qd; R.qF = R.Q / p.F;
     if (R.qF > 210) W.push(["warn", "Теплонапряжённость " + f(R.qF, 0) + " Вт/м² — больше 200–210 Вт/м² (п. 7.4.2.1)"]);
-    R.valid = R.hasEq && R.hasT0 && R.Gp + R.Gc > 0;
+    R.err = err;
+    R.valid = R.hasEq && R.hasT0 && !err && L0 > 0 && R.Gp >= 0 && R.Gp + R.Gc > 0;
     R.tk = R.valid ? (R.Q / C_AIR + R.Gp * R.tp + R.Gc * p.tc) / (R.Gp + R.Gc) : NaN;
+    if (!isFinite(R.tk)) R.valid = false;
     R.tlim = s.p.crit === "sp" ? 25 : s.p.crit === "avok" ? Math.min(p.tA + 5, 27) : s.p.crit === "own" ? p.tOwn : NaN;
     R.hasLim = isFinite(R.tlim);
     R.limSrc = CRIT[s.p.crit] || "";
+    R.limWhy = s.p.crit === "own" ? "задайте своё значение допустимой температуры" : "выберите критерий допустимой температуры";
     R.ok = R.hasLim && R.tk <= R.tlim + 0.05;
-    R.tpr = R.hasLim ? R.tlim - (R.Q / C_AIR - R.Gc * (R.tlim - p.tc)) / R.Gp : NaN;
-    R.Qx = R.hasLim ? Math.max(0, R.Gp * C_AIR * (R.tp0 - R.tpr) / 1000) : NaN;
+    // Охлаждение притока при заданном объёмном расходе (сейчас заданном или округлённом до 100 м³/ч): с охлаждением растёт
+    // плотность, а с ней масса притока и (через баланс) переток, поэтому t притока подбирается по полному расчёту, а не по текущим массам
+    R.TPMIN = 10; R.tpr = NaN; R.Qx = NaN; R.coolNo = "";
+    if (R.hasLim && R.valid) {
+      var Lset = R.given ? p.Lzad : Math.round(R.Lp / 100) * 100, qc = R.Q / C_AIR;
+      var tkAt = (t) => { var Gp = Lset * rho(t) / 3600, Gc = Math.min(R.Gcmax, Math.max(R.Gcmin, R.Gout - Gp)); return (qc + Gp * t + Gc * p.tc) / (Gp + Gc); };
+      R.coolL = Lset;
+      if (!(Lset > 0)) R.coolNo = "при нулевом притоке";
+      else if (tkAt(R.tp0) <= R.tlim) R.tpr = R.tp0;
+      else if (tkAt(R.TPMIN) > R.tlim) R.coolNo = "при " + f(Lset, 0) + " м³/ч не хватает даже притока " + R.TPMIN + " °C: увеличьте расход";
+      else {
+        var lo = R.TPMIN, hi = R.tp0;
+        for (var it = 0; it < 40; it++) { var mid = (lo + hi) / 2; if (tkAt(mid) <= R.tlim) lo = mid; else hi = mid; }
+        var tr = Math.floor(lo * 10 + 1e-9) / 10; while (tkAt(tr) > R.tlim + 1e-9 && tr > R.TPMIN) tr = Math.round((tr - 0.1) * 10) / 10;
+        R.tpr = tr;
+      }
+      if (isFinite(R.tpr)) R.Qx = Math.max(0, Lset * rho(R.tpr) / 3600 * C_AIR * (R.tp0 - R.tpr) / 1000);
+    }
     if (!R.hasT0) { R.Lq = NaN; R.LqWhy = "Выберите температуру удаляемого через зонты воздуха (t0)"; }
-    else if (!R.hasLim) { R.Lq = NaN; R.LqWhy = "Выберите критерий допустимой температуры"; }
+    else if (!R.valid) { R.Lq = NaN; R.LqWhy = "Нет расчёта: проверьте исходные данные"; }
+    else if (!R.hasLim) { R.Lq = NaN; R.LqWhy = R.limWhy[0].toUpperCase() + R.limWhy.slice(1); }
     else if (R.tlim <= R.tp0) { R.Lq = NaN; R.LqWhy = "Без охлаждения нельзя: приточный воздух " + f(R.tp0, 1) + " °C теплее допустимых " + f(R.tlim, 1) + " °C"; }
     else {
-      var GA = p.tc > R.tp0 ? (R.Q / C_AIR - R.Gout * (R.tlim - p.tc)) / (p.tc - R.tp0) : NaN;
-      var GB = (R.Q / C_AIR - R.Gcmin * (R.tlim - p.tc)) / (R.tlim - R.tp0);
-      var Gq = (!isNaN(GA) && GA <= R.Gout - R.Gcmin) ? GA : GB;
-      // приток не меньше того, что нужен для баланса масс при максимальном перетоке (формула (7)), в любой ветке
-      Gq = Math.max(Gq, R.Gout - R.Gcmax, 0);
+      // Наименьший приток наружным воздухом tпр,0, при котором tкух = tдоп. Переток Gс = Gвыт − Gп в пределах Gс,min…Gс,max (п. 7.1);
+      // при Gп > Gвыт − Gс,min излишек уходит общеобменной вытяжкой. Gп не меньше Gвыт − Gс,max — иначе вытяжку не возместить (формула (7))
+      var q = R.Q / C_AIR, Glo = Math.max(R.Gout - R.Gcmax, 0);
+      var tAt = (Gp) => { var Gc = Math.min(R.Gcmax, Math.max(R.Gcmin, R.Gout - Gp)); return (q + Gp * R.tp0 + Gc * p.tc) / (Gp + Gc); };
+      var GB = (q - R.Gcmin * (R.tlim - p.tc)) / (R.tlim - R.tp0), Gq;
+      if (tAt(Glo) <= R.tlim) Gq = Glo; // хватает минимума при наибольшем перетоке (переток не теплее притока или тепла мало)
+      else if (p.tc > R.tp0) { var GA = (q - R.Gout * (R.tlim - p.tc)) / (p.tc - R.tp0); Gq = GA <= R.Gout - R.Gcmin ? GA : GB; }
+      else Gq = GB; // переток не теплее притока: на участке баланса t не падает, нужен приток сверх баланса при Gс,min
+      Gq = Math.max(Gq, Glo);
       R.Lq = Gq / rho(R.tp0) * 3600;
+      // Округление вверх до 100 м³/ч; если переток холоднее притока, лишний приток греет цех — тогда мельче
+      var rq = rho(R.tp0) / 3600;
+      R.Lrec = [100, 10, 1].map((st) => Math.ceil(R.Lq / st - 1e-9) * st).find((L) => tAt(L * rq) <= R.tlim + 1e-9) || Math.ceil(R.Lq);
     }
     R.kq = R.Lq / R.V;
     return R;
@@ -7808,7 +7853,7 @@ body.hot-mode main{max-width:1440px}
   // ---------------- условия ----------------
   function condChip(R) {
     var p = R.p;
-    $("hk-cond-btn").innerHTML = "tн <b>" + f(p.tA, 1) + " °C</b> · <b>" + f(p.F, 0) + " м²</b> × <b>" + f(p.H, 1) + " м</b> · <b>" + f(p.N, 0) + "</b> чел. · " + (R.hasLim ? "допустимо <b>" + f(R.tlim, 1) + " °C</b>" : "<b>критерий t не выбран</b>") + " · " + (R.hasT0 ? "t0 <b>" + f(R.p.t0, 1) + " °C</b>" : "<b>t0 не выбрана</b>") + " · коэффициенты " + (UI.cond ? "▴" : "▾");
+    $("hk-cond-btn").innerHTML = "tн <b>" + f(p.tA, 1) + " °C</b> · <b>" + f(p.F, 0) + " м²</b> × <b>" + f(p.H, 1) + " м</b> · <b>" + f(p.N, 0) + "</b> чел. · " + (R.hasLim ? "допустимо <b>" + f(R.tlim, 1) + " °C</b>" : S.p.crit === "own" ? "<b>своя допустимая t не задана</b>" : "<b>критерий t не выбран</b>") + " · " + (R.hasT0 ? "t0 <b>" + f(R.p.t0, 1) + " °C</b>" : "<b>t0 не выбрана</b>") + " · коэффициенты " + (UI.cond ? "▴" : "▾");
     $("hk-cond-btn").classList.toggle("on", UI.cond);
   }
   function buildCond() {
@@ -7936,7 +7981,7 @@ body.hot-mode main{max-width:1440px}
           var b = el("rect", { x: ex + 1, y: ey, width: Math.max(4, ew - 2), height: eh, rx: 3, fill: col, stroke: r.e.assumed ? "#d07a1c" : "#7d8fa5", "stroke-width": r.e.assumed ? 1.6 : 1 }, gEl);
           el("title", {}, b, (r.e.name || TY[r.e.t][1]) + ": " + f(r.QT, 1) + " кВт" + (r.hd ? ", Lк = " + f(r.Lk, 3) + " м³/с" : ""));
           var cx = ex + ew / 2, top = g.hd ? yF - g.hd.H * ky + 2 : yC + 40;
-          var sw = r.hd ? 2 + 12 * Math.sqrt((r.Lk || 0) / maxLk) : 3;
+          var sw = r.hd ? 2 + 12 * Math.sqrt(Math.min(1, Math.max(0, (r.Lk || 0) / maxLk || 0))) : 3;
           if (r.sens > 0) el("path", { class: "plume", d: "M" + cx + " " + (ey - 3) + " C " + (cx - 8) + " " + (ey - 30) + ", " + (cx + 8) + " " + (top + 30) + ", " + cx + " " + top, stroke: r.hd ? "rgba(224,96,44,.55)" : "rgba(224,96,44,.3)", "stroke-width": sw }, gEl);
           if (ew > 26 && i === 0) { var ic = el("g", { transform: "translate(" + (cx - 9) + "," + (ey + Math.max(2, eh / 2 - 9)) + ") scale(.56)", color: "#46607d" }, gEl); ic.innerHTML = '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">' + (I[r.e.t] || I.other) + "</g>"; }
           ex += ew;
@@ -7964,7 +8009,7 @@ body.hot-mode main{max-width:1440px}
     }
     // температура
     el("text", { x: 930, y: yF - 14, "text-anchor": "end", "font-size": 42, "font-weight": 700, fill: !R.hasLim || !isFinite(R.tk) ? "#14263d" : R.ok ? "#1f7a4a" : "#c0392b" }, svg, isFinite(R.tk) ? f(R.tk, 1) + " °C" : "—");
-    el("text", { x: 930, y: yF - 62, "text-anchor": "end", "font-size": 15, fill: "#627388" }, svg, !R.hasT0 ? "в цехе · выберите t0 у зонтов" : R.hasLim ? "в цехе · допустимо " + f(R.tlim, 1) + " °C" : "в цехе · критерий не выбран");
+    el("text", { x: 930, y: yF - 62, "text-anchor": "end", "font-size": 15, fill: "#627388" }, svg, !R.hasT0 ? "в цехе · выберите t0 у зонтов" : R.hasLim ? "в цехе · допустимо " + f(R.tlim, 1) + " °C" : "в цехе · " + R.limWhy);
     el("text", { x: 44, y: yF + 26, "font-size": 13.5, fill: "#7d8fa5" }, svg, "Высота " + f(R.p.H, 1) + " м · зонты на " + f(R.p.Hz, 1) + " м · ширина картинки — по размерам зонтов");
     if (!S.eq.length) el("text", { x: 500, y: 190, "text-anchor": "middle", "font-size": 19, fill: "#627388" }, svg, "Добавьте оборудование в карточках ниже");
   }
@@ -7987,7 +8032,7 @@ body.hot-mode main{max-width:1440px}
     thermo(R);
     $("hk-t").innerHTML = isFinite(R.tk) ? f(R.tk, 1) + " <small>°C</small>" : "—";
     var st = $("hk-state");
-    st.textContent = !R.hasEq ? "нет оборудования под зонтами" : !R.hasT0 ? "выберите t0 удаляемого через зонты воздуха" : !R.valid ? "нет расчёта: проверьте исходные данные" : !R.hasLim ? "выберите критерий допустимой температуры" : R.ok ? "в норме: допустимо " + f(R.tlim, 1) + " °C" : "жарко на " + f(R.tk - R.tlim, 1) + " °C";
+    st.textContent = !R.hasEq ? "нет оборудования под зонтами" : !R.hasT0 ? "выберите t0 удаляемого через зонты воздуха" : !R.valid ? "нет расчёта: проверьте исходные данные" : !R.hasLim ? R.limWhy : R.ok ? "в норме: допустимо " + f(R.tlim, 1) + " °C" : "жарко на " + f(R.tk - R.tlim, 1) + " °C";
     st.className = "state " + (!R.valid || !R.hasLim ? "warn" : R.ok ? "ok" : "bad");
     document.querySelectorAll("[data-t0eff]").forEach((sp) => {
       var k = sp.dataset.t0eff, Rk = calc({ p: Object.assign({}, S.p, { t0m: k }), hoods: S.hoods, eq: S.eq });
@@ -7997,14 +8042,14 @@ body.hot-mode main{max-width:1440px}
     $("hk-vtext").innerHTML = R.hasEq ? "Тепло в помещение <b>" + f(R.Q / 1000, 1) + " кВт</b>, зонты удаляют <b>" + f(R.L0, 0) + " м³/ч</b>." + (R.hasT0 ? "" : " Приток и температура в цехе появятся после выбора t0.") + (R.QxNow > 0 ? " Охлаждение притока: <b>" + f(R.QxNow, 1) + " кВт</b>." : "") : "";
     // ползунки
     var fin = (x) => (isFinite(x) ? x : 0);
-    var lp = $("hk-lp"), mx = Math.max(10000, Math.ceil(Math.max(R.L0 * 4, fin(R.Lq) * 1.3, fin(R.Lp) * 1.2) / 1000) * 1000);
+    var lp = $("hk-lp"), mx = Math.min(200000, Math.max(10000, Math.ceil(Math.max(fin(R.L0) * 4, fin(R.Lq) * 1.3, fin(R.Lp) * 1.2) / 1000) * 1000));
     lp.min = 0; lp.max = mx; lp.step = 100;
     if (document.activeElement !== lp) lp.value = Math.round(fin(R.Lp));
     $("hk-lp-v").textContent = f(R.Lp, 0) + " м³/ч";
     $("hk-lp-tag").textContent = R.given ? "задан" : "по балансу";
     $("hk-lp-min").textContent = "0"; $("hk-lp-max").textContent = f(mx, 0);
     $("hk-lp-bal").hidden = !R.given;
-    var tp = $("hk-tp"); tp.max = (Math.round(R.tp0 * 10) / 10).toFixed(1);
+    var tp = $("hk-tp"); tp.max = isFinite(R.tp0) ? (Math.round(R.tp0 * 10) / 10).toFixed(1) : "40";
     if (document.activeElement !== tp) tp.value = R.tp;
     $("hk-tp-v").textContent = f(R.tp, 1) + " °C";
     $("hk-tp-tag").textContent = R.cooled ? "охлаждение " + f(R.QxNow, 1) + " кВт" : "без охлаждения";
@@ -8015,13 +8060,15 @@ body.hot-mode main{max-width:1440px}
     var fx = "";
     if (!R.hasEq) fx = '<p class="hint">Добавьте оборудование под зонт — появится расчёт.</p>';
     else if (!R.hasT0) fx = '<p class="hint">Выберите температуру удаляемого через зонты воздуха (t0) в блоке «Критерии» — появятся баланс и режимы притока.</p>';
-    else if (!R.valid) fx = '<p class="hint">Расчёт не сходится: проверьте исходные данные.</p>';
-    else if (!R.hasLim) fx = '<p class="hint">Выберите критерий допустимой температуры в блоке «Критерии» — появятся режимы притока.</p>';
+    else if (!R.valid) fx = '<p class="hint">Нет расчёта: исправьте исходные данные, отмеченные красным в списке замечаний.</p>';
+    else if (!R.hasLim) fx = '<p class="hint">' + (S.p.crit === "own" ? "Задайте своё значение допустимой температуры" : "Выберите критерий допустимой температуры") + ' в блоке «Критерии» — появятся режимы притока.</p>';
     else {
       if (R.ok) fx += '<p class="hint" style="margin:0 0 4px">Сейчас в норме. Режимы ровно на пределе ' + f(R.tlim, 1) + " °C:</p>";
-      fx += '<button type="button" data-fix="cool"' + (R.tpr >= R.tp0 - 0.05 ? " disabled" : "") + '><b>Охладить приток до ' + f(Math.min(R.tpr, R.tp0), 1) + " °C</b><br>" +
-        (R.tpr >= R.tp0 - 0.05 ? "охлаждение не нужно при этом расходе" : "явный холод " + f(R.Qx, 1) + " кВт при " + f(R.Lp, 0) + " м³/ч") + "</button>";
-      fx += '<button type="button" data-fix="flow"' + (isFinite(R.Lq) ? "" : " disabled") + ">" + (isFinite(R.Lq) ? "<b>Без охлаждения: приток " + f(Math.ceil(R.Lq / 100) * 100, 0) + " м³/ч</b><br>кратность " + f(R.kq, 0) + " 1/ч, приток наружным воздухом " + f(R.tp0, 1) + " °C" : "<b>Только расходом — нельзя</b><br>" + R.LqWhy) + "</button>";
+      var noCool = !isFinite(R.tpr) || R.tpr >= R.tp0 - 0.05;
+      fx += '<button type="button" data-fix="cool"' + (noCool ? " disabled" : "") + ">" +
+        (!isFinite(R.tpr) ? "<b>Охлаждением — нельзя</b><br>" + R.coolNo :
+         "<b>Охладить приток до " + f(R.tpr, 1) + " °C</b><br>" + (noCool ? "охлаждение не нужно при этом расходе" : "явный холод " + f(R.Qx, 1) + " кВт при " + f(R.coolL, 0) + " м³/ч")) + "</button>";
+      fx += '<button type="button" data-fix="flow"' + (isFinite(R.Lq) ? "" : " disabled") + ">" + (isFinite(R.Lq) ? "<b>Без охлаждения: приток " + f(R.Lrec, 0) + " м³/ч</b><br>кратность " + f(R.kq, 0) + " 1/ч, приток наружным воздухом " + f(R.tp0, 1) + " °C" : "<b>Только расходом — нельзя</b><br>" + R.LqWhy) + "</button>";
     }
     $("hk-fix").innerHTML = fx;
     $("hk-fix-title").textContent = R.hasLim ? "Чтобы было " + f(R.tlim, 1) + " °C" : "Как получить допустимую температуру";
@@ -8068,8 +8115,8 @@ body.hot-mode main{max-width:1440px}
     st("Всего", "ΣQ", "", f(R.Q, 0), "Вт", "", true);
     sec("Температура в цехе");
     st("tкух", "(ΣQ/c + Gп·tпр + Gс·tс) / (Gп + Gс)", "(" + f(R.Q, 0) + "/1005 + " + f(R.Gp, 3) + "·" + f(R.tp, 1) + " + " + f(R.Gc, 3) + "·" + f(p.tc, 1) + ") / (" + f(R.Gp, 3) + " + " + f(R.Gc, 3) + ")", f(R.tk, 1), "°C", "п. 11.2.4", true);
-    st("Допустимая t", "tдоп", "", R.hasLim ? f(R.tlim, 1) : "не выбрана", R.hasLim ? "°C" : "", esc(R.limSrc));
-    st("Нужная t притока", "tдоп − (ΣQ/c − Gс·(tдоп − tс)) / Gп", "", f(R.tpr, 1), "°C", "тот же баланс");
+    st("Допустимая t", "tдоп", "", R.hasLim ? f(R.tlim, 1) : S.p.crit === "own" ? "не задана" : "не выбрана", R.hasLim ? "°C" : "", esc(R.limSrc));
+    st("Нужная t притока", "tкух(tпр) = tдоп при Lп = " + f(R.coolL, 0) + " м³/ч; Gп и Gс пересчитываются с плотностью", "", isFinite(R.tpr) ? f(R.tpr, 1) : "—", "°C", "тот же баланс, подбор");
     st("Холод для этого", "Gп·c·(tпр,0 − tпр)", "", f(R.Qx, 1), "кВт", "только явный");
     st("Приток без охлаждения", "Gп из баланса при tкух = tдоп", "", isFinite(R.Lq) ? f(R.Lq, 0) : "—", "м³/ч", "п. 11.2.4");
     $("hk-steps").innerHTML = '<thead><tr><th style="text-align:left">№</th><th style="text-align:left">Величина</th><th style="text-align:left">Формула и подстановка</th><th style="text-align:right">Значение</th><th></th><th style="text-align:left">Основание</th></tr></thead><tbody>' + rows.join("") + "</tbody>";
@@ -8085,7 +8132,7 @@ body.hot-mode main{max-width:1440px}
   function ref() {
     var c = selfCheck();
     $("hk-ref").innerHTML = "<h3>Методика</h3><p>" + AV + " «Вентиляция горячих цехов предприятий общественного питания» (утв. приказом Президента НП «АВОК» от 06.06.2007 № 8, введены с 01.09.2007) — это рекомендации НП «АВОК» (Россия). Их действие в Республике Казахстан не подтверждено: в перечне АГСК-1 (по состоянию на июнь 2025 г.) документов АВОК нет. Р НП «АВОК» 7.9-2019 не проверялась на то, заменяет ли она 7.3-2007. Приложения А и Б справочные: приоритет у паспортных данных оборудования.</p>" +
-      "<p>Нормы РК рядом: СП РК 3.02-121-2012 «Объекты общественного питания» (издание 2023 г.): п. 4.4.4.6 — температура в горячем цехе 25 °С; п. 4.6.2.25 — температура для расчёта воздухообмена: удаляемого через зонты 42 °С, под потолком 30 °С; п. 4.6.2.26 — зонт больше поверхности приготовления не менее чем на 15 см. Критерии допустимой температуры и t0 выбирает проектировщик в блоке «Критерии».</p>" +
+      "<p>Нормы РК рядом: СП РК 3.02-121-2012 «Объекты общественного питания» (издание 2023 г.): п. 4.4.4.6 — температура в горячем цехе 25 °С; п. 4.6.2.25 — температура для расчёта воздухообмена: удаляемого через зонты 42 °С, под потолком 30 °С; п. 4.6.2.26 — зонт больше поверхности приготовления не менее чем на 15 см. Критерии допустимой температуры и t0 выбирает проектировщик в блоке «Критерии». Значений по умолчанию у них нет. Файлы расчёта из прежних версий открываются со сброшенным выбором, числа в полях «своё значение» сохраняются.</p>" +
       "<h3>Формулы</h3><ul><li>(1) Lк = 5·10⁻³·Qк^⅓·(z + 1,7D)^⁵⁄₃·r; r: свободно 1, у стены 0,63·B/A в пределах 0,63–1, в углу 0,4</li><li>(2) Qк = QT·Кя·Кк·Ко; (3) D = 2AB/(A + B)</li><li>(4) L0 = Σ(Lк + Lr)·a / Кко; (5) Lr = 3,75·10⁻⁷·QT·Ко (QT в Вт)</li><li>(7) Gп = ΣL0·ρ0 + Lв·ρв − Lс·ρс</li><li>п. 11.2.4: ΣQ = Gп·c·(tкух − tпр) + Gс·c·(tкух − tс)</li><li>п. 5.2.3.1: вылет зонта x = 0,2 м при H − h ≤ 1,2 м, иначе x = 0,2 + (H − h − 1,2)·0,208 м; ≥ 0,4 м при дверцах (п. 5.2.3). Размер «авто» = оборудование + требуемый вылет, округлено вверх до 0,1 м</li></ul>" +
       "<h3>Значения по умолчанию</h3><ul>" + P.map((r) => "<li><b>" + r[1] + "</b>: " + esc(r[5]) + "</li>").join("") +
       "<li><b>Сноска к табл. А.1, «Духовка, плита»</b>: значения умножаются на поправку по типу конфорок — эл.: индукционная 0,35, сплошная стальная плита 1,3; газ: закрытое пламя 1,2, керамическая 0,8. Выбирается в карточке оборудования.</li>" +
@@ -8174,8 +8221,8 @@ body.hot-mode main{max-width:1440px}
   $("hk-tp-off").addEventListener("click", () => { S.p.tOhl = ""; update(); });
   $("hk-fix").addEventListener("click", (e) => {
     var b = e.target.closest("[data-fix]"); if (!b || b.disabled) return; var R = calc(S);
-    if (b.dataset.fix === "cool") { if (!R.given) S.p.Lzad = String(Math.round(R.Lp / 100) * 100); var R2 = calc(S); S.p.tOhl = String(Math.floor(R2.tpr * 10) / 10); }
-    else { S.p.Lzad = String(Math.ceil(R.Lq / 100) * 100); S.p.tOhl = ""; }
+    if (b.dataset.fix === "cool") { if (!isFinite(R.tpr) || R.tpr >= R.tp0 - 0.05) return; S.p.Lzad = String(R.coolL); S.p.tOhl = String(R.tpr); }
+    else { S.p.Lzad = String(R.Lrec); S.p.tOhl = ""; }
     update();
   });
   $("hk-how").addEventListener("toggle", () => update());
@@ -8183,13 +8230,13 @@ body.hot-mode main{max-width:1440px}
   $("hk-clear").addEventListener("click", () => { if (!confirm("Убрать всё оборудование и зонты? Условия останутся.")) return; S.eq = []; S.hoods = [mkHood(1)]; S.p.obj = ""; S.p.Lzad = ""; S.p.tOhl = ""; UI.palette = S.hoods[0].id; rebuild(); });
   $("hk-save").addEventListener("click", () => {
     var name = (S.p.obj || "горячий цех").replace(/[\\/:*?"<>|]+/g, "_").slice(0, 60), a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([JSON.stringify({ format: "hot-shop-v3", date: new Date().toISOString().slice(0, 10), data: S }, null, 1)], { type: "application/json" }));
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({ format: FMT, date: new Date().toISOString().slice(0, 10), data: S }, null, 1)], { type: "application/json" }));
     a.download = "Горячий цех — " + name + ".json"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   });
   $("hk-open").addEventListener("click", () => $("hk-file").click());
   $("hk-file").addEventListener("change", (e) => {
     var file = e.target.files[0]; if (!file) return;
-    file.text().then((txt) => { var s = JSON.parse(txt).data; if (!s || !s.p || !Array.isArray(s.hoods) || !Array.isArray(s.eq)) throw 0; S = clean(s); uid = Math.max(1, ...S.hoods.map((h) => h.id), ...S.eq.map((x) => x.id)) + 1; rebuild(); })
+    file.text().then((txt) => { var j = JSON.parse(txt), s = j && j.data; if (!s || !s.p || !Array.isArray(s.hoods) || !Array.isArray(s.eq)) throw 0; S = clean(s, j.format === FMT); uid = Math.max(1, ...S.hoods.map((h) => h.id), ...S.eq.map((x) => x.id)) + 1; rebuild(); })
       .catch(() => alert("Файл не похож на расчёт горячего цеха с этого сайта.")).finally(() => { e.target.value = ""; });
   });
   $("hk-print").addEventListener("click", () => { $("hk-how").open = true; document.querySelectorAll("#hot-panel details").forEach((d) => { d.open = true; }); update(); window.print(); });
