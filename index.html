@@ -7830,21 +7830,22 @@ body.hot-mode main{max-width:1440px}
     if (!R.hasT0) { R.Lq = NaN; R.LqWhy = "Выберите температуру удаляемого через зонты воздуха (t0)"; }
     else if (!R.valid) { R.Lq = NaN; R.LqWhy = "Нет расчёта: проверьте исходные данные"; }
     else if (!R.hasLim) { R.Lq = NaN; R.LqWhy = R.limWhy[0].toUpperCase() + R.limWhy.slice(1); }
-    else if (R.tlim <= R.tp0) { R.Lq = NaN; R.LqWhy = "Без охлаждения нельзя: приточный воздух " + f(R.tp0, 1) + " °C теплее допустимых " + f(R.tlim, 1) + " °C"; }
     else {
-      // Наименьший приток наружным воздухом tпр,0, при котором tкух = tдоп. Переток Gс = Gвыт − Gп в пределах Gс,min…Gс,max (п. 7.1);
-      // при Gп > Gвыт − Gс,min излишек уходит общеобменной вытяжкой. Gп не меньше Gвыт − Gс,max — иначе вытяжку не возместить (формула (7))
-      var q = R.Q / C_AIR, Glo = Math.max(R.Gout - R.Gcmax, 0);
+      // Наименьший приток наружным воздухом tпр,0, при котором tкух ≤ tдоп. Переток Gс = Gвыт − Gп в пределах Gс,min…Gс,max (п. 7.1);
+      // при Gп > Gвыт − Gс,min излишек уходит общеобменной вытяжкой. Нижняя граница Gп — большее из Gвыт − Gс,max (иначе вытяжку
+      // не возместить, формула (7)) и нормы наружного воздуха N·qнар. На каждом участке tкух(Gп) монотонна, поэтому ищем по участкам
+      var q = R.Q / C_AIR, rq = rho(R.tp0) / 3600, Gmin = Math.max(R.Gout - R.Gcmax, 0, R.Lpmin * rq), G1 = R.Gout - R.Gcmin, Gq = NaN;
       var tAt = (Gp) => { var Gc = Math.min(R.Gcmax, Math.max(R.Gcmin, R.Gout - Gp)); return (q + Gp * R.tp0 + Gc * p.tc) / (Gp + Gc); };
-      var GB = (q - R.Gcmin * (R.tlim - p.tc)) / (R.tlim - R.tp0), Gq;
-      if (tAt(Glo) <= R.tlim) Gq = Glo; // хватает минимума при наибольшем перетоке (переток не теплее притока или тепла мало)
-      else if (p.tc > R.tp0) { var GA = (q - R.Gout * (R.tlim - p.tc)) / (p.tc - R.tp0); Gq = GA <= R.Gout - R.Gcmin ? GA : GB; }
-      else Gq = GB; // переток не теплее притока: на участке баланса t не падает, нужен приток сверх баланса при Gс,min
-      Gq = Math.max(Gq, Glo);
-      R.Lq = Gq / rho(R.tp0) * 3600;
-      // Округление вверх до 100 м³/ч; если переток холоднее притока, лишний приток греет цех — тогда мельче
-      var rq = rho(R.tp0) / 3600;
-      R.Lrec = [100, 10, 1].map((st) => Math.ceil(R.Lq / st - 1e-9) * st).find((L) => tAt(L * rq) <= R.tlim + 1e-9) || Math.ceil(R.Lq);
+      var ok = (Gp) => tAt(Gp) <= R.tlim + 1e-9;
+      if (ok(Gmin)) Gq = Gmin;
+      else if (Gmin < G1 && ok(G1)) Gq = Math.max(Gmin, (q - R.Gout * (R.tlim - p.tc)) / (p.tc - R.tp0)); // участок баланса: Gп + Gс = Gвыт
+      else if (R.tlim > R.tp0) Gq = Math.max(Gmin, G1, (q - R.Gcmin * (R.tlim - p.tc)) / (R.tlim - R.tp0)); // сверх баланса при Gс,min
+      if (!isFinite(Gq)) { R.Lq = NaN; R.LqWhy = "Без охлаждения нельзя: приточный воздух " + f(R.tp0, 1) + " °C, допустимо " + f(R.tlim, 1) + " °C, и переток этого не покрывает"; }
+      else {
+        R.Lq = Gq / rq;
+        // Округление вверх до 100 м³/ч; если переток холоднее притока, лишний приток греет цех — тогда мельче
+        R.Lrec = [100, 10, 1].map((st) => Math.ceil(R.Lq / st - 1e-9) * st).find((L) => ok(L * rq)) || Math.ceil(R.Lq);
+      }
     }
     R.kq = R.Lq / R.V;
     return R;
