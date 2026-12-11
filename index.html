@@ -369,6 +369,134 @@ body.duct-mode main{max-width:none}
 #axf-mot tr.sel td,#axf-dims tr.sel td{background:var(--ok-bg);color:var(--ok-ink);font-weight:600}
 #axf-dims td,#axf-dims th{padding:4px 6px}
 </style>
+<style>
+#hot-panel{--hk-ok:#1f7a4a;--hk-ok-bg:#e5f4ea;--hk-bad:#c0392b;--hk-bad-bg:#fbe9e6;--hk-warn:#8a5a00;--hk-warn-bg:#fff3d6;--hk-cold:#1d6fd1;--hk-heat:#e0602c;--hk-card:#fff}
+body.hot-mode main{max-width:1440px}
+#hot-panel .hk{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+#hot-panel .hk-main{display:flex;flex-direction:column;gap:18px;min-width:0}
+#hot-panel .hk-side{position:sticky;top:12px;display:flex;flex-direction:column;gap:14px}
+#hot-panel .card{background:var(--hk-card);border:1px solid var(--line);border-radius:14px;padding:18px}
+#hot-panel .card h2{margin:0 0 12px;font-size:1rem}
+#hot-panel .hk-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#hot-panel .hk-top input.obj{flex:1 1 260px;border:0;border-bottom:1px dashed #c9d4e1;font-size:1.125rem;font-weight:600;color:var(--ink);padding:4px 2px;background:none;min-width:0}
+#hot-panel .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#f6f9fc;border-radius:999px;padding:6px 12px;font-size:.8125rem;color:#394d65;cursor:pointer}
+#hot-panel .chip:hover{background:#eaf3ff;border-color:#9cc2ee}
+#hot-panel .chip b{color:var(--ink);font-variant-numeric:tabular-nums}
+#hot-panel .chip.on{background:#eaf3ff;border-color:#82afe7;color:#185da7}
+#hot-panel .hk-cond{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 14px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+#hot-panel .hk-cond label{font-size:.75rem;color:var(--muted);display:block}
+#hot-panel .hk-cond input,#hot-panel .hk-cond select{display:block;width:100%;margin-top:4px;border:1px solid #c9d4e1;border-radius:6px;padding:7px 8px;font-size:.875rem;color:var(--ink);background:#fff}
+#hot-panel .hk-cond .wide{grid-column:1/-1;font-size:.75rem;color:var(--muted);margin:4px 0 -2px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+#hot-panel .scene{width:100%;height:auto;display:block;border-radius:10px}
+#hot-panel .scene .plume{fill:none;stroke-linecap:round;stroke-dasharray:6 10;animation:hk-rise 1.6s linear infinite}
+#hot-panel .scene .sup{stroke:var(--hk-cold);stroke-width:2.2;fill:none;stroke-dasharray:5 6;animation:hk-fall 1.4s linear infinite}
+#hot-panel .scene .hood{cursor:pointer}
+#hot-panel .scene .hood:hover polygon{filter:brightness(.93)}
+#hot-panel .scene text{font-family:inherit}
+@keyframes hk-rise{to{stroke-dashoffset:-32}}
+@keyframes hk-fall{to{stroke-dashoffset:-22}}
+@media (prefers-reduced-motion:reduce){#hot-panel .scene .plume,#hot-panel .scene .sup{animation:none}}
+#hot-panel .hoods{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+#hot-panel .hood-card{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:10px}
+#hot-panel .hood-card.sel{border-color:#82afe7;box-shadow:0 0 0 3px #e3efff}
+#hot-panel .hood-card.nohood{background:#fafbfd;border-style:dashed}
+#hot-panel .hood-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+#hot-panel .hood-head input{font-weight:600;font-size:.9375rem;border:0;border-bottom:1px dashed transparent;width:9em;color:var(--ink);background:none;padding:2px 0}
+#hot-panel .hood-head input:hover,#hot-panel .hood-head input:focus{border-bottom-color:#c9d4e1}
+#hot-panel .hood-head .L{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink);white-space:nowrap}
+#hot-panel .hood-sub{font-size:.75rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+#hot-panel label.hood-sub{flex-wrap:nowrap}
+#hot-panel .seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+#hot-panel .seg button{border:0;background:#fff;padding:3px 8px;font-size:.75rem;color:var(--muted)}
+#hot-panel .seg button.on{background:#eaf3ff;color:#185da7;font-weight:600}
+#hot-panel .eqs{display:flex;flex-direction:column;gap:6px}
+#hot-panel .eq{border:1px solid #e3e9f1;border-radius:9px;background:#fbfcfe}
+#hot-panel .eq-row{display:flex;align-items:center;gap:8px;padding:6px 8px;cursor:pointer}
+#hot-panel .eq-row svg{flex:none;width:30px;height:30px}
+#hot-panel .eq-row .nm{flex:1;min-width:0;font-size:.8125rem;color:var(--ink);line-height:1.25}
+#hot-panel .eq-row .nm small{display:block;color:var(--muted);font-size:.72rem}
+#hot-panel .stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:6px;background:#fff}
+#hot-panel .stepper button{border:0;background:none;width:24px;height:26px;color:#185da7;font-size:1rem;padding:0}
+#hot-panel .stepper span{min-width:22px;text-align:center;font-size:.8125rem;font-weight:600}
+#hot-panel .eq-edit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:4px 10px 10px}
+#hot-panel .eq-edit label{font-size:.7rem;color:var(--muted)}
+#hot-panel .eq-edit input,#hot-panel .eq-edit select{display:block;width:100%;margin-top:3px;border:1px solid #c9d4e1;border-radius:5px;padding:5px 6px;font-size:.8125rem;background:#fff;color:var(--ink)}
+#hot-panel .eq-edit .full{grid-column:1/-1}
+#hot-panel .eq-edit .calc{grid-column:1/-1;font-size:.72rem;color:var(--muted);background:#f3f6fa;border-radius:6px;padding:6px 8px;line-height:1.5}
+#hot-panel .eq-edit .rm{grid-column:1/-1;justify-self:start;border:0;background:none;color:var(--hk-bad);font-size:.75rem;padding:2px 0}
+#hot-panel .add{border:1px dashed #a9c3e3;border-radius:9px;background:#f7fbff;color:#185da7;padding:8px;font-size:.8125rem;width:100%}
+#hot-panel .add:hover{background:#eaf3ff}
+#hot-panel .palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;padding:8px;border:1px solid #d6e4f5;border-radius:10px;background:#f7fbff}
+#hot-panel .palette button{border:1px solid var(--line);border-radius:8px;background:#fff;padding:6px 4px;font-size:.72rem;color:#394d65;display:flex;flex-direction:column;align-items:center;gap:3px;line-height:1.15}
+#hot-panel .palette button:hover{border-color:#82afe7;background:#eef6ff}
+#hot-panel .palette svg{width:28px;height:28px}
+#hot-panel .ovh{font-size:.72rem;padding:2px 7px;border-radius:5px}
+#hot-panel .ok{color:var(--hk-ok);background:var(--hk-ok-bg)}
+#hot-panel .bad{color:var(--hk-bad);background:var(--hk-bad-bg)}
+#hot-panel .warn{color:var(--hk-warn);background:var(--hk-warn-bg)}
+#hot-panel .hood-dim{display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;font-size:.7rem;color:var(--muted)}
+#hot-panel .hood-card.dims .hood-dim{display:grid}
+#hot-panel .hood-dim input{display:block;width:100%;margin-top:3px;border:1px solid #c9d4e1;border-radius:5px;padding:4px 5px;font-size:.78rem}
+#hot-panel .linkbtn{border:0;background:none;color:#185da7;font-size:.75rem;padding:0;text-decoration:underline;text-underline-offset:3px}
+/* правая колонка */
+#hot-panel .crit fieldset{border:0;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:6px}
+#hot-panel .crit fieldset:last-child{margin-bottom:0}
+#hot-panel .crit legend{font-size:.8125rem;font-weight:600;color:var(--ink);margin-bottom:6px;padding:0}
+#hot-panel .crit .opt{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:9px;padding:7px 9px;cursor:pointer;font-size:.8125rem;color:#394d65;line-height:1.35}
+#hot-panel .crit .opt.on{border-color:#82afe7;background:#f3f8ff}
+#hot-panel .crit .opt input[type=radio]{margin:2px 0 0;accent-color:#1765c1;flex:none}
+#hot-panel .crit .opt b{color:var(--ink)}
+#hot-panel .crit .opt small{display:block;color:var(--muted);font-size:.72rem;margin-top:2px}
+#hot-panel .crit .opt .cur{font-weight:500;color:#185da7}
+#hot-panel .crit .opt input[type=number]{width:4.5em;border:1px solid #c9d4e1;border-radius:5px;padding:2px 5px;font-size:.8125rem;margin-left:4px}
+#hot-panel .crit .need{margin:2px 0 0;font-size:.78rem;padding:7px 10px;border-radius:7px;color:var(--hk-warn);background:var(--hk-warn-bg)}
+#hot-panel .crit .hint{margin:2px 0 0;font-size:.72rem;color:var(--muted)}
+#hot-panel .eq-edit .tv{margin:0;font-size:.72rem;line-height:1.45;color:var(--hk-warn);background:var(--hk-warn-bg);border-radius:6px;padding:6px 8px}
+#hot-panel .ref td.note{text-align:left;font-size:.74rem;color:var(--hk-warn);background:var(--hk-warn-bg)}
+#hot-panel .verdict{display:flex;gap:14px;align-items:stretch}
+#hot-panel .thermo{flex:none;width:64px}
+#hot-panel .big{font-size:2.6rem;font-weight:700;letter-spacing:-.03em;color:var(--ink);line-height:1;font-variant-numeric:tabular-nums}
+#hot-panel .big small{font-size:1rem;font-weight:500;color:var(--muted)}
+#hot-panel .state{display:inline-block;margin-top:8px;font-size:.8125rem;font-weight:600;padding:5px 9px;border-radius:6px}
+#hot-panel .vtext{font-size:.8125rem;color:#394d65;line-height:1.5;margin-top:8px}
+#hot-panel .slider{margin-top:4px}
+#hot-panel .slider .lab{display:flex;justify-content:space-between;align-items:baseline;font-size:.8125rem;color:#394d65}
+#hot-panel .slider .lab b{font-size:1.125rem;color:var(--ink);font-variant-numeric:tabular-nums}
+#hot-panel .slider input[type=range]{width:100%;margin:8px 0 2px;accent-color:#1765c1}
+#hot-panel .slider .ticks{display:flex;justify-content:space-between;font-size:.7rem;color:var(--muted)}
+#hot-panel .slider .tag{font-size:.7rem;padding:2px 6px;border-radius:4px;background:#edf3fa;color:#486580}
+#hot-panel .fix{display:flex;flex-direction:column;gap:8px}
+#hot-panel .fix button{text-align:left;border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px 12px;font-size:.8125rem;color:#394d65;line-height:1.4}
+#hot-panel .fix button:hover:not(:disabled){border-color:#82afe7;background:#f3f8ff}
+#hot-panel .fix button b{color:var(--ink);font-size:.9375rem}
+#hot-panel .fix button:disabled{opacity:.65;cursor:default}
+#hot-panel .bars .bar{display:flex;height:22px;border-radius:6px;overflow:hidden;margin:4px 0 2px;background:#eef2f7}
+#hot-panel .bars .bar i{display:block;height:100%}
+#hot-panel .bars .leg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:.72rem;color:var(--muted);margin-bottom:10px}
+#hot-panel .bars .leg span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;background:var(--c);vertical-align:-1px}
+#hot-panel .bars h3{font-size:.8125rem;margin:0;display:flex;justify-content:space-between}
+#hot-panel .warns{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+#hot-panel .warns li{font-size:.78rem;padding:7px 10px;border-radius:7px;line-height:1.4}
+#hot-panel .tools{display:flex;flex-wrap:wrap;gap:6px}
+#hot-panel .tools button{border:1px solid var(--line);border-radius:6px;background:#fff;color:#185da7;padding:6px 10px;font-size:.78rem}
+#hot-panel .tools button:hover{background:#f0f6ff}
+#hot-panel details.how>summary{font-weight:600;font-size:.9375rem;padding:2px 0}
+#hot-panel .steps{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:12px;font-variant-numeric:tabular-nums}
+#hot-panel .steps td{padding:5px 6px;border-bottom:1px solid #edf1f6;vertical-align:top}
+#hot-panel .steps td.f{font-family:Consolas,Menlo,monospace;font-size:.74rem;color:#394d65}
+#hot-panel .steps td.v{text-align:right;font-weight:600;white-space:nowrap}
+#hot-panel .steps td.s{color:var(--muted);font-size:.72rem}
+#hot-panel .steps tr.sec td{background:#edf2f8;font-weight:600}
+#hot-panel .steps tr.key td{background:#fffbea}
+#hot-panel .ref{font-size:.8rem;line-height:1.55;color:#394d65}
+#hot-panel .ref h3{margin:14px 0 4px;font-size:.875rem}
+#hot-panel .ref ul{margin:4px 0;padding-left:18px}
+#hot-panel .ref table{border-collapse:collapse;font-size:.78rem}
+#hot-panel .ref td,#hot-panel .ref th{padding:4px 8px;border-bottom:1px solid #edf1f6;text-align:right}
+#hot-panel .ref td:first-child,#hot-panel .ref th:first-child{text-align:left}
+@media (max-width:1000px){#hot-panel .hk{grid-template-columns:1fr}#hot-panel .hk-side{position:static}}
+@media print{body.hot-mode .header,body.hot-mode .site-menu,body.hot-mode .menu-backdrop,#hot-panel .tools,#hot-panel .add,#hot-panel .palette,#hot-panel .fix{display:none!important}body.hot-mode main{padding:0;max-width:none}#hot-panel .hk{display:block}#hot-panel .hk-side{position:static}#hot-panel details>*{display:block}#hot-panel .card{break-inside:avoid-page;margin-bottom:10px}#hot-panel .scene .plume,#hot-panel .scene .sup{animation:none}}
+</style>
 </head>
 <body>
 <header class="header"><div class="brand">
@@ -405,6 +533,9 @@ body.duct-mode main{max-width:none}
 <li><a href="#avz-rff" data-go="roof-rff">АВЗ RFF / RFF-SE<small>Крышные, выброс вверх, общеобменные и дымоудаления</small></a></li>
 <li><a href="#avz-rfs" data-go="roof-rfs">АВЗ RFS / RFS-SE<small>Крышные, выброс в стороны, общеобменные и дымоудаления</small></a></li>
 <li><a href="#avz-kv" data-go="roof-kv">АВЗ KV<small>Крышные малые, выброс вверх, общеобменные</small></a></li>
+</ul></div>
+<div class="menu-group"><h2>Методики расчёта</h2><ul>
+<li><a href="#hot-shop" data-go="calc-hot">Горячий цех<small>Ассимиляция теплоизбытков, Р НП АВОК 7.3-2007</small></a></li>
 </ul></div>
 </nav>
 
@@ -1551,6 +1682,79 @@ body.duct-mode main{max-width:none}
  <p class="hint" id="duct-dialog-note"></p></div>
 </dialog>
  <footer>Расчёт по каталогам производителей и формулам · Версия от 06.11.2026</footer>
+<section id="hot-panel" aria-label="Горячий цех: ассимиляция теплоизбытков" hidden>
+<div class="hk">
+<div class="hk-main">
+ <div class="card">
+  <div class="hk-top">
+   <input class="obj" id="hk-obj" type="text" placeholder="Название объекта" aria-label="Объект">
+   <span class="chip" id="hk-cond-btn" role="button" tabindex="0" aria-expanded="false" aria-controls="hk-cond"></span>
+  </div>
+  <div class="hk-cond" id="hk-cond" hidden></div>
+ </div>
+ <div class="card" style="padding:10px">
+  <svg class="scene" id="hk-scene" viewBox="0 0 960 352" role="img" aria-label="Горячий цех в разрезе"></svg>
+ </div>
+ <div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+   <h2 style="margin:0">Зонты и оборудование</h2>
+   <span class="hint">Нажмите на оборудование, чтобы изменить мощность, размеры и тип</span>
+  </div>
+  <div class="hoods" id="hk-hoods"></div>
+ </div>
+ <div class="card">
+  <details class="how" id="hk-how"><summary>Как посчитано — формулы и подстановка</summary><table class="steps" id="hk-steps"></table></details>
+ </div>
+ <div class="card ref">
+  <details><summary style="font-weight:600;font-size:.9375rem">Методика, источники и самопроверка</summary><div id="hk-ref"></div></details>
+ </div>
+</div>
+<aside class="hk-side" aria-label="Результат">
+ <div class="card">
+  <div class="verdict">
+   <svg class="thermo" id="hk-thermo" viewBox="0 0 64 220" aria-hidden="true"></svg>
+   <div style="min-width:0">
+    <div style="font-size:.8125rem;color:var(--muted)">Температура в цехе</div>
+    <div class="big" id="hk-t"></div>
+    <span class="state" id="hk-state"></span>
+    <div class="vtext" id="hk-vtext"></div>
+   </div>
+  </div>
+ </div>
+ <div class="card crit">
+  <h2>Критерии</h2>
+  <div id="hk-crit"></div>
+ </div>
+ <div class="card">
+  <h2>Приток</h2>
+  <div class="slider">
+   <div class="lab"><span>Расход <span class="tag" id="hk-lp-tag"></span></span><b id="hk-lp-v"></b></div>
+   <input type="range" id="hk-lp" aria-label="Расход притока, м³/ч">
+   <div class="ticks"><span id="hk-lp-min"></span><button type="button" class="linkbtn" id="hk-lp-bal">по балансу</button><span id="hk-lp-max"></span></div>
+  </div>
+  <div class="slider" style="margin-top:14px">
+   <div class="lab"><span>Температура <span class="tag" id="hk-tp-tag"></span></span><b id="hk-tp-v"></b></div>
+   <input type="range" id="hk-tp" min="10" step="0.1" aria-label="Температура притока, °C">
+   <div class="ticks"><span>10 °C</span><button type="button" class="linkbtn" id="hk-tp-off">без охлаждения</button><span id="hk-tp-max"></span></div>
+  </div>
+ </div>
+ <div class="card">
+  <h2 id="hk-fix-title">Как получить допустимую температуру</h2>
+  <div class="fix" id="hk-fix"></div>
+ </div>
+ <div class="card bars" id="hk-bars"></div>
+ <ul class="warns" id="hk-warns"></ul>
+ <div class="tools">
+  <button type="button" id="hk-example">Пример АВОК</button>
+  <button type="button" id="hk-clear">Очистить</button>
+  <button type="button" id="hk-save">Сохранить файл</button>
+  <button type="button" id="hk-open">Открыть файл</button>
+  <button type="button" id="hk-print">Печать</button>
+  <input type="file" id="hk-file" accept=".json,application/json" hidden>
+ </div>
+</aside>
+</div>
+</section>
 </main><noscript><p>Для расчёта включите JavaScript в браузере.</p></noscript>
 <script>window.__ASSETS={"nomogram.png": "assets/ec19f1484311c138.png", "quadro-nomogram-10.png": "assets/7647871efff52c3b.png", "quadro-nomogram-15.png": "assets/acaa74465d6bcb29.png", "quadro-nomogram-20.png": "assets/a7bccae8a1ec3d9d.png", "quadro-page-9.png": "assets/4dab1fca5b8457c2.png", "quadro-page-11.png": "assets/9173f78d2d5b5da0.png", "quadro-page-13.png": "assets/181a33167e2446db.png", "atmosfervent-sources.pdf": "#", "schiberg-sources.pdf": "#"};</script>
 <script>(function(){var P={"atmosfervent-sources.pdf":"assets/a91f9bdc08b54098.pdf","schiberg-sources.pdf":"assets/5df1e89a63bcf0c0.pdf"};for(var k in P){window.__ASSETS[k]=P[k];}document.querySelectorAll("a[data-pdf]").forEach(function(a){a.href=window.__ASSETS[a.getAttribute("data-pdf")];});})();</script>
@@ -4599,7 +4803,8 @@ body.duct-mode main{max-width:none}
     rad: ["Радиальные вентиляторы", "АВЗ RAD 100 / RAD 100-SE · подбор по характеристике сети", "Оцифровка каталога"],
     r3: ["Радиальные вентиляторы", "АВЗ RAD 300 / RAD 300-SE · подбор по сети и мощности двигателя", "Оцифровка каталога"],
     axt: ["Осевые вентиляторы", "АВЗ AXT · дымоудаление · рабочая точка по характеристике сети", "Оцифровка каталога"],
-    axf: ["Осевые вентиляторы", "АВЗ AXF · магистральные · рабочая точка по характеристике сети", "Оцифровка каталога"]
+    axf: ["Осевые вентиляторы", "АВЗ AXF · магистральные · рабочая точка по характеристике сети", "Оцифровка каталога"],
+    hot: ["Горячий цех", "Ассимиляция теплоизбытков · Р НП АВОК 7.3-2007 · критерии СП РК 3.02-121-2012", "Расчёт по методике"]
   };
   var toggle = $("menu-toggle"), menu = $("site-menu"), backdrop = $("menu-backdrop");
   // Wide screens: duct layout fills the window from its top edge, so only the tables scroll.
@@ -4641,6 +4846,8 @@ body.duct-mode main{max-width:none}
     $("fan-panel").hidden = true;
     familyTabs.hidden = true;
     document.body.classList.remove("duct-mode");
+    $("hot-panel").hidden = true;
+    document.body.classList.remove("hot-mode");
     $("k1-panel").hidden = true;
     $("ktd-panel").hidden = true;
     $("rad-panel").hidden = true;
@@ -4660,6 +4867,8 @@ body.duct-mode main{max-width:none}
     $("roof-panel").hidden = true;
     familyTabs.hidden = true;
     document.body.classList.remove("duct-mode");
+    $("hot-panel").hidden = true;
+    document.body.classList.remove("hot-mode");
     $("ktd-panel").hidden = true;
     $("rad-panel").hidden = true;
     $("r3-panel").hidden = true;
@@ -4679,6 +4888,8 @@ body.duct-mode main{max-width:none}
     $("k1-panel").hidden = true;
     familyTabs.hidden = true;
     document.body.classList.remove("duct-mode");
+    $("hot-panel").hidden = true;
+    document.body.classList.remove("hot-mode");
     $("rad-panel").hidden = true;
     $("r3-panel").hidden = true;
     $("axt-panel").hidden = true;
@@ -4698,6 +4909,8 @@ body.duct-mode main{max-width:none}
     $("ktd-panel").hidden = true;
     familyTabs.hidden = true;
     document.body.classList.remove("duct-mode");
+    $("hot-panel").hidden = true;
+    document.body.classList.remove("hot-mode");
     $("r3-panel").hidden = true;
     $("axt-panel").hidden = true;
     $("axf-panel").hidden = true;
@@ -4717,6 +4930,8 @@ body.duct-mode main{max-width:none}
     $("rad-panel").hidden = true;
     familyTabs.hidden = true;
     document.body.classList.remove("duct-mode");
+    $("hot-panel").hidden = true;
+    document.body.classList.remove("hot-mode");
     $("axt-panel").hidden = true;
     $("axf-panel").hidden = true;
     $("r3-panel").hidden = false;
@@ -4736,6 +4951,8 @@ body.duct-mode main{max-width:none}
     $("r3-panel").hidden = true;
     familyTabs.hidden = true;
     document.body.classList.remove("duct-mode");
+    $("hot-panel").hidden = true;
+    document.body.classList.remove("hot-mode");
     $("axf-panel").hidden = true;
     $("axt-panel").hidden = false;
     setHead("axt");
@@ -4755,6 +4972,8 @@ body.duct-mode main{max-width:none}
     $("axt-panel").hidden = true;
     familyTabs.hidden = true;
     document.body.classList.remove("duct-mode");
+    $("hot-panel").hidden = true;
+    document.body.classList.remove("hot-mode");
     $("axf-panel").hidden = false;
     setHead("axf");
     markCurrent("fan-axf");
@@ -4773,6 +4992,8 @@ body.duct-mode main{max-width:none}
     $("valve-panel").hidden = true;
     familyTabs.hidden = true;
     document.body.classList.remove("duct-mode");
+    $("hot-panel").hidden = true;
+    document.body.classList.remove("hot-mode");
     $("fan-panel").hidden = false;
     setHead("fan");
     markCurrent("fan-ke");
@@ -4791,6 +5012,8 @@ body.duct-mode main{max-width:none}
     $("duct-panel").hidden = true;
     familyTabs.hidden = true;
     document.body.classList.remove("duct-mode");
+    $("hot-panel").hidden = true;
+    document.body.classList.remove("hot-mode");
     $("valve-panel").hidden = false;
     setHead("valve");
     markCurrent("valve-avz");
@@ -4809,6 +5032,8 @@ body.duct-mode main{max-width:none}
     grillePanels.forEach((id) => { $(id).hidden = true; });
     familyTabs.hidden = true;
     document.body.classList.add("duct-mode");
+    $("hot-panel").hidden = true;
+    document.body.classList.remove("hot-mode");
     $("duct-panel").hidden = false;
     setHead("duct");
     $(mode === "flow" ? "duct-calc-flow" : "duct-calc-speed").checked = true;
@@ -4829,9 +5054,22 @@ body.duct-mode main{max-width:none}
     $("axf-panel").hidden = true;
     familyTabs.hidden = false;
     document.body.classList.remove("duct-mode");
+    $("hot-panel").hidden = true;
+    document.body.classList.remove("hot-mode");
     setHead("grilles");
     if (tabId) $(tabId).click();
     markCurrent(tabId || (document.querySelector('.family-tabs [aria-selected="true"]') || {}).id);
+  }
+  function showHot() {
+    grillePanels.forEach((id) => { $(id).hidden = true; });
+    ["duct-panel", "valve-panel", "fan-panel", "roof-panel", "k1-panel", "ktd-panel", "rad-panel", "r3-panel", "axt-panel", "axf-panel"].forEach((id) => { $(id).hidden = true; });
+    familyTabs.hidden = true;
+    document.body.classList.remove("duct-mode");
+    document.body.classList.add("hot-mode");
+    $("hot-panel").hidden = false;
+    setHead("hot");
+    markCurrent("calc-hot");
+    if (window.__hotRender) window.__hotRender();
   }
   function syncFromHash() {
     if (location.hash === "#duct-speed" || location.hash === "#duct-flow") showDuct(location.hash === "#duct-flow" ? "flow" : "speed");
@@ -4843,6 +5081,7 @@ body.duct-mode main{max-width:none}
     else if (location.hash === "#avz-rad300") showR3();
     else if (location.hash === "#avz-axt") showAXT();
     else if (location.hash === "#avz-axf") showAXF();
+    else if (location.hash === "#hot-shop") showHot();
     else if (location.hash === "#avz-rff" || location.hash === "#avz-rfs" || location.hash === "#avz-kv") showRoof(location.hash.slice(5));
     else showGrilles(null);
   }
@@ -4863,6 +5102,9 @@ body.duct-mode main{max-width:none}
     } else if (go === "fan-ke") {
       history.replaceState(null, "", "#avz-ke");
       showFan();
+    } else if (go === "calc-hot") {
+      history.replaceState(null, "", "#hot-shop");
+      showHot();
     } else if (go === "fan-axf") {
       history.replaceState(null, "", "#avz-axf");
       showAXF();
@@ -7276,6 +7518,654 @@ body.duct-mode main{max-width:none}
   setZoom(zoom);
   window.__axfRender = () => render();
   render();
+})();
+</script>
+<script>
+(function () {
+  // hot-shop v2 — горячий цех в разрезе, Р НП АВОК 7.3-2007
+  var $ = (id) => document.getElementById(id);
+  var KEY = "hot-shop-v3", AV = "Р НП АВОК 7.3-2007", C_AIR = 1005, K_CONV = 0.005;
+  var NS = "http://www.w3.org/2000/svg";
+
+  // Табл. А.1: явные тепловыделения, Вт/кВт (эл. / газ)
+  var A1 = [
+    ["Варение, пропаривание", "Котёл", 35, 100], ["Варение, пропаривание", "Скороварка", 40, null],
+    ["Варение, пропаривание", "Пароварка", 25, null], ["Варение, пропаривание", "Конвекционная паровая духовка", 120, 150],
+    ["Жарка, гриль, выпекание", "Сотейник", 450, 450], ["Жарка, гриль, выпекание", "Сковорода для жарки", 330, 350],
+    ["Жарка, гриль, выпекание", "Барбекю и гриль", 700, 720], ["Жарка, гриль, выпекание", "Духовка для жарки и выпекания", 350, 350],
+    ["Жарка, гриль, выпекание", "Оборудование с горячим воздухом для размораживания", 70, 100],
+    ["Жарка, гриль, выпекание", "Автоматическое устройство для жарки и гриля", 250, null],
+    ["Жарка, гриль, выпекание", "Автоматическая соусница", 150, null], ["Жарка, гриль, выпекание", "Фритюрница", 90, 90],
+    ["Жарка, гриль, выпекание", "Автоматическая фритюрница (с отсосом)", 50, null],
+    ["Жарка, гриль, выпекание", "Автоматическая фритюрница (без отсоса)", 50, null],
+    ["Многофункциональное", "Духовка, плита", 200, 250], ["Для приготовления пищи", "Печь для кастрюль", 200, 250],
+    ["Для приготовления пищи", "Микроволновая печь", 50, null], ["Размораживание", "Водяная ванна для размораживания", 125, 195],
+    ["Поддержание температуры", "Шкаф для горячих блюд", 350, null],
+    ["Охлаждение", "Холодильник (без центрального холодоснабжения)", 700, null], ["Обработка", "Кухонный процессор", 175, null],
+    ["Транспортировка", "Конвейер", 1000, null], ["Зона раздачи", "Раздача горячих продуктов", 125, null],
+    ["Зона раздачи", "Раздача холодных продуктов", 700, null], ["Зона раздачи", "Раздаточный аппарат для посуды", 300, null],
+    ["Зона раздачи", "Автомат для пива и напитков", 100, null]
+  ];
+
+  // Сноска к табл. А.1, строка «Духовка, плита»: «Значения следует умножить на поправочный коэффициент в зависимости от типа конфорок»
+  var PLITA = "Духовка, плита";
+  var SUBK = {
+    "эл": [["", "без поправки", 1], ["ind", "индукционная конфорка", 0.35], ["solid", "сплошная стальная плита", 1.3]],
+    "газ": [["", "без поправки", 1], ["closed", "конфорка с закрытым пламенем", 1.2], ["ceramic", "керамическая конфорка", 0.8]]
+  };
+  function subK(e) { if (e.cat !== PLITA) return 1; var l = SUBK[e.fuel] || [], x = l.find((o) => o[0] === (e.sub || "")); return x ? x[2] : 1; }
+  function subName(e) { if (e.cat !== PLITA) return ""; var l = SUBK[e.fuel] || [], x = l.find((o) => o[0] === (e.sub || "")); return x && x[0] ? x[1] : ""; }
+
+  // Критерии, которые выбирает проектировщик
+  var CRIT = {
+    sp: "СП РК 3.02-121-2012, п. 4.4.4.6: «в горячем цехе - 25°С»",
+    avok: AV + ", пример п. 11.2.4: «на 5 °С выше наружной», «но не более 27 °С»; п. 4.1: от 16 до 27 °С",
+    own: "Задаёт проектировщик"
+  };
+  var T0SRC = {
+    sp: "СП РК 3.02-121-2012, п. 4.6.2.25 а): удаляемого через зонты — 42 °С",
+    avok: AV + ", п. 7.4.2: при отсутствии данных — 35 °С",
+    own: "Задаёт проектировщик"
+  };
+
+  var I = {
+    plita: '<rect x="3" y="9" width="26" height="18" rx="2"/><circle cx="10" cy="15" r="3"/><circle cx="22" cy="15" r="3"/><circle cx="10" cy="22" r="2"/><circle cx="22" cy="22" r="2"/>',
+    skov: '<path d="M3 15h20v5a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M23 17h7"/><path d="M9 11c0-2 2-2 2-4M15 11c0-2 2-2 2-4"/>',
+    kotel: '<path d="M6 11h20v12a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z"/><path d="M4 11h24"/><path d="M12 7c0-2 2-2 2-4M18 7c0-2 2-2 2-4"/>',
+    fryer: '<rect x="5" y="12" width="22" height="15" rx="2"/><path d="M9 12V7h14v5"/><path d="M9 17h14M9 21h14"/>',
+    parok: '<rect x="4" y="4" width="24" height="24" rx="2"/><rect x="8" y="8" width="13" height="16" rx="1"/><path d="M24 10v4"/>',
+    pasta: '<rect x="6" y="10" width="20" height="17" rx="2"/><path d="M11 10V5M16 10V5M21 10V5"/>',
+    grill: '<rect x="4" y="14" width="24" height="13" rx="2"/><path d="M8 14l3-6M16 14V7M24 14l-3-6"/><path d="M8 20h16"/>',
+    wok: '<path d="M3 13h26a13 9 0 0 1-26 0z"/><path d="M11 9c0-2 2-2 2-4M18 9c0-2 2-2 2-4"/>',
+    kazan: '<path d="M5 12h22l-2 12a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3z"/><path d="M3 12h26"/><path d="M12 8c0-2 2-2 2-4"/>',
+    tandyr: '<path d="M6 28V16a10 10 0 0 1 20 0v12z"/><path d="M12 28v-7a4 4 0 0 1 8 0v7"/>',
+    oven: '<rect x="4" y="6" width="24" height="21" rx="2"/><rect x="8" y="12" width="16" height="11" rx="1"/><path d="M8 9h4M15 9h2"/>',
+    marmit: '<rect x="3" y="14" width="26" height="9" rx="2"/><path d="M7 14v-3M16 14v-3M25 14v-3"/><path d="M5 23v4M27 23v4"/>',
+    fridge: '<rect x="3" y="9" width="26" height="18" rx="2"/><path d="M16 9v18"/><path d="M8 18l3-3M8 18l3 3M24 18l-3-3M24 18l-3 3"/>',
+    other: '<rect x="5" y="9" width="22" height="18" rx="2"/><path d="M16 14v8M12 18h8"/>'
+  };
+  // Типовые значения для быстрого ввода — инженерная оценка, заменить паспортными
+  var TYPES = [
+    ["plita", "Плита", "Духовка, плита", "эл", 12, 0.8, 0.8, 0.9, "свободно", true],
+    ["skov", "Сковорода", "Сковорода для жарки", "эл", 9, 0.8, 0.8, 0.9, "свободно", true],
+    ["kotel", "Котёл", "Котёл", "эл", 9, 0.8, 0.8, 0.9, "свободно", true],
+    ["fryer", "Фритюрница", "Фритюрница", "эл", 9, 0.4, 0.7, 0.9, "свободно", true],
+    ["parok", "Пароконвектомат", "Конвекционная паровая духовка", "эл", 18, 0.9, 0.8, 1.2, "у стены", true],
+    ["pasta", "Макароноварка", "Печь для кастрюль", "эл", 6, 0.4, 0.7, 0.9, "свободно", true],
+    ["grill", "Гриль", "Барбекю и гриль", "эл", 10, 0.9, 0.8, 0.9, "у стены", true],
+    ["wok", "ВОК", "Сотейник", "газ", 15, 0.8, 0.8, 0.9, "у стены", true],
+    ["kazan", "Казан", "Сотейник", "газ", 15, 0.8, 0.9, 0.95, "у стены", true],
+    ["tandyr", "Тандыр", "Духовка для жарки и выпекания", "газ", 15, 1.0, 1.0, 0.9, "у стены", true],
+    ["oven", "Печь, духовка", "Духовка для жарки и выпекания", "эл", 10, 0.9, 0.8, 0.9, "у стены", true],
+    ["marmit", "Мармит, тепловой стол", "Шкаф для горячих блюд", "эл", 2, 1.5, 0.7, 0.85, "у стены", false],
+    ["fridge", "Холодильный стол", "Холодильник (без центрального холодоснабжения)", "эл", 0.5, 1.4, 0.7, 0.85, "у стены", false],
+    ["other", "Другое", "", "эл", "", 0.8, 0.8, 0.9, "у стены", true]
+  ];
+  var TY = {}; TYPES.forEach((t) => { TY[t[0]] = t; });
+
+  // key, подпись, ед., по умолчанию, группа, основание
+  var P = [
+    ["tA", "tн, параметры А", "°C", 28.2, "c", "СП РК 2.04-01-2017*, табл. 3.2*, Алматы (ОГМС), тёплый период, обеспеченность 0,95"],
+    ["pBar", "Давление", "кПа", 91.27, "c", "СП РК 2.04-01-2017* (ред. изм. 13.05.2025 № 71-НҚ), табл. 3.2*, Алматы (ОГМС), июль: 912,7 гПа; на уровне моря 101,325"],
+    ["F", "Площадь зоны", "м²", 48, "c", "По плану АР"],
+    ["H", "Высота помещения", "м", 3, "c", "По разрезу АР; влияет на кратность и картинку"],
+    ["N", "Работающих в смене", "чел.", 7, "c", "По технологическому заданию"],
+    ["crit", "Допустимая t в цехе", "", "", "x", "Выбирает проектировщик: 25 °C по СП РК 3.02-121-2012, п. 4.4.4.6; tн + 5 °C, но не выше 27 °C по " + AV + ", пример п. 11.2.4 (п. 4.1: 16–27 °C); или своё значение. По умолчанию не выбран; кнопка «Пример АВОК» выбор не меняет"],
+    ["tOwn", "Своя допустимая t", "°C", 26, "x", "Задаёт проектировщик"],
+    ["Hz", "Низ зонтов от пола", "м", 2.0, "k", AV + ", рис. 2: номинал 2,1 м; по ТЗ технологов"],
+    ["tc", "t перетока", "°C", 25, "k", AV + ", пример п. 11.2.3: 25 °C (из зала)"],
+    ["dc", "Переток при «по балансу»", "%", 10, "k", AV + ", п. 7.1: 10–60 % от местных отсосов"],
+    ["dtZab", "Перегрев у воздухозабора", "°C", 0, "k", AV + ", п. 11.3.3: может быть на 5–10 °C выше tн"],
+    ["dtVent", "Нагрев в вентиляторе", "°C", 1, "k", "Инженерная оценка"],
+    ["qL", "Тепло работающего", "Вт", 100, "k", AV + ", пример п. 11.2.4"],
+    ["qOsv", "Освещение", "Вт/м²", 20, "k", AV + ", пример п. 11.2.4; для LED меньше — по ЭО"],
+    ["Qdop", "Прочие теплопоступления", "Вт", 0, "k", "Ограждения, солнце, двигатели"],
+    ["Kk", "Кк — доля конвекции", "—", 0.5, "k", AV + ", п. 7.2.1: при отсутствии данных 0,5"],
+    ["Ko", "Ко — одновременность (зонты)", "—", 1.0, "k", AV + ", сноска к табл. Б.1: 1,0 под местным отсосом"],
+    ["Kot", "Ко,т — одновременность (тепло)", "—", 1.0, "k", AV + ", табл. Б.1: 0,6–1,0 по типу предприятия; пример п. 11.2.4 — 0,6"],
+    ["a", "a — подвижность воздуха", "—", 1.2, "k", AV + ", табл. 2: плафоны 1,20; решётки на стене 1,25; перфопанели 1,10 / 1,05"],
+    ["Kko", "Кко — эффективность зонта", "—", 0.8, "k", AV + ", п. 7.2.2: стандартные 0,8"],
+    ["t0m", "t удаляемого через зонты", "", "avok", "x", "Выбирает проектировщик: 42 °C по СП РК 3.02-121-2012, п. 4.6.2.25 а) или 35 °C по " + AV + ", п. 7.4.2; или своё значение. По умолчанию 35 °C, как в черновике"],
+    ["t0", "Своя t удаляемого через зонты", "°C", 35, "x", "Задаёт проектировщик"],
+    ["tv", "t под потолком", "°C", 30, "k", AV + ", п. 7.4.2.1: 30 °C; СП РК 3.02-121-2012, п. 4.6.2.25 б): 30 °С"],
+    ["dmin", "Переток мин.", "%", 10, "k", AV + ", п. 7.1"],
+    ["dmax", "Переток макс.", "%", 60, "k", AV + ", п. 7.1, 11.2.4"],
+    ["qNar", "Наружный воздух на работающего", "м³/ч", 100, "k", AV + ", п. 11.2.4"]
+  ];
+
+  var num = (v) => (v === "" || v === null || v === undefined) ? NaN : (typeof v === "number" ? v : parseFloat(String(v).replace(",", ".")));
+  var uid = 1;
+  function mkEq(t, hood, over) {
+    var T = TY[t];
+    return Object.assign({ id: uid++, t: t, name: T[1], n: 1, fuel: T[3], QT: T[4], cat: T[2], A: T[5], B: T[6], h: T[7], pos: T[8], hood: hood, assumed: t !== "other" }, over || {});
+  }
+  function mkHood(i) { return { id: uid++, name: "Зонт " + i, type: "стена", auto: true, Lz: "", Bz: "", H: "", doors: false, man: "" }; }
+  function defaults() { var p = { obj: "", Lzad: "", tOhl: "" }; P.forEach((r) => { p[r[0]] = r[3]; }); return p; }
+  function example() {
+    uid = 1; var h = mkHood(1); h.type = "остров";
+    // Коэффициенты и условия примера п. 11.2: tн = 22,6 °C, tс = 25 °C, t0 = 30 °C, Ко = 0,6, a = 1,25, переток 60 % (Lс = 3780 из 6300 м³/ч)
+    return { p: Object.assign(defaults(), { obj: "Пример из раздела 11 " + AV, tA: 22.6, pBar: 101.325, F: 48, H: 3, N: 7,
+      Ko: 0.6, Kot: 0.6, a: 1.25, Kko: 0.8, Kk: 0.5, t0m: "own", t0: 30, tc: 25, dc: 60, dmax: 60, dtZab: 0, dtVent: 0, qL: 100, qOsv: 20, Hz: 2.0 }), hoods: [h], eq: [
+      mkEq("plita", h.id, { name: "Плита электрическая", n: 3, QT: 14.5, A: 0.7, B: 0.8, assumed: false }),
+      mkEq("kotel", h.id, { name: "Котёл пищеварочный", n: 2, QT: 5, A: 0.35, B: 0.8, assumed: false }),
+      mkEq("skov", h.id, { name: "Сковорода электрическая", n: 2, QT: 9, A: 0.7, B: 0.8, assumed: false })
+    ] };
+  }
+  var S;
+  try { S = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { S = null; }
+  if (!S || !S.p || !Array.isArray(S.hoods) || !Array.isArray(S.eq)) S = example();
+  S.p = Object.assign(defaults(), S.p);
+  migrate(S.p);
+  uid = Math.max(1, ...S.hoods.map((h) => h.id), ...S.eq.map((e) => e.id)) + 1;
+  function migrate(p) {
+    // черновик v2: crit "1" = tн + 5 ≤ 27, "2" = tн + 5 без ограничения (вариант убран), t0 числом
+    if (p.crit === "1") p.crit = "avok"; else if (p.crit !== "sp" && p.crit !== "avok" && p.crit !== "own") p.crit = "";
+    if (!["sp", "avok", "own"].includes(p.t0m)) p.t0m = num(p.t0) === 35 ? "avok" : num(p.t0) === 42 ? "sp" : "own";
+  }
+  var UI = { open: null, palette: null, cond: false, sel: null };
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* без сохранения */ } }
+
+  var nfs = {};
+  function f(v, d) { if (typeof v !== "number" || !isFinite(v)) return "—"; if (!nfs[d]) nfs[d] = new Intl.NumberFormat("ru-RU", { minimumFractionDigits: d, maximumFractionDigits: d }); return nfs[d].format(v); }
+  var esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  var ceil1 = (x) => Math.ceil(x * 10 - 1e-9) / 10;
+  var icon = (t, color) => '<svg viewBox="0 0 32 32" fill="none" stroke="' + (color || "currentColor") + '" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (I[t] || I.other) + "</svg>";
+
+  // ---------------- расчёт ----------------
+  function calc(s) {
+    var p = {}; Object.keys(s.p).forEach((k) => { p[k] = num(s.p[k]); });
+    var W = [], rho = (t) => p.pBar * 1000 / (287.05 * (t + 273.15));
+    p.t0 = s.p.t0m === "sp" ? 42 : s.p.t0m === "avok" ? 35 : num(s.p.t0);
+    if (s.p.t0m === "own" && isNaN(p.t0)) W.push(["bad", "Не задана своя температура удаляемого через зонты воздуха"]);
+    var hoods = s.hoods.map((z) => ({ z: z, items: [] })), byId = {};
+    hoods.forEach((h) => { byId[h.z.id] = h; h.H = isNaN(num(h.z.H)) ? p.Hz : num(h.z.H); });
+    var assumed = 0;
+    var eq = s.eq.map((e) => {
+      var r = { e: e, n: num(e.n) || 0, QT: num(e.QT), A: num(e.A), B: num(e.B), h: num(e.h) };
+      // Твёрдого топлива в табл. А.1 нет: берётся газовый столбец как инженерная оценка (с предупреждением)
+      var row = A1.find((a) => a[1] === e.cat), base = row ? (e.fuel === "эл" ? row[2] : row[3]) : null;
+      r.kSub = subK(e);
+      r.kya = base == null ? NaN : base * r.kSub;
+      var nm = e.name || TY[e.t][1];
+      if (!e.cat) W.push(["bad", nm + ": выберите категорию по табл. А.1"]);
+      else if (base == null) W.push(["bad", nm + ": в табл. А.1 нет Кя для газа в категории «" + e.cat + "»" + (e.fuel === "тв" ? " (для твёрдого топлива берётся газовый столбец)" : "") + " — смените категорию"]);
+      if (e.fuel === "тв") W.push(["warn", nm + ": в табл. А.1 нет твёрдого топлива. Кя взят из газового столбца — это инженерная оценка, не данные методики. Формула (5) (продукты сгорания газа) к углю и дровам не применяется: задайте расход зонта по паспорту печи"]);
+      if (isNaN(r.QT)) W.push(["bad", nm + ": не задана мощность"]);
+      if (e.assumed) assumed++;
+      r.sens = r.n * (r.QT || 0) * (r.kya || 0) * p.Kot;
+      r.hd = byId[e.hood] || null;
+      r.room = r.hd ? r.sens * (1 - p.Kk) : r.sens;
+      if (r.hd) {
+        r.H = r.hd.H; r.z = r.H - r.h; r.D = 2 * r.A * r.B / (r.A + r.B);
+        r.r = e.pos === "свободно" ? 1 : e.pos === "в углу" ? 0.4 : Math.min(1, Math.max(0.63, 0.63 * r.B / r.A));
+        r.Qk = r.QT * r.kya * p.Kk * p.Ko;
+        r.Lk = K_CONV * Math.cbrt(r.Qk) * Math.pow(r.z + 1.7 * r.D, 5 / 3) * r.r;
+        r.Lr = e.fuel === "газ" ? 3.75e-7 * r.QT * 1000 * p.Ko : 0; // формула (5) — только газ
+        r.nLk = r.n * r.Lk; r.nLr = r.n * r.Lr;
+        if (!(r.z > 0)) W.push(["bad", nm + ": поверхность выше низа зонта"]);
+        r.hd.items.push(r);
+      }
+      return r;
+    });
+    if (assumed) W.push(["warn", assumed + " поз. с типовой мощностью и размерами — замените паспортными (отмечены оранжевым)"]);
+    var L0 = 0;
+    hoods.forEach((hd) => {
+      var z = hd.z;
+      hd.n = hd.items.length;
+      hd.hmax = hd.n ? Math.max.apply(null, hd.items.map((x) => x.h)) : NaN;
+      hd.Leq = hd.items.reduce((a, x) => a + x.n * (x.A || 0), 0);
+      hd.Beq = hd.n ? Math.max.apply(null, hd.items.map((x) => x.B || 0)) : 0;
+      var dz = hd.H - hd.hmax;
+      hd.xmin = hd.n ? (dz <= 1.2 ? 0.2 : 0.2 + (dz - 1.2) * 0.208) : 0.2;
+      hd.req = Math.max(hd.xmin, z.doors ? 0.4 : 0);
+      if (z.auto || isNaN(num(z.Lz)) || isNaN(num(z.Bz))) {
+        hd.Lz = ceil1(hd.Leq + 2 * hd.xmin);
+        hd.Bz = ceil1(z.type === "остров" ? hd.Beq + 2 * hd.req : hd.Beq + hd.req);
+        hd.isAuto = true;
+      } else { hd.Lz = num(z.Lz); hd.Bz = num(z.Bz); hd.isAuto = false; }
+      hd.front = z.type === "остров" ? (hd.Bz - hd.Beq) / 2 : hd.Bz - hd.Beq;
+      hd.side = (hd.Lz - hd.Leq) / 2;
+      hd.ok = hd.n ? (hd.front >= hd.req - 5e-4 && hd.side >= hd.xmin - 5e-4) : null;
+      hd.sLk = hd.items.reduce((a, x) => a + (x.nLk || 0), 0);
+      hd.sLr = hd.items.reduce((a, x) => a + (x.nLr || 0), 0);
+      hd.L0c = (hd.sLk + hd.sLr) * p.a / p.Kko * 3600;
+      var man = num(z.man);
+      hd.L0 = Math.max(hd.L0c || 0, isNaN(man) ? 0 : man);
+      hd.byMan = !isNaN(man) && man > hd.L0c;
+      if (!hd.n) W.push(["warn", z.name + ": под зонтом нет оборудования"]);
+      if (hd.ok === false) W.push(["warn", z.name + ": вылет меньше требуемого по п. 5.2.3.1 (нужно " + f(hd.req, 2) + " м спереди и " + f(hd.xmin, 2) + " м с боков)"]);
+      L0 += hd.L0;
+    });
+    var R = { p: p, eq: eq, hoods: hoods, W: W, L0: L0, rho: rho };
+    R.rho0 = rho(p.t0); R.G0 = L0 * R.rho0 / 3600;
+    R.V = p.F * p.H; R.n0 = L0 / R.V; R.Lvmin = R.n0 > 20 ? 0 : 0.1 * L0;
+    R.rhov = rho(p.tv); R.Gout = R.G0 + R.Lvmin * R.rhov / 3600; R.rhoc = rho(p.tc);
+    var dmin = p.dmin / 100, dmax = p.dmax / 100, dc = p.dc / 100;
+    R.Gcmin = dmin * L0 * R.rhoc / 3600; R.Gcmax = dmax * L0 * R.rhoc / 3600;
+    R.tp0 = p.tA + p.dtZab + p.dtVent;
+    R.cooled = !isNaN(p.tOhl) && p.tOhl < R.tp0 - 0.05; R.tp = R.cooled ? p.tOhl : R.tp0; R.rhop = rho(R.tp);
+    R.Gpbal = R.Gout - dc * L0 * R.rhoc / 3600;
+    R.Lpbal = R.Gpbal / rho(R.tp) * 3600;
+    R.given = !isNaN(p.Lzad);
+    R.Gp = R.given ? p.Lzad * R.rhop / 3600 : R.Gpbal; R.Lp = R.Gp / R.rhop * 3600;
+    R.Gc = R.given ? Math.min(R.Gcmax, Math.max(R.Gcmin, R.Gout - R.Gp)) : dc * L0 * R.rhoc / 3600;
+    R.Lc = R.Gc / R.rhoc * 3600; R.dcf = L0 > 0 ? R.Lc / L0 : NaN;
+    R.Lv = Math.max(0, (R.Gp + R.Gc - R.G0) / R.rhov * 3600);
+    if (R.given && R.Gp + R.Gc < R.Gout - 1e-4) W.push(["bad", "Приток мал: даже с перетоком " + f(p.dmax, 0) + " % не покрывает вытяжку. Увеличьте расход или нажмите «по балансу»"]);
+    R.Lpmin = p.N * p.qNar;
+    if (L0 > 0 && R.Lp < R.Lpmin) W.push(["bad", "Наружного воздуха меньше " + f(p.qNar, 0) + " м³/ч на работающего (п. 11.2.4)"]);
+    R.QxNow = Math.max(0, R.Gp * C_AIR * (R.tp0 - R.tp) / 1000);
+    R.QobH = eq.reduce((a, r) => a + (r.hd ? r.room : 0), 0);
+    R.QobN = eq.reduce((a, r) => a + (r.hd ? 0 : r.room), 0);
+    R.Qob = R.QobH + R.QobN;
+    R.Ql = p.N * p.qL; R.Qosv = p.qOsv * p.F; R.Qd = isNaN(p.Qdop) ? 0 : p.Qdop;
+    R.Q = R.Qob + R.Ql + R.Qosv + R.Qd; R.qF = R.Q / p.F;
+    if (R.qF > 210) W.push(["warn", "Теплонапряжённость " + f(R.qF, 0) + " Вт/м² — больше 200–210 Вт/м² (п. 7.4.2.1)"]);
+    R.valid = L0 > 0 && R.Gp + R.Gc > 0;
+    R.tk = R.valid ? (R.Q / C_AIR + R.Gp * R.tp + R.Gc * p.tc) / (R.Gp + R.Gc) : NaN;
+    R.tlim = s.p.crit === "sp" ? 25 : s.p.crit === "avok" ? Math.min(p.tA + 5, 27) : s.p.crit === "own" ? p.tOwn : NaN;
+    R.hasLim = isFinite(R.tlim);
+    R.limSrc = CRIT[s.p.crit] || "";
+    R.ok = R.hasLim && R.tk <= R.tlim + 0.05;
+    R.tpr = R.hasLim ? R.tlim - (R.Q / C_AIR - R.Gc * (R.tlim - p.tc)) / R.Gp : NaN;
+    R.Qx = R.hasLim ? Math.max(0, R.Gp * C_AIR * (R.tp0 - R.tpr) / 1000) : NaN;
+    if (!R.hasLim) { R.Lq = NaN; R.LqWhy = "Выберите критерий допустимой температуры"; }
+    else if (R.tlim <= R.tp0) { R.Lq = NaN; R.LqWhy = "Без охлаждения нельзя: приточный воздух " + f(R.tp0, 1) + " °C теплее допустимых " + f(R.tlim, 1) + " °C"; }
+    else {
+      var GA = p.tc > R.tp0 ? (R.Q / C_AIR - R.Gout * (R.tlim - p.tc)) / (p.tc - R.tp0) : NaN;
+      var GB = (R.Q / C_AIR - R.Gcmin * (R.tlim - p.tc)) / (R.tlim - R.tp0);
+      var Gq = (!isNaN(GA) && GA <= R.Gout - R.Gcmin) ? Math.max(GA, R.Gout - R.Gcmax, 0) : GB;
+      R.Lq = Gq / rho(R.tp0) * 3600;
+    }
+    R.kq = R.Lq / R.V;
+    return R;
+  }
+
+  // ---------------- условия ----------------
+  function condChip(R) {
+    var p = R.p;
+    $("hk-cond-btn").innerHTML = "tн <b>" + f(p.tA, 1) + " °C</b> · <b>" + f(p.F, 0) + " м²</b> × <b>" + f(p.H, 1) + " м</b> · <b>" + f(p.N, 0) + "</b> чел. · " + (R.hasLim ? "допустимо <b>" + f(R.tlim, 1) + " °C</b>" : "<b>критерий t не выбран</b>") + " · коэффициенты " + (UI.cond ? "▴" : "▾");
+    $("hk-cond-btn").classList.toggle("on", UI.cond);
+  }
+  function buildCond() {
+    var h = "";
+    var field = (r) => {
+      var k = r[0], v = S.p[k];
+      return '<label title="' + esc(r[5]) + '">' + r[1] + (r[2] && r[2] !== "—" ? ", " + r[2] : "") + '<input data-p="' + k + '" type="number" step="any" inputmode="decimal" value="' + esc(v) + '"></label>';
+    };
+    h += '<div class="wide">Климат и помещение</div>' + P.filter((r) => r[4] === "c").map(field).join("");
+    h += '<div class="wide">Коэффициенты методики — наведите курсор, чтобы увидеть основание</div>' + P.filter((r) => r[4] === "k").map(field).join("");
+    $("hk-cond").innerHTML = h;
+  }
+
+  // ---------------- зонты и оборудование ----------------
+  function eqSub(e) {
+    var sn = subName(e);
+    return f(num(e.QT), 1) + " кВт · " + (e.fuel === "эл" ? "эл." : e.fuel === "газ" ? "газ" : "тв. топливо") + (sn ? " · " + sn : "") + " · " + f(num(e.A), 2) + "×" + f(num(e.B), 2) + " м";
+  }
+  function eqLine(r) {
+    var e = r.e, T = TY[e.t];
+    var sub = eqSub(e);
+    return '<div class="eq" data-eq="' + e.id + '"><div class="eq-row" data-open="' + e.id + '" title="Нажмите, чтобы изменить">' +
+      icon(e.t, e.assumed ? "#d07a1c" : "#1765c1") +
+      '<div class="nm">' + esc(e.name || T[1]) + '<small data-sub="' + e.id + '">' + sub + (e.assumed ? ' · <span style="color:#b8650f">типовые значения</span>' : "") + "</small></div>" +
+      '<span class="stepper"><button type="button" data-dn="' + e.id + '" aria-label="Меньше">−</button><span>' + e.n + '</span><button type="button" data-up="' + e.id + '" aria-label="Больше">+</button></span></div>' +
+      (UI.open === e.id ? eqEditor(e) : "") + "</div>";
+  }
+  function eqEditor(e) {
+    var o = (list, v) => list.map((x) => { var val = Array.isArray(x) ? x[0] : x, t = Array.isArray(x) ? x[1] : x; return '<option value="' + esc(val) + '"' + (String(val) === String(v) ? " selected" : "") + ">" + t + "</option>"; }).join("");
+    var cats = '<option value="">— выберите —</option>' + A1.map((a) => '<option value="' + esc(a[1]) + '"' + (a[1] === e.cat ? " selected" : "") + ">" + a[1] + " — " + a[2] + (a[3] ? " / " + a[3] : "") + "</option>").join("");
+    var hoods = [[0, "без зонта"]].concat(S.hoods.map((h) => [h.id, h.name]));
+    var inp = (k, lab, cls) => '<label class="' + (cls || "") + '">' + lab + '<input data-e="' + e.id + '" data-k="' + k + '" ' + (k === "name" ? 'type="text"' : 'type="number" step="any" inputmode="decimal"') + ' value="' + esc(e[k]) + '"></label>';
+    var sel = (k, lab, html, cls) => '<label class="' + (cls || "") + '">' + lab + '<select data-e="' + e.id + '" data-k="' + k + '">' + html + "</select></label>";
+    return '<div class="eq-edit">' + inp("name", "Наименование", "full") +
+      inp("QT", "Мощность 1 шт, кВт") + sel("fuel", "Энергия", o([["эл", "электричество"], ["газ", "газ"], ["тв", "уголь, дрова"]], e.fuel)) + sel("hood", "Зонт", o(hoods, e.hood)) +
+      inp("A", "Длина A, м") + inp("B", "Глубина B, м") + inp("h", "Высота поверхности, м") +
+      sel("cat", "Категория по табл. А.1 (Кя эл. / газ, Вт/кВт)", cats, "full") +
+      (e.cat === PLITA && SUBK[e.fuel] ? sel("sub", "Тип конфорок — поправка по сноске к табл. А.1", o(SUBK[e.fuel].map((x) => [x[0], x[1] + (x[0] ? " × " + f(x[2], 2) : "")]), e.sub || ""), "full") : "") +
+      (e.fuel === "тв" ? '<p class="full tv">Твёрдого топлива в табл. А.1 нет: Кя взят из газового столбца как инженерная оценка, формула (5) не применяется. Расход зонта лучше задать по паспорту печи.</p>' : "") +
+      sel("pos", "Положение (коэффициент r)", o(["свободно", "у стены", "в углу"], e.pos), "full") +
+      '<div class="calc" data-calc="' + e.id + '"></div>' +
+      '<button type="button" class="rm" data-rm="' + e.id + '">Удалить</button></div>';
+  }
+  function palette(hid) {
+    return '<div class="palette">' + TYPES.map((t) => '<button type="button" data-add="' + t[0] + '" data-h="' + hid + '">' + icon(t[0]) + t[1] + "</button>").join("") + "</div>";
+  }
+  function buildHoods() {
+    var h = "";
+    S.hoods.forEach((z) => {
+      h += '<div class="hood-card' + (UI.sel === z.id ? " sel" : "") + (z.auto ? "" : " dims") + '" data-hood="' + z.id + '">' +
+        '<div class="hood-head"><input data-hz="' + z.id + '" data-k="name" value="' + esc(z.name) + '" aria-label="Название зонта"><span class="L" data-L="' + z.id + '"></span></div>' +
+        '<div class="hood-sub"><span class="seg"><button type="button" data-type="стена" data-hz2="' + z.id + '" class="' + (z.type === "стена" ? "on" : "") + '">у стены</button><button type="button" data-type="остров" data-hz2="' + z.id + '" class="' + (z.type === "остров" ? "on" : "") + '">островной</button></span>' +
+        '<span data-dim="' + z.id + '"></span><button type="button" class="linkbtn" data-dims="' + z.id + '">' + (z.auto ? "задать размеры" : "размеры авто") + "</button></div>" +
+        '<div class="hood-dim"><label>Длина, м<input data-hz="' + z.id + '" data-k="Lz" type="number" step="any" value="' + esc(z.Lz) + '"></label><label>Ширина, м<input data-hz="' + z.id + '" data-k="Bz" type="number" step="any" value="' + esc(z.Bz) + '"></label>' +
+        '<label>Низ, м<input data-hz="' + z.id + '" data-k="H" type="number" step="any" placeholder="' + esc(S.p.Hz) + '" value="' + esc(z.H) + '"></label><label>Паспорт, м³/ч<input data-hz="' + z.id + '" data-k="man" type="number" step="any" value="' + esc(z.man) + '"></label></div>' +
+        '<label class="hood-sub" style="cursor:pointer"><input type="checkbox" data-doors="' + z.id + '"' + (z.doors ? " checked" : "") + "> у оборудования дверцы спереди (вылет ≥ 0,4 м)</label>" +
+        '<div class="eqs">' + S.eq.filter((e) => e.hood === z.id).map((e) => eqLine({ e: e })).join("") + "</div>" +
+        (UI.palette === z.id ? palette(z.id) : '<button type="button" class="add" data-pal="' + z.id + '">+ оборудование под этот зонт</button>') +
+        '<button type="button" class="linkbtn" style="align-self:flex-start;color:#9aa9ba" data-rmh="' + z.id + '">удалить зонт</button></div>';
+    });
+    var free = S.eq.filter((e) => !S.hoods.some((z) => z.id === e.hood));
+    h += '<div class="hood-card nohood"><div class="hood-head"><b style="font-size:.9375rem">Без зонта</b><span class="hint">всё тепло — в помещение</span></div>' +
+      '<div class="eqs">' + free.map((e) => eqLine({ e: e })).join("") + "</div>" +
+      (UI.palette === 0 ? palette(0) : '<button type="button" class="add" data-pal="0">+ оборудование без зонта</button>') +
+      '<button type="button" class="add" id="hk-addhood" style="border-style:solid">+ новый зонт</button></div>';
+    $("hk-hoods").innerHTML = h;
+  }
+  function updHoods(R) {
+    R.hoods.forEach((hd) => {
+      var id = hd.z.id, L = document.querySelector('[data-L="' + id + '"]'), d = document.querySelector('[data-dim="' + id + '"]');
+      if (L) L.textContent = f(hd.L0, 0) + " м³/ч" + (hd.byMan ? " (паспорт)" : "");
+      if (d) d.innerHTML = (hd.n ? f(hd.Lz, 1) + "×" + f(hd.Bz, 1) + " м" + (hd.isAuto ? " (авто)" : "") + ' <span class="ovh ' + (hd.ok ? "ok" : "bad") + '">вылет ' + (hd.ok ? "ок" : "мал") + "</span>" : "");
+    });
+    R.eq.forEach((r) => {
+      var e = r.e, c = document.querySelector('[data-calc="' + e.id + '"]'), sub = document.querySelector('[data-sub="' + e.id + '"]');
+      if (sub) sub.innerHTML = eqSub(e) + (e.assumed ? ' · <span style="color:#b8650f">типовые значения</span>' : "");
+      if (!c) return;
+      c.innerHTML = "Кя = " + (r.kSub !== 1 ? f(r.kya / r.kSub, 0) + "·" + f(r.kSub, 2) + " = " : "") + f(r.kya, 0) + " Вт/кВт" + (e.fuel === "тв" ? " (газовый столбец, инженерная оценка)" : "") + " · явное " + f(r.sens, 0) + " Вт, в помещение " + f(r.room, 0) + " Вт" +
+        (r.hd ? "<br>Qк = " + f(r.QT, 1) + "·" + f(r.kya, 0) + "·" + f(R.p.Kk, 2) + "·" + f(R.p.Ko, 2) + " = " + f(r.Qk, 0) + " Вт; z = " + f(r.z, 2) + " м; D = " + f(r.D, 3) + " м; r = " + f(r.r, 2) +
+          "<br>Lк = 0,005·" + f(r.Qk, 0) + "^⅓·(" + f(r.z, 2) + " + 1,7·" + f(r.D, 3) + ")^⁵⁄₃·" + f(r.r, 2) + " = " + f(r.Lk, 3) + " м³/с" + (r.Lr ? "; Lr = " + f(r.Lr, 4) + " м³/с" : "") : "");
+    });
+  }
+
+  // ---------------- разрез ----------------
+  function tColor(t, lim, a) {
+    if (!isFinite(t) || !isFinite(lim)) return "hsla(210,20%,90%," + a + ")";
+    var d = t - lim, hue = d <= 0 ? 150 + Math.min(50, -d * 8) : Math.max(0, 38 - d * 5);
+    return "hsla(" + hue + ",75%," + (d <= 0 ? 55 : 55) + "%," + a + ")";
+  }
+  function el(tag, attrs, parent, text) { var n = document.createElementNS(NS, tag); for (var k in attrs) n.setAttribute(k, attrs[k]); if (text != null) n.textContent = text; if (parent) parent.appendChild(n); return n; }
+  function drawScene(R) {
+    var svg = $("hk-scene"); svg.innerHTML = "";
+    var p = R.p, X0 = 110, X1 = 940, yF = 318, yC = 74, H = p.H > 0 ? p.H : 3, ky = (yF - yC) / H;
+    el("rect", { x: 0, y: 0, width: 960, height: 352, fill: "#f7f9fc" }, svg);
+    el("rect", { x: 40, y: yC, width: 900, height: yF - yC, fill: tColor(R.tk, R.tlim, 0.22) }, svg);
+    el("line", { x1: 40, y1: yC, x2: 940, y2: yC, stroke: "#5b6f86", "stroke-width": 4 }, svg);
+    el("line", { x1: 40, y1: yF, x2: 940, y2: yF, stroke: "#5b6f86", "stroke-width": 4 }, svg);
+    el("line", { x1: 40, y1: yC, x2: 40, y2: yF - 92, stroke: "#5b6f86", "stroke-width": 4 }, svg);
+    el("line", { x1: 940, y1: yC, x2: 940, y2: yF, stroke: "#5b6f86", "stroke-width": 4 }, svg);
+    // группы: зонты + без зонта
+    var groups = R.hoods.map((hd) => ({ hd: hd, items: hd.items, w: Math.max(hd.Lz || 0, hd.Leq || 0, 0.8) }));
+    var free = R.eq.filter((r) => !r.hd);
+    if (free.length) groups.push({ hd: null, items: free, w: Math.max(free.reduce((a, r) => a + r.n * (r.A || 0.5), 0) + 0.3, 0.8) });
+    var gap = 34, sumW = groups.reduce((a, g) => a + g.w, 0);
+    var kx = groups.length ? Math.min(150, (X1 - X0 - gap * (groups.length + 1)) / sumW) : 100;
+    var x = X0 + gap, maxLk = Math.max(0.05, ...R.eq.map((r) => r.Lk || 0));
+    groups.forEach((g) => {
+      var w = g.w * kx, gEl = el("g", {}, svg);
+      if (g.hd) {
+        var hd = g.hd, yb = yF - hd.H * ky, yt = yb - 26;
+        gEl.setAttribute("class", "hood"); gEl.dataset.hood = hd.z.id;
+        el("rect", { x: x + w / 2 - 14, y: yC, width: 28, height: yt - yC, fill: "#cfd8e3", stroke: "#8193a8" }, gEl);
+        el("polygon", { points: [x, yb, x + w, yb, x + w / 2 + 16, yt, x + w / 2 - 16, yt].join(" "), fill: hd.ok === false ? "#f2c9c2" : "#d6dee8", stroke: hd.ok === false ? "#c0392b" : "#7d8fa5", "stroke-width": 1.5 }, gEl);
+        el("text", { x: x + w / 2, y: yC - 30, "text-anchor": "middle", "font-size": 17, "font-weight": 600, fill: "#14263d" }, gEl, hd.z.name);
+        el("text", { x: x + w / 2, y: yC - 10, "text-anchor": "middle", "font-size": 17, fill: "#c25416", "font-weight": 700 }, gEl, "↑ " + f(hd.L0, 0) + " м³/ч");
+        el("title", {}, gEl, hd.z.name + ": " + f(hd.L0, 0) + " м³/ч. Нажмите, чтобы перейти к карточке");
+      } else {
+        el("text", { x: x + w / 2, y: yC - 10, "text-anchor": "middle", "font-size": 15, fill: "#627388" }, gEl, "без зонта");
+      }
+      var Leq = g.items.reduce((a, r) => a + r.n * (r.A || 0.5), 0) * kx, ex = x + (w - Leq) / 2;
+      g.items.forEach((r) => {
+        for (var i = 0; i < r.n && i < 12; i++) {
+          var ew = (r.A || 0.5) * kx, eh = (r.h || 0.9) * ky, ey = yF - eh;
+          var col = r.e.fuel === "газ" ? "#f3d2b3" : r.e.fuel === "тв" ? "#d9c3b0" : "#dde5ef";
+          var b = el("rect", { x: ex + 1, y: ey, width: Math.max(4, ew - 2), height: eh, rx: 3, fill: col, stroke: r.e.assumed ? "#d07a1c" : "#7d8fa5", "stroke-width": r.e.assumed ? 1.6 : 1 }, gEl);
+          el("title", {}, b, (r.e.name || TY[r.e.t][1]) + ": " + f(r.QT, 1) + " кВт" + (r.hd ? ", Lк = " + f(r.Lk, 3) + " м³/с" : ""));
+          var cx = ex + ew / 2, top = g.hd ? yF - g.hd.H * ky + 2 : yC + 40;
+          var sw = r.hd ? 2 + 12 * Math.sqrt((r.Lk || 0) / maxLk) : 3;
+          if (r.sens > 0) el("path", { class: "plume", d: "M" + cx + " " + (ey - 3) + " C " + (cx - 8) + " " + (ey - 30) + ", " + (cx + 8) + " " + (top + 30) + ", " + cx + " " + top, stroke: r.hd ? "rgba(224,96,44,.55)" : "rgba(224,96,44,.3)", "stroke-width": sw }, gEl);
+          if (ew > 26 && i === 0) { var ic = el("g", { transform: "translate(" + (cx - 9) + "," + (ey + Math.max(2, eh / 2 - 9)) + ") scale(.56)", color: "#46607d" }, gEl); ic.innerHTML = '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">' + (I[r.e.t] || I.other) + "</g>"; }
+          ex += ew;
+        }
+      });
+      x += w + gap;
+    });
+    // приток
+    var nS = Math.max(2, groups.length + 1), sx = X0 + gap / 2;
+    var xs = []; var cx0 = X0 + gap / 2; groups.forEach((g) => { xs.push(cx0); cx0 += g.w * kx + gap; }); xs.push(cx0);
+    xs.forEach((sxp) => {
+      el("rect", { x: sxp - 12, y: yC, width: 24, height: 5, fill: "#1d6fd1" }, svg);
+      el("path", { class: "sup", d: "M" + sxp + " " + (yC + 6) + " L" + sxp + " " + (yC + 70) }, svg);
+      el("path", { d: "M" + (sxp - 5) + " " + (yC + 64) + " L" + sxp + " " + (yC + 72) + " L" + (sxp + 5) + " " + (yC + 64), stroke: "#1d6fd1", "stroke-width": 2, fill: "none" }, svg);
+    });
+    var lab = el("text", { x: 44, y: 22, "font-size": 16, fill: "#1d6fd1", "font-weight": 700 }, svg, "↓ Приток " + f(R.Lp, 0) + " м³/ч · " + f(R.tp, 1) + " °C" + (R.cooled ? " (охлаждён)" : ""));
+    // переток
+    el("path", { d: "M2 " + (yF - 46) + " L36 " + (yF - 46), stroke: "#6c8aa8", "stroke-width": 2.5, "stroke-dasharray": "5 5", fill: "none" }, svg);
+    el("path", { d: "M30 " + (yF - 51) + " L38 " + (yF - 46) + " L30 " + (yF - 41), stroke: "#6c8aa8", "stroke-width": 2.5, fill: "none" }, svg);
+    el("text", { x: 4, y: yF - 58, "font-size": 15, fill: "#4d6782", "font-weight": 600 }, svg, "Переток " + f(R.Lc, 0));
+    el("text", { x: 4, y: yF - 24, "font-size": 14, fill: "#7d8fa5" }, svg, f(R.p.tc, 0) + " °C");
+    if (R.Lv > 1) {
+      el("path", { d: "M920 " + (yC + 40) + " L920 " + (yC - 40), stroke: "#8a6d55", "stroke-width": 2.5, fill: "none", "stroke-dasharray": "5 4" }, svg);
+      el("text", { x: 912, y: 22, "text-anchor": "end", "font-size": 15, fill: "#6d5643", "font-weight": 600 }, svg, "общеобменная ↑ " + f(R.Lv, 0));
+    }
+    // температура
+    el("text", { x: 930, y: yF - 14, "text-anchor": "end", "font-size": 42, "font-weight": 700, fill: !R.hasLim ? "#14263d" : R.ok ? "#1f7a4a" : "#c0392b" }, svg, isFinite(R.tk) ? f(R.tk, 1) + " °C" : "—");
+    el("text", { x: 930, y: yF - 62, "text-anchor": "end", "font-size": 15, fill: "#627388" }, svg, R.hasLim ? "в цехе · допустимо " + f(R.tlim, 1) + " °C" : "в цехе · критерий не выбран");
+    el("text", { x: 44, y: yF + 26, "font-size": 13.5, fill: "#7d8fa5" }, svg, "Высота " + f(R.p.H, 1) + " м · зонты на " + f(R.p.Hz, 1) + " м · ширина картинки — по размерам зонтов");
+    if (!S.eq.length) el("text", { x: 500, y: 190, "text-anchor": "middle", "font-size": 19, fill: "#627388" }, svg, "Добавьте оборудование в карточках ниже");
+  }
+
+  // ---------------- правая колонка ----------------
+  function thermo(R) {
+    var svg = $("hk-thermo"); svg.innerHTML = "";
+    var lo = 10, hi = 45, y = (t) => 190 - (Math.min(hi, Math.max(lo, t)) - lo) / (hi - lo) * 170;
+    el("rect", { x: 24, y: 14, width: 16, height: 182, rx: 8, fill: "#eef2f7", stroke: "#c9d4e1" }, svg);
+    var tc = !R.hasLim ? "#7d8fa5" : R.ok ? "#2e9a5f" : "#d4472f";
+    el("circle", { cx: 32, cy: 200, r: 14, fill: tc }, svg);
+    if (isFinite(R.tk)) el("rect", { x: 27, y: y(R.tk), width: 10, height: 200 - y(R.tk), rx: 5, fill: tc }, svg);
+    [[R.tlim, "#c0392b", "доп."], [R.p.tA, "#1d6fd1", "tн"]].filter((m) => isFinite(m[0])).forEach((m) => {
+      el("line", { x1: 18, x2: 46, y1: y(m[0]), y2: y(m[0]), stroke: m[1], "stroke-width": 2, "stroke-dasharray": m[2] === "tн" ? "3 3" : "" }, svg);
+      el("text", { x: 48, y: y(m[0]) + 4, "font-size": 9.5, fill: m[1] }, svg, m[2]);
+    });
+    [10, 20, 30, 40].forEach((t) => el("text", { x: 2, y: y(t) + 3, "font-size": 9, fill: "#9aa9ba" }, svg, t));
+  }
+  function side(R) {
+    thermo(R);
+    $("hk-t").innerHTML = isFinite(R.tk) ? f(R.tk, 1) + " <small>°C</small>" : "—";
+    var st = $("hk-state");
+    st.textContent = !R.valid ? "нет оборудования под зонтами" : !R.hasLim ? "выберите критерий допустимой температуры" : R.ok ? "в норме: допустимо " + f(R.tlim, 1) + " °C" : "жарко на " + f(R.tk - R.tlim, 1) + " °C";
+    st.className = "state " + (!R.valid || !R.hasLim ? "warn" : R.ok ? "ok" : "bad");
+    var ca = $("hk-crit-avok"); if (ca) ca.textContent = isFinite(R.p.tA) ? "= " + f(Math.min(R.p.tA + 5, 27), 1) + " °C" : "";
+    $("hk-vtext").innerHTML = R.valid ? "Тепло в помещение <b>" + f(R.Q / 1000, 1) + " кВт</b>, зонты удаляют <b>" + f(R.L0, 0) + " м³/ч</b>." + (R.QxNow > 0 ? " Охлаждение притока: <b>" + f(R.QxNow, 1) + " кВт</b>." : "") : "";
+    // ползунки
+    var lp = $("hk-lp"), mx = Math.max(10000, Math.ceil(Math.max(R.L0 * 4, isFinite(R.Lq) ? R.Lq * 1.3 : 0, R.Lp * 1.2) / 1000) * 1000);
+    lp.min = 0; lp.max = mx; lp.step = 100;
+    if (document.activeElement !== lp) lp.value = Math.round(R.Lp);
+    $("hk-lp-v").textContent = f(R.Lp, 0) + " м³/ч";
+    $("hk-lp-tag").textContent = R.given ? "задан" : "по балансу";
+    $("hk-lp-min").textContent = "0"; $("hk-lp-max").textContent = f(mx, 0);
+    $("hk-lp-bal").hidden = !R.given;
+    var tp = $("hk-tp"); tp.max = (Math.round(R.tp0 * 10) / 10).toFixed(1);
+    if (document.activeElement !== tp) tp.value = R.tp;
+    $("hk-tp-v").textContent = f(R.tp, 1) + " °C";
+    $("hk-tp-tag").textContent = R.cooled ? "охлаждение " + f(R.QxNow, 1) + " кВт" : "без охлаждения";
+    $("hk-tp-tag").className = "tag" + (R.cooled ? " warn" : "");
+    $("hk-tp-max").textContent = f(R.tp0, 1) + " °C";
+    $("hk-tp-off").hidden = !R.cooled;
+    // как исправить
+    var fx = "";
+    if (!R.valid) fx = '<p class="hint">Добавьте оборудование под зонт — появится расчёт.</p>';
+    else if (!R.hasLim) fx = '<p class="hint">Выберите критерий допустимой температуры в блоке «Критерии» — появятся режимы притока.</p>';
+    else {
+      if (R.ok) fx += '<p class="hint" style="margin:0 0 4px">Сейчас в норме. Режимы ровно на пределе ' + f(R.tlim, 1) + " °C:</p>";
+      fx += '<button type="button" data-fix="cool"' + (R.tpr >= R.tp0 - 0.05 ? " disabled" : "") + '><b>Охладить приток до ' + f(Math.min(R.tpr, R.tp0), 1) + " °C</b><br>" +
+        (R.tpr >= R.tp0 - 0.05 ? "охлаждение не нужно при этом расходе" : "явный холод " + f(R.Qx, 1) + " кВт при " + f(R.Lp, 0) + " м³/ч") + "</button>";
+      fx += '<button type="button" data-fix="flow"' + (isFinite(R.Lq) ? "" : " disabled") + ">" + (isFinite(R.Lq) ? "<b>Без охлаждения: приток " + f(Math.ceil(R.Lq / 100) * 100, 0) + " м³/ч</b><br>кратность " + f(R.kq, 0) + " 1/ч, приток наружным воздухом " + f(R.tp0, 1) + " °C" : "<b>Только расходом — нельзя</b><br>" + R.LqWhy) + "</button>";
+    }
+    $("hk-fix").innerHTML = fx;
+    $("hk-fix-title").textContent = R.hasLim ? "Чтобы было " + f(R.tlim, 1) + " °C" : "Как получить допустимую температуру";
+    // баланс
+    var bar = (title, total, parts, scale) => '<h3><span>' + title + "</span><span>" + total + '</span></h3><div class="bar">' + parts.map((x) => '<i style="width:' + Math.max(0, x[1] / scale * 100) + "%;background:" + x[2] + '" title="' + x[0] + ": " + x[3] + '"></i>').join("") + '</div><div class="leg">' + parts.filter((x) => x[1] > 0).map((x) => '<span style="--c:' + x[2] + '">' + x[0] + " " + x[3] + "</span>").join("") + "</div>";
+    var hq = [["оборуд. под зонтами", R.QobH, "#e0602c"], ["без зонтов", R.QobN, "#f0a35e"], ["люди", R.Ql, "#b98cc9"], ["свет", R.Qosv, "#e9c43b"], ["прочее", R.Qd, "#9aa9ba"]].map((x) => x.concat(f(x[1] / 1000, 1) + " кВт"));
+    var outA = R.L0 + R.Lv, inA = R.Lp + R.Lc, sc = Math.max(outA, inA, 1);
+    $("hk-bars").innerHTML = bar("Тепло в помещение", f(R.Q / 1000, 1) + " кВт", hq, Math.max(R.Q, 1)) +
+      bar("Поступает воздуха", f(inA, 0) + " м³/ч", [["приток", R.Lp, "#1d6fd1"], ["переток", R.Lc, "#8fb3d9"]].map((x) => x.concat(f(x[1], 0))), sc) +
+      bar("Удаляется", f(outA, 0) + " м³/ч", [["зонты", R.L0, "#7d8fa5"], ["общеобменная", R.Lv, "#b9a58f"]].map((x) => x.concat(f(x[1], 0))), sc) +
+      '<p class="hint" style="margin-top:2px">Объёмы при разной температуре: баланс сходится по массе, формула (7).</p>';
+    $("hk-warns").innerHTML = R.W.map((w) => '<li class="' + w[0] + '">' + esc(w[1]) + "</li>").join("");
+  }
+
+  // ---------------- ход расчёта ----------------
+  function steps(R) {
+    if (!$("hk-how").open) return;
+    var p = R.p, rows = [], n = 0;
+    var sec = (t) => rows.push('<tr class="sec"><td colspan="6">' + t + "</td></tr>");
+    var st = (name, formula, subst, val, unit, src, key) => { n++; rows.push("<tr" + (key ? ' class="key"' : "") + "><td>" + n + "</td><td>" + name + '</td><td class="f">' + formula + (subst ? "<br>= " + subst : "") + '</td><td class="v">' + val + "</td><td>" + unit + '</td><td class="s">' + src + "</td></tr>"); };
+    sec("Местные отсосы");
+    R.hoods.filter((h) => h.n).forEach((h) => st(h.z.name, "L0 = Σ n·(Lк + Lr)·a / Кко", "(" + f(h.sLk, 3) + " + " + f(h.sLr, 4) + ")·" + f(p.a, 2) + " / " + f(p.Kko, 2) + "·3600" + (h.byMan ? "; принят паспорт" : ""), f(h.L0, 0), "м³/ч", "формулы (1)–(5)"));
+    st("Всего", "ΣL0", "", f(R.L0, 0), "м³/ч", "", true);
+    st("t удаляемого через зонты", "t0", "", f(p.t0, 1), "°C", esc(T0SRC[S.p.t0m] || ""));
+    st("Плотность у отсосов", "ρ0 = p / (287,05·(t0 + 273,15))", f(p.pBar * 1000, 0) + " / (287,05·" + f(p.t0 + 273.15, 2) + ")", f(R.rho0, 3), "кг/м³", "");
+    st("Масса отсосов", "G0 = ΣL0·ρ0 / 3600", "", f(R.G0, 3), "кг/с", "");
+    st("Кратность по отсосам", "n = ΣL0 / (F·H)", f(R.L0, 0) + " / " + f(R.V, 1), f(R.n0, 1), "1/ч", "");
+    st("Общеобменная, минимум", "0, если n > 20; иначе 0,1·ΣL0", "", f(R.Lvmin, 0), "м³/ч", "п. 7.3");
+    st("Вытяжка, масса", "Gвыт = G0 + Lв,min·ρв / 3600", "", f(R.Gout, 3), "кг/с", "");
+    sec("Приток и переток");
+    st("Наружный воздух на притоке", "tпр,0 = tн + Δtзаб + Δtвент", f(p.tA, 1) + " + " + f(p.dtZab, 1) + " + " + f(p.dtVent, 1), f(R.tp0, 1), "°C", "п. 11.3.3");
+    st("Температура притока", R.cooled ? "после охладителя" : "tпр = tпр,0", "", f(R.tp, 1), "°C", "");
+    if (R.given) {
+      st("Приток", "задан", "", f(R.Lp, 0), "м³/ч", "", true);
+      st("Переток", "Gс = Gвыт − Gп, в пределах " + f(p.dmin, 0) + "–" + f(p.dmax, 0) + " %", "", f(R.Lc, 0), "м³/ч", "п. 7.1");
+    } else {
+      st("Приток по балансу", "Gп = Gвыт − доля·ΣL0·ρс / 3600", f(R.Gout, 3) + " − " + f(p.dc / 100, 2) + "·" + f(R.L0, 0) + "·" + f(R.rhoc, 3) + " / 3600", f(R.Gp, 3) + " кг/с = " + f(R.Lp, 0), "м³/ч", "формула (7)", true);
+      st("Переток", "доля·ΣL0", "", f(R.Lc, 0), "м³/ч", "п. 7.1");
+    }
+    st("Общеобменная вытяжка", "Lв = (Gп + Gс − G0) / ρв·3600", "", f(R.Lv, 0), "м³/ч", "остаток баланса");
+    sec("Теплопоступления (явные)");
+    st("Оборудование", "Σ n·QT·Кя·Ко,т·(1 − Кк) под зонтом; без зонта — полностью", "", f(R.Qob, 0), "Вт", "п. 11.2.4");
+    st("Люди + свет + прочее", "N·qл + qосв·F + Qдоп", f(R.Ql, 0) + " + " + f(R.Qosv, 0) + " + " + f(R.Qd, 0), f(R.Ql + R.Qosv + R.Qd, 0), "Вт", "");
+    st("Всего", "ΣQ", "", f(R.Q, 0), "Вт", "", true);
+    sec("Температура в цехе");
+    st("tкух", "(ΣQ/c + Gп·tпр + Gс·tс) / (Gп + Gс)", "(" + f(R.Q, 0) + "/1005 + " + f(R.Gp, 3) + "·" + f(R.tp, 1) + " + " + f(R.Gc, 3) + "·" + f(p.tc, 1) + ") / (" + f(R.Gp, 3) + " + " + f(R.Gc, 3) + ")", f(R.tk, 1), "°C", "п. 11.2.4", true);
+    st("Допустимая t", "tдоп", "", R.hasLim ? f(R.tlim, 1) : "не выбрана", R.hasLim ? "°C" : "", esc(R.limSrc));
+    st("Нужная t притока", "tдоп − (ΣQ/c − Gс·(tдоп − tс)) / Gп", "", f(R.tpr, 1), "°C", "тот же баланс");
+    st("Холод для этого", "Gп·c·(tпр,0 − tпр)", "", f(R.Qx, 1), "кВт", "только явный");
+    st("Приток без охлаждения", "Gп из баланса при tкух = tдоп", "", isFinite(R.Lq) ? f(R.Lq, 0) : "—", "м³/ч", "п. 11.2.4");
+    $("hk-steps").innerHTML = '<thead><tr><th style="text-align:left">№</th><th style="text-align:left">Величина</th><th style="text-align:left">Формула и подстановка</th><th style="text-align:right">Значение</th><th></th><th style="text-align:left">Основание</th></tr></thead><tbody>' + rows.join("") + "</tbody>";
+  }
+  // Самопроверка: пример раздела 11 считается тем же calc(), что и экран
+  function selfCheck() {
+    var keep = uid, ex = example(); uid = keep;
+    var R = calc(ex), e = R.eq;
+    return [["Qк плиты (2), Вт", 870, e[0].Qk, 0], ["Lк плиты (1), м³/с", 0.201, e[0].Lk, 3], ["Lк котла (1), м³/с", 0.056, e[1].Lk, 3], ["Lк сковороды (1), м³/с", 0.203, e[2].Lk, 3],
+      ["L0 (4), м³/ч", 6300, R.L0, 0], ["Gп (7), кг/ч", 2861, R.Gp * 3600, 0], ["ΣQ, Вт", 6160, R.Q, 0],
+      ["tкух, °C", 26.4, R.tk, 1, "По формуле п. 11.2.4 с числами самого примера (tс = 25 °C) выходит " + f(R.tk, 1) + " °C. В документе 26,4 °C — ошибка в примере АВОК: 26,4 получается только при tс = 24 °C"]];
+  }
+  function ref() {
+    var c = selfCheck();
+    $("hk-ref").innerHTML = "<h3>Методика</h3><p>" + AV + " «Вентиляция горячих цехов предприятий общественного питания» (утв. приказом Президента НП «АВОК» от 06.06.2007 № 8, введены с 01.09.2007) — это рекомендации НП «АВОК» (Россия). Их действие в Республике Казахстан не подтверждено: в перечне АГСК-1 (по состоянию на июнь 2025 г.) документов АВОК нет. Р НП «АВОК» 7.9-2019 не проверялась на то, заменяет ли она 7.3-2007. Приложения А и Б справочные: приоритет у паспортных данных оборудования.</p>" +
+      "<p>Нормы РК рядом: СП РК 3.02-121-2012 «Объекты общественного питания» (издание 2023 г.): п. 4.4.4.6 — температура в горячем цехе 25 °С; п. 4.6.2.25 — температура для расчёта воздухообмена: удаляемого через зонты 42 °С, под потолком 30 °С; п. 4.6.2.26 — зонт больше поверхности приготовления не менее чем на 15 см. Критерии допустимой температуры и t0 выбирает проектировщик в блоке «Критерии».</p>" +
+      "<h3>Формулы</h3><ul><li>(1) Lк = 5·10⁻³·Qк^⅓·(z + 1,7D)^⁵⁄₃·r; r: свободно 1, у стены 0,63·B/A в пределах 0,63–1, в углу 0,4</li><li>(2) Qк = QT·Кя·Кк·Ко; (3) D = 2AB/(A + B)</li><li>(4) L0 = Σ(Lк + Lr)·a / Кко; (5) Lr = 3,75·10⁻⁷·QT·Ко (QT в Вт)</li><li>(7) Gп = ΣL0·ρ0 + Lв·ρв − Lс·ρс</li><li>п. 11.2.4: ΣQ = Gп·c·(tкух − tпр) + Gс·c·(tкух − tс)</li><li>п. 5.2.3.1: вылет зонта x = 0,2 м при H − h ≤ 1,2 м, иначе x = 0,2 + (H − h − 1,2)·0,208 м; ≥ 0,4 м при дверцах (п. 5.2.3). Размер «авто» = оборудование + требуемый вылет, округлено вверх до 0,1 м</li></ul>" +
+      "<h3>Значения по умолчанию</h3><ul>" + P.map((r) => "<li><b>" + r[1] + "</b>: " + esc(r[5]) + "</li>").join("") +
+      "<li><b>Сноска к табл. А.1, «Духовка, плита»</b>: значения умножаются на поправку по типу конфорок — эл.: индукционная 0,35, сплошная стальная плита 1,3; газ: закрытое пламя 1,2, керамическая 0,8. Выбирается в карточке оборудования.</li>" +
+      "<li><b>Уголь, дрова</b>: в табл. А.1 столбца нет. Кя берётся из газового столбца — инженерная оценка, на экране выводится предупреждение; формула (5) не применяется.</li>" +
+      "<li><b>Типовые мощности и размеры в палитре</b> (плита 12 кВт, казан 15 кВт и т. п.) — инженерная оценка для быстрого старта. ВОК и казан отнесены к категории «Сотейник», тандыр — к «Духовке для жарки и выпекания»: своих категорий в табл. А.1 нет [инженерная оценка]. Заменяйте паспортными.</li></ul>" +
+      "<h3>Расхождения внутри методики</h3><ul><li>Сноска к табл. Б.1: Ко = 1,0 под отсосом, а в примере раздела 11 — 0,6. Поэтому Ко (зонты) и Ко,т (тепло в помещение) заданы отдельно.</li><li>Формула (5) с QT в кВт даёт объём продуктов сгорания в 1000 раз меньше реального; подставлено в Вт [инженерная оценка].</li><li>В примере a = 1,25, по табл. 2 для плафонов — 1,20.</li><li>В примере п. 11.2.4 tкух = 26,4 °C, но по его же числам (tс = 25 °C, ρс = 1,185) выходит 27,1 °C; 26,4 получается при tс = 24 °C.</li><li>Пункт 4.1 допускает 16–27 °C, а правило «tн + 5, но не более 27 °С» дано в примере п. 11.2.4.</li></ul>" +
+      "<h3>Не учитывается</h3><ul><li>Влага и скрытая теплота: холод — только явный, без осушения.</li><li>Солнечная радиация и теплопоступления через ограждения — только вручную, полем «Прочие теплопоступления».</li></ul>" +
+      "<h3>Самопроверка по примеру раздела 11</h3><p>Кнопка «Пример АВОК» загружает оборудование и коэффициенты примера: Ко = Ко,т = 0,6, a = 1,25, t0 = 30 °C, tс = 25 °C, переток 60 %, tн = 22,6 °C, без нагрева в вентиляторе, p = 101,325 кПа. Ниже тот же пример посчитан основным расчётом страницы.</p><table id=\"hk-check\"><tr><th>Величина</th><th>Документ</th><th>Расчёт</th><th>Откл.</th></tr>" +
+      c.map((x) => "<tr><td>" + x[0] + "</td><td>" + f(x[1], x[3]) + "</td><td>" + f(x[2], x[3] + 1) + '</td><td class="' + (x[4] ? "warn" : Math.abs(x[2] / x[1] - 1) < 0.005 ? "ok" : "bad") + '">' + f((x[2] / x[1] - 1) * 100, 2) + " %</td></tr>" + (x[4] ? '<tr><td colspan="4" class="note">' + x[4] + "</td></tr>" : "")).join("") + "</table>";
+  }
+
+  // ---------------- цикл ----------------
+  function update() { var R = calc(S); condChip(R); updHoods(R); drawScene(R); side(R); steps(R); save(); return R; }
+  function rebuild() { $("hk-obj").value = S.p.obj || ""; buildCond(); buildCrit(); buildHoods(); update(); }
+  var findEq = (id) => S.eq.find((e) => e.id === +id), findH = (id) => S.hoods.find((h) => h.id === +id);
+
+  $("hk-obj").addEventListener("input", (e) => { S.p.obj = e.target.value; save(); });
+  var cb = $("hk-cond-btn");
+  var toggleCond = () => { UI.cond = !UI.cond; $("hk-cond").hidden = !UI.cond; cb.setAttribute("aria-expanded", UI.cond); update(); };
+  cb.addEventListener("click", toggleCond); cb.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleCond(); } });
+  $("hk-cond").addEventListener("input", (e) => { var k = e.target.dataset.p; if (!k) return; S.p[k] = e.target.value; update(); });
+  // Критерии: радиокнопки с пунктами норм
+  function buildCrit() {
+    var rb = (name, val, cur, title, src, extra) => '<label class="opt' + (cur === val ? " on" : "") + '"><input type="radio" name="' + name + '" value="' + val + '"' + (cur === val ? " checked" : "") + '><span><b>' + title + "</b>" + (extra || "") + "<small>" + src + "</small></span></label>";
+    var own = (k) => ' <input type="number" step="any" inputmode="decimal" data-cr="' + k + '" value="' + esc(S.p[k]) + '" aria-label="Своё значение, °C"> °C';
+    $("hk-crit").innerHTML =
+      '<fieldset><legend>Допустимая температура в цехе</legend>' +
+      rb("hk-crit", "sp", S.p.crit, "25 °C", "СП РК 3.02-121-2012, п. 4.4.4.6: «в горячем цехе - 25°С»") +
+      rb("hk-crit", "avok", S.p.crit, 'tн + 5 °C, но не выше 27 °C <span class="cur" id="hk-crit-avok"></span>', AV + ", пример п. 11.2.4: «на 5 °С выше наружной», «но не более 27 °С». П. 4.1: от 16 до 27 °С") +
+      rb("hk-crit", "own", S.p.crit, "своё значение", "задаёт проектировщик", own("tOwn")) +
+      (S.p.crit ? "" : '<p class="need">Выберите критерий: без него температура в цехе не сравнивается с допустимой.</p>') + "</fieldset>" +
+      '<fieldset><legend>Температура воздуха, удаляемого через зонты (t0)</legend>' +
+      rb("hk-t0", "sp", S.p.t0m, "42 °C", "СП РК 3.02-121-2012, п. 4.6.2.25 а)") +
+      rb("hk-t0", "avok", S.p.t0m, "35 °C", AV + ", п. 7.4.2: «при отсутствии данных допускается принимать 35 °С»") +
+      rb("hk-t0", "own", S.p.t0m, "своё значение", "задаёт проектировщик; в примере п. 11 — 30 °C", own("t0")) +
+      '<p class="hint">t0 влияет на плотность воздуха у зонтов и массовый баланс, формула (7).</p></fieldset>';
+  }
+  $("hk-crit").addEventListener("change", (e) => {
+    var t = e.target;
+    if (t.name === "hk-crit") { S.p.crit = t.value; buildCrit(); update(); }
+    else if (t.name === "hk-t0") { S.p.t0m = t.value; buildCrit(); update(); }
+  });
+  $("hk-crit").addEventListener("input", (e) => {
+    var k = e.target.dataset.cr; if (!k) return; S.p[k] = e.target.value;
+    if (k === "tOwn" && S.p.crit !== "own") { S.p.crit = "own"; buildCrit(); var i = document.querySelector('[data-cr="tOwn"]'); if (i) i.focus(); }
+    if (k === "t0" && S.p.t0m !== "own") { S.p.t0m = "own"; buildCrit(); var j = document.querySelector('[data-cr="t0"]'); if (j) j.focus(); }
+    update();
+  });
+
+  var hz = $("hk-hoods");
+  hz.addEventListener("click", (e) => {
+    var t = e.target.closest("button,[data-open]"); if (!t) return;
+    var d = t.dataset;
+    if (d.up || d.dn) { var q = findEq(d.up || d.dn); q.n = Math.max(1, (+q.n || 1) + (d.up ? 1 : -1)); t.parentNode.querySelector("span").textContent = q.n; update(); return; }
+    if (d.open) { UI.open = UI.open === +d.open ? null : +d.open; buildHoods(); update(); return; }
+    if (d.pal !== undefined) { UI.palette = +d.pal; buildHoods(); update(); return; }
+    if (d.add) { var ne = mkEq(d.add, +d.h); var T = TY[d.add]; if (!T[9] && +d.h === 0) ne.hood = 0; S.eq.push(ne); UI.palette = null; UI.open = ne.id; buildHoods(); update(); return; }
+    if (d.rm) { S.eq = S.eq.filter((x) => x.id !== +d.rm); UI.open = null; buildHoods(); update(); return; }
+    if (d.type) { findH(d.hz2).type = d.type; buildHoods(); update(); return; }
+    if (d.dims) { var h = findH(d.dims); if (h.auto) { var R = calc(S), hd = R.hoods.find((x) => x.z.id === h.id); h.Lz = hd.Lz; h.Bz = hd.Bz; } h.auto = !h.auto; buildHoods(); update(); return; }
+    if (d.rmh) { if (!confirm("Удалить зонт? Оборудование под ним перейдёт в «Без зонта».")) return; S.hoods = S.hoods.filter((x) => x.id !== +d.rmh); S.eq.forEach((x) => { if (x.hood === +d.rmh) x.hood = 0; }); buildHoods(); update(); return; }
+    if (t.id === "hk-addhood") { var nh = mkHood(S.hoods.length + 1); S.hoods.push(nh); UI.palette = nh.id; UI.sel = nh.id; buildHoods(); update(); }
+  });
+  hz.addEventListener("input", (e) => {
+    var d = e.target.dataset;
+    if (d.e) {
+      var q = findEq(d.e); q[d.k] = e.target.value; if (["QT", "A", "B", "h"].includes(d.k)) q.assumed = false;
+      if (d.k === "hood") { q.hood = +e.target.value; buildHoods(); }
+      else if (d.k === "fuel" || d.k === "cat") { if (!(SUBK[q.fuel] || []).some((x) => x[0] === (q.sub || ""))) q.sub = ""; buildHoods(); }
+      update(); return;
+    }
+    if (d.hz) { findH(d.hz)[d.k] = e.target.value; if (d.k === "name") buildEqNamesLater(); update(); return; }
+    if (d.doors) { findH(d.doors).doors = e.target.checked; update(); }
+  });
+  hz.addEventListener("change", (e) => { if (e.target.dataset.doors) { findH(e.target.dataset.doors).doors = e.target.checked; update(); } if (e.target.dataset.hz && e.target.dataset.k === "name") buildHoods(); });
+  function buildEqNamesLater() { /* имена зонтов в списках обновятся по change */ }
+  $("hk-scene").addEventListener("click", (e) => {
+    var g = e.target.closest("[data-hood]"); if (!g) return;
+    UI.sel = +g.dataset.hood; buildHoods(); update();
+    var c = document.querySelector('.hood-card[data-hood="' + UI.sel + '"]'); if (c) c.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  $("hk-lp").addEventListener("input", (e) => { S.p.Lzad = e.target.value; update(); });
+  $("hk-lp-bal").addEventListener("click", () => { S.p.Lzad = ""; update(); });
+  $("hk-tp").addEventListener("input", (e) => { var R = calc(S); S.p.tOhl = +e.target.value >= R.tp0 - 0.05 ? "" : e.target.value; update(); });
+  $("hk-tp-off").addEventListener("click", () => { S.p.tOhl = ""; update(); });
+  $("hk-fix").addEventListener("click", (e) => {
+    var b = e.target.closest("[data-fix]"); if (!b || b.disabled) return; var R = calc(S);
+    if (b.dataset.fix === "cool") { if (!R.given) S.p.Lzad = String(Math.round(R.Lp / 100) * 100); var R2 = calc(S); S.p.tOhl = String(Math.floor(R2.tpr * 10) / 10); }
+    else { S.p.Lzad = String(Math.ceil(R.Lq / 100) * 100); S.p.tOhl = ""; }
+    update();
+  });
+  $("hk-how").addEventListener("toggle", () => update());
+  $("hk-example").addEventListener("click", () => { if (confirm("Заменить данные примером из методики?")) { var c = S.p.crit, own = S.p.tOwn; S = example(); S.p.crit = c; S.p.tOwn = own; UI.open = UI.palette = null; rebuild(); } });
+  $("hk-clear").addEventListener("click", () => { if (!confirm("Убрать всё оборудование и зонты? Условия останутся.")) return; S.eq = []; S.hoods = [mkHood(1)]; S.p.obj = ""; S.p.Lzad = ""; S.p.tOhl = ""; UI.palette = S.hoods[0].id; rebuild(); });
+  $("hk-save").addEventListener("click", () => {
+    var name = (S.p.obj || "горячий цех").replace(/[\\/:*?"<>|]+/g, "_").slice(0, 60), a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({ format: "hot-shop-v3", date: new Date().toISOString().slice(0, 10), data: S }, null, 1)], { type: "application/json" }));
+    a.download = "Горячий цех — " + name + ".json"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  });
+  $("hk-open").addEventListener("click", () => $("hk-file").click());
+  $("hk-file").addEventListener("change", (e) => {
+    var file = e.target.files[0]; if (!file) return;
+    file.text().then((txt) => { var s = JSON.parse(txt).data; if (!s || !s.p || !Array.isArray(s.hoods) || !Array.isArray(s.eq)) throw 0; S = { p: Object.assign(defaults(), s.p), hoods: s.hoods, eq: s.eq }; migrate(S.p); uid = Math.max(1, ...S.hoods.map((h) => h.id), ...S.eq.map((x) => x.id)) + 1; rebuild(); })
+      .catch(() => alert("Файл не похож на расчёт горячего цеха с этого сайта.")).finally(() => { e.target.value = ""; });
+  });
+  $("hk-print").addEventListener("click", () => { $("hk-how").open = true; document.querySelectorAll("#hot-panel details").forEach((d) => { d.open = true; }); update(); window.print(); });
+
+  var built = false;
+  window.__hotRender = function () { if (!built) { built = true; ref(); rebuild(); } else update(); };
+  window.__hotCalc = () => calc(S); window.__hotState = () => S; window.__hotSelfCheck = selfCheck;
+  if (!$("hot-panel").hidden) window.__hotRender();
 })();
 </script>
 </body>
