@@ -520,8 +520,10 @@ body.pool-mode main{max-width:1440px}
 #pool-panel .hint{font-size:.75rem;color:var(--muted);line-height:1.45}
 #pool-panel p.hint{margin:12px 0 0}
 #pool-panel .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px 14px}
-#pool-panel .grid label{font-size:.75rem;color:var(--muted);display:flex;flex-direction:column;justify-content:space-between;line-height:1.3}
-#pool-panel .grid .wide{grid-column:1/-1;font-size:.75rem;color:var(--muted);margin:4px 0 -2px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+#pool-panel .grid label{font-size:.75rem;color:var(--muted);display:flex;flex-direction:column;justify-content:flex-end;line-height:1.3}
+#pool-panel .grid .lt{flex:1 0 auto;display:flex;align-items:flex-end}
+@supports (grid-template-rows:subgrid){#pool-panel .grid{row-gap:0}#pool-panel .grid label{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;margin-bottom:10px}#pool-panel .grid .lt{display:block;align-self:end}}
+#pool-panel .grid .wide{grid-column:1/-1;font-size:.75rem;color:var(--muted);margin:4px 0 8px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
 #pool-panel input[data-k],#pool-panel .baths input,#pool-panel .baths select{display:block;width:100%;margin-top:4px;border:1px solid #c9d4e1;border-radius:6px;padding:7px 8px;font-size:.875rem;color:var(--ink);background:#fff;font-variant-numeric:tabular-nums}
 #pool-panel input.err,#pool-panel select.err{border-color:var(--pk-bad);background:var(--pk-bad-bg)}
 #pool-panel .grid .auto{font-size:.72rem;color:var(--muted);margin-top:3px}
@@ -8631,6 +8633,7 @@ body.pool-mode main{max-width:1440px}
   var nfs = {};
   function f(v, d) { if (typeof v !== "number" || !isFinite(v)) return "—"; if (!nfs[d]) nfs[d] = new Intl.NumberFormat("ru-RU", { minimumFractionDigits: d, maximumFractionDigits: d }); return nfs[d].format(v); }
   var u = (v, d, unit) => (typeof v === "number" && isFinite(v) ? f(v, d) + " " + unit : "—");
+  var un = (t) => '<span class="nw">' + t + "</span>"; // единицу не разрывать
   var BYNAME = { t: "по тёплому периоду", p: "по переходным условиям", x: "по холодному периоду", ppl: "по норме на людей" };
   var LAB = {}; PC.P.forEach((r) => { LAB[r[0]] = r; });
   var MAXB = 50; // столько ванн принимают и редактор, и чтение файла
@@ -8658,20 +8661,20 @@ body.pool-mode main{max-width:1440px}
   // ---------- поля ----------
   function field(k, extra) {
     var r = LAB[k], lab = SHORT[k] || r[1];
-    return '<label>' + lab + ', ' + r[2] + '<input data-k="' + k + '" ' + NUMIN + ' value="' + esc(dv(S.p[k])) + '">' + (extra || "") + "</label>";
+    return '<label><span class="lt">' + lab + ", " + un(r[2]) + '</span><input data-k="' + k + '" ' + NUMIN + ' value="' + esc(dv(S.p[k])) + '">' + (extra || "") + "</label>";
   }
   var wide = (t) => '<div class="wide">' + t + "</div>";
   function buildFields() {
     $("pk-obj").value = S.p.obj || "";
     $("pk-zal").innerHTML = ["tR", "phi", "tW", "pB", "Vz"].map((k) => field(k)).join("") + wide("Вытяжка и сравнение") + field("kEx") + field("Vcl");
-    $("pk-ppl").innerHTML = '<label>Пловцов одновременно, чел.<input data-k="Nsw" ' + NUMIN + ' value="' + esc(dv(S.p.Nsw)) + '" placeholder=""><span class="auto" id="pk-nsw-auto"></span></label>' + field("Lsw") + field("Nsp") + field("Lsp");
+    $("pk-ppl").innerHTML = '<label><span class="lt">Пловцов одновременно, ' + un("чел.") + '</span><input data-k="Nsw" ' + NUMIN + ' value="' + esc(dv(S.p.Nsw)) + '" placeholder=""><span class="auto" id="pk-nsw-auto"></span></label>' + field("Lsw") + field("Nsp") + field("Lsp");
     $("pk-out").innerHTML = wide("Тёплый период") + field("tT") + field("phT") + wide("Переходные условия") + field("tP") + field("IP") + wide("Холодный период") + field("tX") + field("phX") + field("EX");
     $("pk-out-note").innerHTML = "Пример — Астана: 28,6 °C (обеспеченность 0,98), 43 % (15 ч июля), 967,7 гПа (июль) — СП РК 2.04-01-2017*, табл. 3.2*; −31,2 °C (пятидневка 0,92), 74 % (15 ч января) — табл. 3.1*; 34 Па при −31 °C — СП РК 2.04-107-2022, табл. Щ.1; переходные 10 °C и 26,5 кДж/кг — СП РК 4.02-101-2012*, п. 5.3.3*. Для тёплого периода СП РК 4.02-101-2012*, п. 5.3.1* предписывает параметры А для вентиляции и Б для кондиционирования — какие брать, решает проектировщик.";
     buildBaths();
   }
   function buildBaths() {
     var opts = (sel) => PC.BETA.map((b) => '<option value="' + b[0] + '"' + (b[0] === sel ? " selected" : "") + ">" + esc(b[1]) + (b[2] != null ? " — " + dv(b[2]) : "") + "</option>").join("");
-    $("pk-baths").innerHTML = '<thead><tr><th>Ванна</th><th style="width:7em">Площадь зеркала, м²</th><th>Вид бассейна, β по табл. 7, м/ч</th><th style="width:6em">β, м/ч</th><th style="width:6.5em;text-align:right">Испарение, кг/ч</th><th></th></tr></thead><tbody>' +
+    $("pk-baths").innerHTML = '<thead><tr><th>Ванна</th><th style="width:7em">Площадь зеркала, <span class="nw">м²</span></th><th>Вид бассейна, β по табл. 7, <span class="nw">м/ч</span></th><th style="width:6em">β, <span class="nw">м/ч</span></th><th style="width:6.5em;text-align:right">Испарение, <span class="nw">кг/ч</span></th><th></th></tr></thead><tbody>' +
       S.baths.map((b, i) => '<tr><td><input data-b="' + i + '" data-f="name" type="text" value="' + esc(b.name) + '" aria-label="Название ванны"></td>' +
         '<td><input data-b="' + i + '" data-f="A" ' + NUMIN + ' value="' + esc(dv(b.A)) + '" aria-label="Площадь зеркала, м²"></td>' +
         '<td><select data-b="' + i + '" data-f="bt" aria-label="Вид бассейна">' + opts(b.bt) + "</select></td>" +
@@ -8698,7 +8701,7 @@ body.pool-mode main{max-width:1440px}
     else if (R.noEvap) { $("pk-big").textContent = "—"; st.textContent = "Испарения нет при этих параметрах"; st.classList.add("bad"); $("pk-vtext").textContent = "При таких параметрах вода не испаряется, расход по испарению не считается. Проверьте исходные данные."; }
     else if (R.dryFail) { $("pk-big").textContent = "—"; st.textContent = "Наружным воздухом влагу не удалить"; st.classList.add("bad"); $("pk-vtext").textContent = "В одном из периодов наружный воздух не суше воздуха в зале. Нужна осушка или другие параметры."; }
     else {
-      $("pk-big").innerHTML = f(R.Vsup, 0) + " <small>м³/ч</small>";
+      $("pk-big").innerHTML = f(R.Vsup, 0) + "\xa0<small>м³/ч</small>";
       st.textContent = "Определяет: " + BYNAME[R.by]; st.classList.add("ok");
       $("pk-vtext").innerHTML = "Вытяжка " + u(R.Vex, 0, "м³/ч") + " (больше притока на " + f(R.p.kEx, 0) + " %). Кратность " + u(R.n, 2, "1/ч") + ".";
     }
@@ -8731,15 +8734,15 @@ body.pool-mode main{max-width:1440px}
     $("pk-nsw-auto").textContent = R.ok ? "Пусто — по 5 м² зеркала на человека: " + n0 + " чел." : "";
     $("pk-nsw-auto").parentNode.querySelector("input").placeholder = R.ok ? String(n0) : "";
     S.baths.forEach((b, i) => { var c = document.querySelector('#pool-panel [data-m="' + i + '"]'); if (c) c.textContent = go && R.baths[i] ? (R.noEvap ? "нет" : f(R.baths[i].M, 1)) : "—"; });
-    var head = '<thead><tr><th>Период</th><th>Наружный воздух</th><th>x<sub>D.A</sub>, г/кг</th><th>x<sub>D.L</sub> − x<sub>D.A</sub>, г/кг</th><th>G, кг/ч</th><th>L, м³/ч</th></tr></thead>';
+    var head = '<thead><tr><th>Период</th><th>Наружный воздух</th><th>x<sub>D.A</sub>, <span class="nw">г/кг</span></th><th>x<sub>D.L</sub> − x<sub>D.A</sub>, <span class="nw">г/кг</span></th><th>G, <span class="nw">кг/ч</span></th><th>L, <span class="nw">м³/ч</span></th></tr></thead>';
     if (!R.ok) { $("pk-per").innerHTML = head + '<tbody><tr><td colspan="6">Исправьте выделенные поля</td></tr></tbody>'; return; }
-    var cond = { t: f(p.tT, 1) + " °C, " + f(p.phT, 0) + " %", p: f(p.tP, 1) + " °C, " + f(p.IP, 1) + " кДж/кг", x: f(p.tX, 1) + " °C, " + f(p.phX, 0) + " %" };
+    var cond = { t: f(p.tT, 1) + "\xa0°C, " + f(p.phT, 0) + "\xa0%", p: f(p.tP, 1) + "\xa0°C, " + f(p.IP, 1) + "\xa0кДж/кг", x: f(p.tX, 1) + "\xa0°C, " + f(p.phX, 0) + "\xa0%" };
     var xs = { t: R.xT, p: R.xP, x: R.xX };
     var body = ["t", "p", "x"].map((k, i) => {
       var o = go ? R.per[i] : null;
       return "<tr" + (go && R.by === k && !R.stop ? ' class="top"' : "") + "><td>" + ["Тёплый период", "Переходные условия", "Холодный период"][i] + "</td><td>" + cond[k] + "</td><td>" + f(xs[k], 2) + "</td><td>" + (go ? f(o.dx, 2) : "—") + "</td><td>" + (go ? (o.dry ? "не удалить" : f(o.G, 0)) : "—") + "</td><td>" + (go ? (o.dry ? "—" : f(o.V, 0)) : "—") + "</td></tr>";
     }).join("");
-    body += "<tr" + (go && R.by === "ppl" && !R.stop ? ' class="top"' : "") + "><td>Норма на людей<small>п. 6.4: " + f(p.Lsw, 0) + " м³/ч на пловца, " + f(p.Lsp, 0) + " на зрителя</small></td><td>" + R.Nsw + " пловцов, " + f(p.Nsp, 0) + " зрителей</td><td></td><td></td><td></td><td>" + f(R.Vppl, 0) + "</td></tr>";
+    body += "<tr" + (go && R.by === "ppl" && !R.stop ? ' class="top"' : "") + "><td>Норма на людей<small>п. 6.4: " + f(p.Lsw, 0) + "\xa0м³/ч на пловца, " + f(p.Lsp, 0) + " на зрителя</small></td><td>" + R.Nsw + " пловцов, " + f(p.Nsp, 0) + " зрителей</td><td></td><td></td><td></td><td>" + f(R.Vppl, 0) + "</td></tr>";
     $("pk-per").innerHTML = head + "<tbody>" + body + "</tbody>";
   }
   function steps(R) {
@@ -8761,13 +8764,13 @@ body.pool-mode main{max-width:1440px}
       st("Испарение всего", "ΣM", "", f(R.M, 2), "кг/ч", "", true);
     }
     sec("Воздух в зале");
-    st("p<sub>B</sub>", "барометрическое давление", f(p.pB, 1) + " гПа·100", f(R.Pa, 0), "Па", "");
+    st("p<sub>B</sub>", "барометрическое давление", f(p.pB, 1) + "\xa0гПа·100", f(R.Pa, 0), "Па", "");
     st("x<sub>D.L</sub>", "x = 0,622·p / (p<sub>B</sub> − p)·10³", "0,622·" + f(R.pDL, 1) + " / (" + f(R.Pa, 0) + " − " + f(R.pDL, 1) + ")·10³", f(R.xDL, 3), "г/кг", "формула (8)");
     st("ρ", "ρ = p<sub>B</sub> / (287,05·(tв + 273,15))", f(R.Pa, 0) + " / (287,05·" + f(p.tR + 273.15, 2) + ")", f(R.rho, 4), "кг/м³", "к формуле (9): при параметрах в зале");
     sec("Наружный воздух по периодам");
-    st("x<sub>D.A</sub>, тёплый", "p = φн·p(tн) / 100; x — по формуле (8)", f(p.phT, 0) + "·" + f(PC.pSat(p.tT), 1) + " / 100 = " + f(R.pDAt, 1) + " Па", f(R.xT, 3), "г/кг", "формулы (3), (8)");
+    st("x<sub>D.A</sub>, тёплый", "p = φн·p(tн) / 100; x — по формуле (8)", f(p.phT, 0) + "·" + f(PC.pSat(p.tT), 1) + " / 100 = " + f(R.pDAt, 1) + "\xa0Па", f(R.xT, 3), "г/кг", "формулы (3), (8)");
     st("x<sub>D.A</sub>, переходные", "x = (I − 1,005·t) / (2500 + 1,8068·t)·10³", "(" + f(p.IP, 2) + " − 1,005·" + f(p.tP, 1) + ") / (2500 + 1,8068·" + f(p.tP, 1) + ")·10³", f(R.xP, 3), "г/кг", "по I-d, энтальпия влажного воздуха");
-    st("x<sub>D.A</sub>, холодный", "p = φн·E / 100; x — по формуле (8)", f(p.phX, 0) + "·" + f(p.EX, 0) + " / 100 = " + f(R.pDAx, 2) + " Па", f(R.xX, 3), "г/кг", "формула (8); E надо льдом");
+    st("x<sub>D.A</sub>, холодный", "p = φн·E / 100; x — по формуле (8)", f(p.phX, 0) + "·" + f(p.EX, 0) + " / 100 = " + f(R.pDAx, 2) + "\xa0Па", f(R.xX, 3), "г/кг", "формула (8); E надо льдом");
     if (R.has) R.per.forEach((o) => {
       st("G, " + o.name.toLowerCase(), "G = M·10³ / (x<sub>D.L</sub> − x<sub>D.A</sub>)", f(R.M, 2) + "·10³ / (" + f(R.xDL, 3) + " − " + f(o.x, 3) + ")", o.dry ? "не удалить" : f(o.G, 1), o.dry ? "" : "кг/ч", "формула (7)");
       if (!o.dry) st("L, " + o.name.toLowerCase(), "L = G / ρ", f(o.G, 1) + " / " + f(R.rho, 4), f(o.V, 0), "м³/ч", "формула (9)");
