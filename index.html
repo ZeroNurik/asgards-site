@@ -378,10 +378,10 @@ body.hot-mode main{max-width:1440px}
 #hot-panel .card{background:var(--hk-card);border:1px solid var(--line);border-radius:14px;padding:18px}
 #hot-panel .card h2{margin:0 0 12px;font-size:1rem}
 #hot-panel .hk-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-#hot-panel .hk-top input.obj{flex:1 1 260px;border:0;border-bottom:1px dashed #c9d4e1;font-size:1.125rem;font-weight:600;color:var(--ink);padding:4px 2px;background:none;min-width:0}
-#hot-panel .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#f6f9fc;border-radius:999px;padding:6px 12px;font-size:.8125rem;color:#394d65;cursor:pointer}
+#hot-panel .hk-top input.obj{flex:1 1 100%;border:0;border-bottom:1px dashed #c9d4e1;font-size:1.125rem;font-weight:600;color:var(--ink);padding:4px 2px;background:none;min-width:0}
+#hot-panel .chip{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 6px;line-height:1.5;border:1px solid var(--line);background:#f6f9fc;border-radius:999px;padding:6px 12px;font-size:.8125rem;color:#394d65;cursor:pointer}
 #hot-panel .chip:hover{background:#eaf3ff;border-color:#9cc2ee}
-#hot-panel .chip b{color:var(--ink);font-variant-numeric:tabular-nums}
+#hot-panel .chip b{color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 #hot-panel .chip.on{background:#eaf3ff;border-color:#82afe7;color:#185da7}
 #hot-panel .hk-cond{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 14px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
 #hot-panel .hk-cond label{font-size:.75rem;color:var(--muted);display:block}
@@ -396,7 +396,7 @@ body.hot-mode main{max-width:1440px}
 @keyframes hk-rise{to{stroke-dashoffset:-32}}
 @keyframes hk-fall{to{stroke-dashoffset:-22}}
 @media (prefers-reduced-motion:reduce){#hot-panel .scene .plume,#hot-panel .scene .sup{animation:none}}
-#hot-panel .hoods{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+#hot-panel .hoods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:14px}
 #hot-panel .hood-card{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:10px}
 #hot-panel .hood-card.sel{border-color:#82afe7;box-shadow:0 0 0 3px #e3efff}
 #hot-panel .hood-card.nohood{background:#fafbfd;border-style:dashed}
@@ -414,27 +414,27 @@ body.hot-mode main{max-width:1440px}
 #hot-panel .eq-row{display:flex;align-items:center;gap:8px;padding:6px 8px;cursor:pointer}
 #hot-panel .eq-row svg{flex:none;width:30px;height:30px}
 #hot-panel .eq-row .nm{flex:1;min-width:0;font-size:.8125rem;color:var(--ink);line-height:1.25}
-#hot-panel .eq-row .nm small{display:block;color:var(--muted);font-size:.72rem}
+#hot-panel .eq-row .nm small{display:block;color:var(--muted);font-size:.75rem}
 #hot-panel .stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:6px;background:#fff}
 #hot-panel .stepper button{border:0;background:none;width:24px;height:26px;color:#185da7;font-size:1rem;padding:0}
 #hot-panel .stepper span{min-width:22px;text-align:center;font-size:.8125rem;font-weight:600}
 #hot-panel .eq-edit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:4px 10px 10px}
-#hot-panel .eq-edit label{font-size:.7rem;color:var(--muted)}
+#hot-panel .eq-edit label{font-size:.75rem;color:var(--muted)}
 #hot-panel .eq-edit input,#hot-panel .eq-edit select{display:block;width:100%;margin-top:3px;border:1px solid #c9d4e1;border-radius:5px;padding:5px 6px;font-size:.8125rem;background:#fff;color:var(--ink)}
 #hot-panel .eq-edit .full{grid-column:1/-1}
-#hot-panel .eq-edit .calc{grid-column:1/-1;font-size:.72rem;color:var(--muted);background:#f3f6fa;border-radius:6px;padding:6px 8px;line-height:1.5}
+#hot-panel .eq-edit .calc{grid-column:1/-1;font-size:.75rem;color:var(--muted);background:#f3f6fa;border-radius:6px;padding:6px 8px;line-height:1.5}
 #hot-panel .eq-edit .rm{grid-column:1/-1;justify-self:start;border:0;background:none;color:var(--hk-bad);font-size:.75rem;padding:2px 0}
 #hot-panel .add{border:1px dashed #a9c3e3;border-radius:9px;background:#f7fbff;color:#185da7;padding:8px;font-size:.8125rem;width:100%}
 #hot-panel .add:hover{background:#eaf3ff}
 #hot-panel .palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;padding:8px;border:1px solid #d6e4f5;border-radius:10px;background:#f7fbff}
-#hot-panel .palette button{border:1px solid var(--line);border-radius:8px;background:#fff;padding:6px 4px;font-size:.72rem;color:#394d65;display:flex;flex-direction:column;align-items:center;gap:3px;line-height:1.15}
+#hot-panel .palette button{border:1px solid var(--line);border-radius:8px;background:#fff;padding:6px 4px;font-size:.75rem;color:#394d65;display:flex;flex-direction:column;align-items:center;gap:3px;line-height:1.15}
 #hot-panel .palette button:hover{border-color:#82afe7;background:#eef6ff}
 #hot-panel .palette svg{width:28px;height:28px}
-#hot-panel .ovh{font-size:.72rem;padding:2px 7px;border-radius:5px}
+#hot-panel .ovh{font-size:.75rem;padding:2px 7px;border-radius:5px}
 #hot-panel .ok{color:var(--hk-ok);background:var(--hk-ok-bg)}
 #hot-panel .bad{color:var(--hk-bad);background:var(--hk-bad-bg)}
 #hot-panel .warn{color:var(--hk-warn);background:var(--hk-warn-bg)}
-#hot-panel .hood-dim{display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;font-size:.7rem;color:var(--muted)}
+#hot-panel .hood-dim{display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;font-size:.75rem;color:var(--muted)}
 #hot-panel .hood-card.dims .hood-dim{display:grid}
 #hot-panel .hood-dim input{display:block;width:100%;margin-top:3px;border:1px solid #c9d4e1;border-radius:5px;padding:4px 5px;font-size:.78rem}
 #hot-panel .linkbtn{border:0;background:none;color:#185da7;font-size:.75rem;padding:0;text-decoration:underline;text-underline-offset:3px}
@@ -446,15 +446,17 @@ body.hot-mode main{max-width:1440px}
 #hot-panel .crit .opt.on{border-color:#82afe7;background:#f3f8ff}
 #hot-panel .crit .opt input[type=radio]{margin:2px 0 0;accent-color:#1765c1;flex:none}
 #hot-panel .crit .opt b{color:var(--ink)}
-#hot-panel .crit .opt small{display:block;color:var(--muted);font-size:.72rem;margin-top:2px}
+#hot-panel .crit .opt small{display:block;color:var(--muted);font-size:.75rem;line-height:1.4;margin-top:3px}
 #hot-panel .crit .opt .cur{font-weight:500;color:#185da7}
+#hot-panel .crit .opt .cur[data-t0eff]{display:block;font-size:.78rem;margin-top:2px}
+#hot-panel .crit .opt .cur[data-t0eff]:empty{display:none}
 #hot-panel .crit .opt input[type=number]{width:4.5em;border:1px solid #c9d4e1;border-radius:5px;padding:2px 5px;font-size:.8125rem;margin-left:4px}
 #hot-panel .crit .need{margin:2px 0 0;font-size:.78rem;padding:7px 10px;border-radius:7px;color:var(--hk-warn);background:var(--hk-warn-bg)}
-#hot-panel .crit .hint{margin:2px 0 0;font-size:.72rem;color:var(--muted)}
-#hot-panel .eq-edit .tv{margin:0;font-size:.72rem;line-height:1.45;color:var(--hk-warn);background:var(--hk-warn-bg);border-radius:6px;padding:6px 8px}
-#hot-panel .ref td.note{text-align:left;font-size:.74rem;color:var(--hk-warn);background:var(--hk-warn-bg)}
+#hot-panel .crit .hint{margin:2px 0 0;font-size:.75rem;color:var(--muted)}
+#hot-panel .eq-edit .tv{margin:0;font-size:.75rem;line-height:1.45;color:var(--hk-warn);background:var(--hk-warn-bg);border-radius:6px;padding:6px 8px}
+#hot-panel .ref td.note{text-align:left;font-size:.78rem;color:var(--hk-warn);background:var(--hk-warn-bg)}
 #hot-panel .verdict{display:flex;gap:14px;align-items:stretch}
-#hot-panel .thermo{flex:none;width:64px}
+#hot-panel .thermo{flex:none;width:76px}
 #hot-panel .big{font-size:2.6rem;font-weight:700;letter-spacing:-.03em;color:var(--ink);line-height:1;font-variant-numeric:tabular-nums}
 #hot-panel .big small{font-size:1rem;font-weight:500;color:var(--muted)}
 #hot-panel .state{display:inline-block;margin-top:8px;font-size:.8125rem;font-weight:600;padding:5px 9px;border-radius:6px}
@@ -463,8 +465,8 @@ body.hot-mode main{max-width:1440px}
 #hot-panel .slider .lab{display:flex;justify-content:space-between;align-items:baseline;font-size:.8125rem;color:#394d65}
 #hot-panel .slider .lab b{font-size:1.125rem;color:var(--ink);font-variant-numeric:tabular-nums}
 #hot-panel .slider input[type=range]{width:100%;margin:8px 0 2px;accent-color:#1765c1}
-#hot-panel .slider .ticks{display:flex;justify-content:space-between;font-size:.7rem;color:var(--muted)}
-#hot-panel .slider .tag{font-size:.7rem;padding:2px 6px;border-radius:4px;background:#edf3fa;color:#486580}
+#hot-panel .slider .ticks{display:flex;justify-content:space-between;align-items:baseline;font-size:.75rem;color:var(--muted)}
+#hot-panel .slider .tag{font-size:.75rem;padding:2px 6px;border-radius:4px;background:#edf3fa;color:#486580}
 #hot-panel .fix{display:flex;flex-direction:column;gap:8px}
 #hot-panel .fix button{text-align:left;border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px 12px;font-size:.8125rem;color:#394d65;line-height:1.4}
 #hot-panel .fix button:hover:not(:disabled){border-color:#82afe7;background:#f3f8ff}
@@ -472,30 +474,37 @@ body.hot-mode main{max-width:1440px}
 #hot-panel .fix button:disabled{opacity:.65;cursor:default}
 #hot-panel .bars .bar{display:flex;height:22px;border-radius:6px;overflow:hidden;margin:4px 0 2px;background:#eef2f7}
 #hot-panel .bars .bar i{display:block;height:100%}
-#hot-panel .bars .leg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:.72rem;color:var(--muted);margin-bottom:10px}
+#hot-panel .bars .leg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:.75rem;color:var(--muted);margin-bottom:10px}
 #hot-panel .bars .leg span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;background:var(--c);vertical-align:-1px}
 #hot-panel .bars h3{font-size:.8125rem;margin:0;display:flex;justify-content:space-between}
 #hot-panel .warns{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 #hot-panel .warns li{font-size:.78rem;padding:7px 10px;border-radius:7px;line-height:1.4}
 #hot-panel .tools{display:flex;flex-wrap:wrap;gap:6px}
-#hot-panel .tools button{border:1px solid var(--line);border-radius:6px;background:#fff;color:#185da7;padding:6px 10px;font-size:.78rem}
+#hot-panel .tools button{flex:1 1 auto;border:1px solid var(--line);border-radius:6px;background:#fff;color:#185da7;padding:6px 10px;font-size:.8125rem;white-space:nowrap}
 #hot-panel .tools button:hover{background:#f0f6ff}
 #hot-panel details.how>summary{font-weight:600;font-size:.9375rem;padding:2px 0}
-#hot-panel .steps{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:12px;font-variant-numeric:tabular-nums}
+#hot-panel .nw{white-space:nowrap}
+#hot-panel .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#hot-panel .steps{width:100%;min-width:640px;border-collapse:collapse;font-size:.8125rem;margin-top:12px;font-variant-numeric:tabular-nums}
+#hot-panel .steps th{padding:5px 6px;border-bottom:2px solid var(--line);font-size:.75rem;color:var(--muted);font-weight:600;vertical-align:bottom}
 #hot-panel .steps td{padding:5px 6px;border-bottom:1px solid #edf1f6;vertical-align:top}
-#hot-panel .steps td.f{font-family:Consolas,Menlo,monospace;font-size:.74rem;color:#394d65}
+#hot-panel .steps td:first-child{color:var(--muted);text-align:right;width:1.8em}
+#hot-panel .steps td:nth-child(5){white-space:nowrap;color:#394d65;padding-left:4px}
+#hot-panel .steps td.f{font-family:Consolas,Menlo,monospace;font-size:.76rem;color:#394d65}
 #hot-panel .steps td.v{text-align:right;font-weight:600;white-space:nowrap}
-#hot-panel .steps td.s{color:var(--muted);font-size:.72rem}
+#hot-panel .steps td.s{color:var(--muted);font-size:.75rem}
 #hot-panel .steps tr.sec td{background:#edf2f8;font-weight:600}
 #hot-panel .steps tr.key td{background:#fffbea}
 #hot-panel .ref{font-size:.8rem;line-height:1.55;color:#394d65}
 #hot-panel .ref h3{margin:14px 0 4px;font-size:.875rem}
 #hot-panel .ref ul{margin:4px 0;padding-left:18px}
-#hot-panel .ref table{border-collapse:collapse;font-size:.78rem}
+#hot-panel .ref table{border-collapse:collapse;font-size:.8125rem;font-variant-numeric:tabular-nums}
+#hot-panel .ref td,#hot-panel .ref th{white-space:nowrap}
+#hot-panel .ref td.note{white-space:normal}
 #hot-panel .ref td,#hot-panel .ref th{padding:4px 8px;border-bottom:1px solid #edf1f6;text-align:right}
 #hot-panel .ref td:first-child,#hot-panel .ref th:first-child{text-align:left}
 @media (max-width:1000px){#hot-panel .hk{grid-template-columns:1fr}#hot-panel .hk-side{position:static}}
-@media print{body.hot-mode .header,body.hot-mode .site-menu,body.hot-mode .menu-backdrop,#hot-panel .tools,#hot-panel .add,#hot-panel .palette,#hot-panel .fix{display:none!important}body.hot-mode main{padding:0;max-width:none}#hot-panel .hk{display:block}#hot-panel .hk-side{position:static}#hot-panel details>*{display:block}#hot-panel .card{break-inside:avoid-page;margin-bottom:10px}#hot-panel .scene .plume,#hot-panel .scene .sup{animation:none}}
+@media print{body.hot-mode .header,body.hot-mode .site-menu,body.hot-mode .menu-backdrop,#hot-panel .tools,#hot-panel .add,#hot-panel .palette,#hot-panel .fix{display:none!important}body.hot-mode main{padding:0;max-width:none}#hot-panel .hk{display:block}#hot-panel .hk-side{position:static}#hot-panel details>*{display:block}#hot-panel .card{break-inside:avoid-page;margin-bottom:10px}#hot-panel .scene .plume,#hot-panel .scene .sup{animation:none}#hot-panel .tscroll{overflow:visible}#hot-panel .steps{min-width:0;font-size:.75rem}#hot-panel .steps tr{break-inside:avoid}#hot-panel .card.ref,#hot-panel .card:has(.steps){break-inside:auto}}
 </style>
 </head>
 <body>
@@ -1703,7 +1712,7 @@ body.hot-mode main{max-width:1440px}
   <div class="hoods" id="hk-hoods"></div>
  </div>
  <div class="card">
-  <details class="how" id="hk-how"><summary>Как посчитано — формулы и подстановка</summary><table class="steps" id="hk-steps"></table></details>
+  <details class="how" id="hk-how"><summary>Как посчитано — формулы и подстановка</summary><div class="tscroll"><table class="steps" id="hk-steps"></table></div></details>
  </div>
  <div class="card ref">
   <details><summary style="font-weight:600;font-size:.9375rem">Методика, источники и самопроверка</summary><div id="hk-ref"></div></details>
@@ -1712,7 +1721,7 @@ body.hot-mode main{max-width:1440px}
 <aside class="hk-side" aria-label="Результат">
  <div class="card">
   <div class="verdict">
-   <svg class="thermo" id="hk-thermo" viewBox="0 0 64 220" aria-hidden="true"></svg>
+   <svg class="thermo" id="hk-thermo" viewBox="0 0 76 220" aria-hidden="true"></svg>
    <div style="min-width:0">
     <div style="font-size:.8125rem;color:var(--muted)">Температура в цехе</div>
     <div class="big" id="hk-t"></div>
@@ -7689,6 +7698,24 @@ body.hot-mode main{max-width:1440px}
 
   var nfs = {};
   function f(v, d) { if (typeof v !== "number" || !isFinite(v)) return "—"; if (!nfs[d]) nfs[d] = new Intl.NumberFormat("ru-RU", { minimumFractionDigits: d, maximumFractionDigits: d }); return nfs[d].format(v); }
+  var UNIT = /(\d|—) (°C|°С|м³\/ч|м³\/с|кг\/ч|кг\/с|кг\/м³|кВт|Вт|м²|м³|мм|м|%|1\/ч|чел\.|кПа)(?![\wА-Яа-яЁё])/g;
+  // число и единица не разрываются: неразрывный пробел перед единицей, единица в <span class="nw"> (иначе браузер переносит после «/»)
+  function glue(root) {
+    if (!root || !document.createTreeWalker) return;
+    var tw = document.createTreeWalker(root, 4), n, list = [];
+    while ((n = tw.nextNode())) { UNIT.lastIndex = 0; if (n.parentNode && n.parentNode.namespaceURI !== NS && UNIT.test(n.nodeValue)) list.push(n); }
+    list.forEach((n) => {
+      var t = n.nodeValue, fr = document.createDocumentFragment(), last = 0, m;
+      UNIT.lastIndex = 0;
+      while ((m = UNIT.exec(t))) {
+        fr.appendChild(document.createTextNode(t.slice(last, m.index) + m[1] + "\u00a0"));
+        var sp = document.createElement("span"); sp.className = "nw"; sp.textContent = m[2]; fr.appendChild(sp);
+        last = m.index + m[0].length;
+      }
+      fr.appendChild(document.createTextNode(t.slice(last)));
+      n.parentNode.replaceChild(fr, n);
+    });
+  }
   var esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   var ceil1 = (x) => Math.ceil(x * 10 - 1e-9) / 10;
   var icon = (t, color) => '<svg viewBox="0 0 32 32" fill="none" stroke="' + (color || "currentColor") + '" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (I[t] || I.other) + "</svg>";
@@ -7947,7 +7974,7 @@ body.hot-mode main{max-width:1440px}
   function el(tag, attrs, parent, text) { var n = document.createElementNS(NS, tag); for (var k in attrs) n.setAttribute(k, attrs[k]); if (text != null) n.textContent = text; if (parent) parent.appendChild(n); return n; }
   function drawScene(R) {
     var svg = $("hk-scene"); svg.innerHTML = "";
-    var p = R.p, X0 = 110, X1 = 940, yF = 318, yC = 74, H = p.H > 0 ? p.H : 3, ky = (yF - yC) / H;
+    var p = R.p, X0 = 110, X1 = 740, yF = 318, yC = 74, H = p.H > 0 ? p.H : 3, ky = (yF - yC) / H;
     el("rect", { x: 0, y: 0, width: 960, height: 352, fill: "#f7f9fc" }, svg);
     el("rect", { x: 40, y: yC, width: 900, height: yF - yC, fill: tColor(R.tk, R.tlim, 0.22) }, svg);
     el("line", { x1: 40, y1: yC, x2: 940, y2: yC, stroke: "#5b6f86", "stroke-width": 4 }, svg);
@@ -8010,7 +8037,9 @@ body.hot-mode main{max-width:1440px}
     }
     // температура
     el("text", { x: 930, y: yF - 14, "text-anchor": "end", "font-size": 42, "font-weight": 700, fill: !R.hasLim || !isFinite(R.tk) ? "#14263d" : R.ok ? "#1f7a4a" : "#c0392b" }, svg, isFinite(R.tk) ? f(R.tk, 1) + " °C" : "—");
-    el("text", { x: 930, y: yF - 62, "text-anchor": "end", "font-size": 15, fill: "#627388" }, svg, !R.hasT0 ? "в цехе · выберите t0 у зонтов" : R.hasLim ? "в цехе · допустимо " + f(R.tlim, 1) + " °C" : "в цехе · " + R.limWhy);
+    // подпись справа, в своей полосе 750–930: оборудование туда не заходит
+    el("text", { x: 930, y: yF - 88, "text-anchor": "end", "font-size": 15, fill: "#627388" }, svg, "в цехе");
+    el("text", { x: 930, y: yF - 66, "text-anchor": "end", "font-size": 15, fill: "#627388" }, svg, !R.hasT0 ? "выберите t0 у зонтов" : R.hasLim ? "допустимо " + f(R.tlim, 1) + " °C" : S.p.crit === "own" ? "своя допустимая t не задана" : "критерий t не выбран");
     el("text", { x: 44, y: yF + 26, "font-size": 13.5, fill: "#7d8fa5" }, svg, "Высота " + f(R.p.H, 1) + " м · зонты на " + f(R.p.Hz, 1) + " м · ширина картинки — по размерам зонтов");
     if (!S.eq.length) el("text", { x: 500, y: 190, "text-anchor": "middle", "font-size": 19, fill: "#627388" }, svg, "Добавьте оборудование в карточках ниже");
   }
@@ -8025,9 +8054,9 @@ body.hot-mode main{max-width:1440px}
     if (isFinite(R.tk)) el("rect", { x: 27, y: y(R.tk), width: 10, height: 200 - y(R.tk), rx: 5, fill: tc }, svg);
     [[R.tlim, "#c0392b", "доп."], [R.p.tA, "#1d6fd1", "tн"]].filter((m) => isFinite(m[0])).forEach((m) => {
       el("line", { x1: 18, x2: 46, y1: y(m[0]), y2: y(m[0]), stroke: m[1], "stroke-width": 2, "stroke-dasharray": m[2] === "tн" ? "3 3" : "" }, svg);
-      el("text", { x: 48, y: y(m[0]) + 4, "font-size": 9.5, fill: m[1] }, svg, m[2]);
+      el("text", { x: 47, y: y(m[0]) + 4, "font-size": 11, fill: m[1] }, svg, m[2]);
     });
-    [10, 20, 30, 40].forEach((t) => el("text", { x: 2, y: y(t) + 3, "font-size": 9, fill: "#9aa9ba" }, svg, t));
+    [10, 20, 30, 40].forEach((t) => el("text", { x: 1, y: y(t) + 4, "font-size": 11, fill: "#7d8fa5" }, svg, t));
   }
   function side(R) {
     thermo(R);
@@ -8106,7 +8135,7 @@ body.hot-mode main{max-width:1440px}
       st("Приток", "задан", "", f(R.Lp, 0), "м³/ч", "", true);
       st("Переток", "Gс = Gвыт − Gп, в пределах " + f(p.dmin, 0) + "–" + f(p.dmax, 0) + " %", "", f(R.Lc, 0), "м³/ч", "п. 7.1");
     } else {
-      st("Приток по балансу", "Gп = Gвыт − доля·ΣL0·ρс / 3600", f(R.Gout, 3) + " − " + f(p.dc / 100, 2) + "·" + f(R.L0, 0) + "·" + f(R.rhoc, 3) + " / 3600", f(R.Gp, 3) + " кг/с = " + f(R.Lp, 0), "м³/ч", "формула (7)", true);
+      st("Приток по балансу", "Gп = Gвыт − доля·ΣL0·ρс / 3600", f(R.Gout, 3) + " − " + f(p.dc / 100, 2) + "·" + f(R.L0, 0) + "·" + f(R.rhoc, 3) + " / 3600 = " + f(R.Gp, 3) + " кг/с → Lп", f(R.Lp, 0), "м³/ч", "формула (7)", true);
       st("Переток", "доля·ΣL0", "", f(R.Lc, 0), "м³/ч", "п. 7.1");
     }
     st("Общеобменная вытяжка", "Lв = (Gп + Gс − G0) / ρв·3600", "", f(R.Lv, 0), "м³/ч", "остаток баланса");
@@ -8120,7 +8149,7 @@ body.hot-mode main{max-width:1440px}
     st("Нужная t притока", "tкух(tпр) = tдоп при Lп = " + f(R.coolL, 0) + " м³/ч; Gп и Gс пересчитываются с плотностью", "", isFinite(R.tpr) ? f(R.tpr, 1) : "—", "°C", "тот же баланс, подбор");
     st("Холод для этого", "Gп·c·(tпр,0 − tпр)", "", f(R.Qx, 1), "кВт", "только явный");
     st("Приток без охлаждения", "Gп из баланса при tкух = tдоп", "", isFinite(R.Lq) ? f(R.Lq, 0) : "—", "м³/ч", "п. 11.2.4");
-    $("hk-steps").innerHTML = '<thead><tr><th style="text-align:left">№</th><th style="text-align:left">Величина</th><th style="text-align:left">Формула и подстановка</th><th style="text-align:right">Значение</th><th></th><th style="text-align:left">Основание</th></tr></thead><tbody>' + rows.join("") + "</tbody>";
+    $("hk-steps").innerHTML = '<thead><tr><th style="text-align:right">№</th><th style="text-align:left">Величина</th><th style="text-align:left">Формула и подстановка</th><th style="text-align:right">Значение</th><th></th><th style="text-align:left">Основание</th></tr></thead><tbody>' + rows.join("") + "</tbody>";
   }
   // Самопроверка: пример раздела 11 считается тем же calc(), что и экран
   function selfCheck() {
@@ -8130,6 +8159,7 @@ body.hot-mode main{max-width:1440px}
       ["L0 (4), м³/ч", 6300, R.L0, 0], ["Gп (7), кг/ч", 2861, R.Gp * 3600, 0], ["ΣQ, Вт", 6160, R.Q, 0],
       ["tкух, °C", 26.4, R.tk, 1, "По формуле п. 11.2.4 с числами самого примера (tс = 25 °C) выходит " + f(R.tk, 1) + " °C. В документе 26,4 °C — ошибка в примере АВОК: 26,4 получается только при tс = 24 °C"]];
   }
+  function dev(v) { var r = Math.round(v * 100) / 100; return r === 0 ? f(0, 2) : (r > 0 ? "+" : "−") + f(Math.abs(r), 2); }
   function ref() {
     var c = selfCheck();
     $("hk-ref").innerHTML = "<h3>Методика</h3><p>" + AV + " «Вентиляция горячих цехов предприятий общественного питания» (утв. приказом Президента НП «АВОК» от 06.06.2007 № 8, введены с 01.09.2007) — это рекомендации НП «АВОК» (Россия). Их действие в Республике Казахстан не подтверждено: в перечне АГСК-1 (по состоянию на июнь 2025 г.) документов АВОК нет. Р НП «АВОК» 7.9-2019 не проверялась на то, заменяет ли она 7.3-2007. Приложения А и Б справочные: приоритет у паспортных данных оборудования.</p>" +
@@ -8141,12 +8171,12 @@ body.hot-mode main{max-width:1440px}
       "<li><b>Типовые мощности и размеры в палитре</b> (плита 12 кВт, казан 15 кВт и т. п.) — инженерная оценка для быстрого старта. ВОК и казан отнесены к категории «Сотейник», тандыр — к «Духовке для жарки и выпекания»: своих категорий в табл. А.1 нет [инженерная оценка]. Заменяйте паспортными.</li></ul>" +
       "<h3>Расхождения внутри методики</h3><ul><li>Сноска к табл. Б.1: Ко = 1,0 под отсосом, а в примере раздела 11 — 0,6. Поэтому Ко (зонты) и Ко,т (тепло в помещение) заданы отдельно.</li><li>Формула (5) с QT в кВт даёт объём продуктов сгорания в 1000 раз меньше реального; подставлено в Вт [инженерная оценка].</li><li>В примере a = 1,25, по табл. 2 для плафонов — 1,20.</li><li>В примере п. 11.2.4 tкух = 26,4 °C, но по его же числам (tс = 25 °C, ρс = 1,185) выходит 27,1 °C; 26,4 получается при tс = 24 °C.</li><li>Пункт 4.1 допускает 16–27 °C, а правило «tн + 5, но не более 27 °С» дано в примере п. 11.2.4.</li></ul>" +
       "<h3>Не учитывается</h3><ul><li>Влага и скрытая теплота: холод — только явный, без осушения.</li><li>Солнечная радиация и теплопоступления через ограждения — только вручную, полем «Прочие теплопоступления».</li></ul>" +
-      "<h3>Самопроверка по примеру раздела 11</h3><p>Кнопка «Пример АВОК» загружает оборудование и коэффициенты примера: Ко = Ко,т = 0,6, a = 1,25, t0 = 30 °C (ставится как «своё значение»: это исходные данные примера; выбор допустимой температуры не меняется), tс = 25 °C, переток 60 %, tн = 22,6 °C, без нагрева в вентиляторе, p = 101,325 кПа. Ниже тот же пример посчитан основным расчётом страницы.</p><table id=\"hk-check\"><tr><th>Величина</th><th>Документ</th><th>Расчёт</th><th>Откл.</th></tr>" +
-      c.map((x) => "<tr><td>" + x[0] + "</td><td>" + f(x[1], x[3]) + "</td><td>" + f(x[2], x[3] + 1) + '</td><td class="' + (x[4] ? "warn" : Math.abs(x[2] / x[1] - 1) < 0.005 ? "ok" : "bad") + '">' + f((x[2] / x[1] - 1) * 100, 2) + " %</td></tr>" + (x[4] ? '<tr><td colspan="4" class="note">' + x[4] + "</td></tr>" : "")).join("") + "</table>";
+      "<h3>Самопроверка по примеру раздела 11</h3><p>Кнопка «Пример АВОК» загружает оборудование и коэффициенты примера: Ко = Ко,т = 0,6, a = 1,25, t0 = 30 °C (ставится как «своё значение»: это исходные данные примера; выбор допустимой температуры не меняется), tс = 25 °C, переток 60 %, tн = 22,6 °C, без нагрева в вентиляторе, p = 101,325 кПа. Ниже тот же пример посчитан основным расчётом страницы.</p><div class=\"tscroll\"><table id=\"hk-check\"><tr><th>Величина</th><th>Документ</th><th>Расчёт</th><th>Откл.</th></tr>" +
+      c.map((x) => "<tr><td>" + x[0] + "</td><td>" + f(x[1], x[3]) + "</td><td>" + f(x[2], x[3] + 1) + '</td><td class="' + (x[4] ? "warn" : Math.abs(x[2] / x[1] - 1) < 0.005 ? "ok" : "bad") + '">' + dev((x[2] / x[1] - 1) * 100) + " %</td></tr>" + (x[4] ? '<tr><td colspan="4" class="note">' + x[4] + "</td></tr>" : "")).join("") + "</table></div>";
   }
 
   // ---------------- цикл ----------------
-  function update() { var R = calc(S); condChip(R); updHoods(R); drawScene(R); side(R); steps(R); save(); return R; }
+  function update() { var R = calc(S); condChip(R); updHoods(R); drawScene(R); side(R); steps(R); glue($("hot-panel")); save(); return R; }
   function rebuild() { $("hk-obj").value = S.p.obj || ""; buildCond(); buildCrit(); buildHoods(); update(); }
   var findEq = (id) => S.eq.find((e) => e.id === +id), findH = (id) => S.hoods.find((h) => h.id === +id);
 
