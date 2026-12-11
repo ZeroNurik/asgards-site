@@ -7705,7 +7705,9 @@ body.hot-mode main{max-width:1440px}
     var tw = document.createTreeWalker(root, 4), n, list = [];
     while ((n = tw.nextNode())) { UNIT.lastIndex = 0; if (n.parentNode && n.parentNode.namespaceURI !== NS && UNIT.test(n.nodeValue)) list.push(n); }
     list.forEach((n) => {
-      var t = n.nodeValue, fr = document.createDocumentFragment(), last = 0, m;
+      var t = n.nodeValue, fr = document.createDocumentFragment(), last = 0, m, d = getComputedStyle(n.parentNode).display;
+      // в flex/grid-контейнере новый элемент стал бы отдельным пунктом с отступом — там только неразрывные символы
+      if (/flex|grid/.test(d)) { UNIT.lastIndex = 0; n.nodeValue = t.replace(UNIT, (x, a, u) => a + "\u00a0" + u.replace("/", "/\u2060")); return; }
       UNIT.lastIndex = 0;
       while ((m = UNIT.exec(t))) {
         fr.appendChild(document.createTextNode(t.slice(last, m.index) + m[1] + "\u00a0"));
