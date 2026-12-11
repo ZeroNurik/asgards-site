@@ -8610,7 +8610,8 @@ body.pool-mode main{max-width:1440px}
     R.Qw = R.VoutW * R.rho * CP * (p.tR - p.tX) / 3600;
     // Сравнение: п. 6.4 для холодного и переходного периодов — x_D.A = 9 г/кг, x_D.L = 14,3 г/кг
     R.p143 = 14.3 * Pa / (622 + 14.3);
-    R.Vavok = R.sumBA / (RD * R.T) * (R.pDW - R.p143) * 1000 / (14.3 - 9) / R.rho;
+    // при x_D.L 14,3 г/кг испарения может не быть (холодная вода) — тогда сравнение не считается
+    R.Vavok = R.pDW > R.p143 ? R.sumBA / (RD * R.T) * (R.pDW - R.p143) * 1000 / (14.3 - 9) / R.rho : NaN;
     if (R.xT > 9) W.push(["info", "Тёплый период: наружный воздух влажнее 9 г/кг — по п. 6.4 расчёт ведут по климатическим данным, как здесь"]);
     if (R.n < 4) W.push(["warn", "Кратность " + R.n.toFixed(1).replace(".", ",") + " 1/ч — меньше 4 по п. 5.9 АВОК 7.5-2020"]);
     if (R.n > 15) W.push(["warn", "Кратность больше 15 1/ч по п. 5.9 АВОК 7.5-2020"]);
@@ -8629,7 +8630,7 @@ body.pool-mode main{max-width:1440px}
   var esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   var nfs = {};
   function f(v, d) { if (typeof v !== "number" || !isFinite(v)) return "—"; if (!nfs[d]) nfs[d] = new Intl.NumberFormat("ru-RU", { minimumFractionDigits: d, maximumFractionDigits: d }); return nfs[d].format(v); }
-  var u = (v, d, unit) => f(v, d) + " " + unit;
+  var u = (v, d, unit) => (typeof v === "number" && isFinite(v) ? f(v, d) + " " + unit : "—");
   var BYNAME = { t: "по тёплому периоду", p: "по переходным условиям", x: "по холодному периоду", ppl: "по норме на людей" };
   var LAB = {}; PC.P.forEach((r) => { LAB[r[0]] = r; });
   var MAXB = 50; // столько ванн принимают и редактор, и чтение файла
@@ -8720,7 +8721,7 @@ body.pool-mode main{max-width:1440px}
     row("Тепло на нагрев наружного воздуха зимой", go && !R.stop ? u(R.Qw, 1, "кВт") : "—", "только нагрев этого воздуха от tн,х до tв; без рециркуляции, теплопотерь зала и испарения");
     rows.push('<tr class="sub"><td colspan="2">Для сравнения</td></tr>');
     row("Кратность 4 1/ч", R.ok ? u(R.V4, 0, "м³/ч") : "—", "нижняя граница п. 5.9");
-    row("По п. 6.4: x<sub>D.A</sub> 9 г/кг, x<sub>D.L</sub> 14,3 г/кг", go ? u(R.Vavok, 0, "м³/ч") : "—", "упрощённо для холодного и переходного периодов");
+    row("По п. 6.4: x<sub>D.A</sub> 9 г/кг, x<sub>D.L</sub> 14,3 г/кг", go ? u(R.Vavok, 0, "м³/ч") : "—", go && !isFinite(R.Vavok) ? "при x<sub>D.L</sub> 14,3 г/кг испарения нет — сравнение не считается" : "упрощённо для холодного и переходного периодов");
     if (R.ok && isFinite(R.p.Vcl)) row("По заданию", u(R.p.Vcl, 0, "м³/ч"), go && !R.stop ? "расчётный приток " + (R.Vsup >= R.p.Vcl ? "больше" : "меньше") + " на " + u(Math.abs(R.Vsup / R.p.Vcl - 1) * 100, 0, "%") : "");
     $("pk-sum").innerHTML = rows.join("");
     $("pk-warns").innerHTML = R.W.map((w) => '<li class="' + w[0] + '">' + esc(w[1]) + "</li>").join("");

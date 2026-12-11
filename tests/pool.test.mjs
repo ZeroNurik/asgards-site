@@ -117,3 +117,12 @@ test("вода холоднее точки испарения — нет отр�
   assert.ok(Number.isNaN(R.VoutW) && Number.isNaN(R.Qw));
   assert.ok(R.W.some((w) => w[0] === "bad"));
 });
+
+test("сравнение по п. 6.4 не уходит в минус при прохладной воде", () => {
+  const s = PC.example();
+  s.pdw = "water";
+  Object.assign(s.p, { tW: "18", tR: "20", pB: "1013,25", tT: "18", phT: "43" });
+  const R = PC.calc(s);
+  assert.ok(R.ok && !R.noEvap);
+  assert.ok(Number.isNaN(R.Vavok));
+});
