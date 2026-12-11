@@ -8601,8 +8601,8 @@ body.pool-mode main{max-width:1440px}
     R.Vsup = top[0]; R.by = top[1];
     R.Vex = R.Vsup * (1 + p.kEx / 100);
     R.n = R.Vsup / p.Vz;
-    var Vx = R.per[2].V;
-    R.VoutW = Math.max(isFinite(Vx) ? Vx : 0, R.Vppl);
+    // Если холодным наружным воздухом влагу не удалить, зимний расход и тепло не считаются
+    R.VoutW = R.per[2].dry ? NaN : Math.max(R.per[2].V, R.Vppl);
     R.Qw = R.VoutW * R.rho * CP * (p.tR - p.tX) / 3600;
     // Сравнение: п. 6.4 для холодного и переходного периодов — x_D.A = 9 г/кг, x_D.L = 14,3 г/кг
     R.p143 = 14.3 * Pa / (622 + 14.3);
@@ -8628,6 +8628,7 @@ body.pool-mode main{max-width:1440px}
   var u = (v, d, unit) => f(v, d) + " " + unit;
   var BYNAME = { t: "по тёплому периоду", p: "по переходным условиям", x: "по холодному периоду", ppl: "по норме на людей" };
   var LAB = {}; PC.P.forEach((r) => { LAB[r[0]] = r; });
+  var MAXB = 50; // столько ванн принимают и редактор, и чтение файла
   // Короткие подписи полей (полные — в PC.P)
   var SHORT = { tT: "Температура", phT: "Относительная влажность", tP: "Температура", IP: "Удельная энтальпия", tX: "Температура", phX: "Относительная влажность", EX: "Давление насыщенного пара надо льдом при tн,х" };
 
@@ -8637,7 +8638,7 @@ body.pool-mode main{max-width:1440px}
     var p = PC.defaults(), src = s && typeof s.p === "object" && s.p ? s.p : {};
     Object.keys(p).forEach((k) => { if (Object.prototype.hasOwnProperty.call(src, k)) p[k] = str(src[k]); });
     var types = PC.BETA.map((b) => b[0]);
-    var baths = (Array.isArray(s && s.baths) ? s.baths : []).filter((b) => b && typeof b === "object").slice(0, 20).map((b) => ({
+    var baths = (Array.isArray(s && s.baths) ? s.baths : []).filter((b) => b && typeof b === "object").slice(0, MAXB).map((b) => ({
       name: str(b.name).slice(0, 80), A: str(b.A), bt: types.includes(b.bt) ? b.bt : "own", beta: str(b.beta)
     }));
     // Выбор p_D.W считается сделанным только в данных этого формата; в чужом или старом файле он сбрасывается
@@ -8670,7 +8671,8 @@ body.pool-mode main{max-width:1440px}
         '<td><input data-b="' + i + '" data-f="A" ' + NUMIN + ' value="' + esc(dv(b.A)) + '" aria-label="Площадь зеркала, м²"></td>' +
         '<td><select data-b="' + i + '" data-f="bt" aria-label="Вид бассейна">' + opts(b.bt) + "</select></td>" +
         '<td>' + (b.bt === "own" ? '<input data-b="' + i + '" data-f="beta" ' + NUMIN + ' value="' + esc(dv(b.beta)) + '" aria-label="β, м/ч">' : '<span class="nw">' + dv(PC.betaOf(b)) + "</span>") + "</td>" +
-        '<td class="r" data-m="' + i + '"></td><td><button type="button" class="rm" data-rm="' + i + '" aria-label="Удалить ванну" title="Удалить ванну">×</button></td></tr>').join("") + "</tbody>";
+        '<td class="r" data-m="' + i + '"></td><td><button type="button" class="rm" data-rm="' + i + '" aria-label="Удалить ванну" title="Удалить ванну">×</button></td></tr>').join("") + "</tbody>";    var full = S.baths.length >= MAXB, ad = $("pk-add");
+    ad.disabled = full; ad.textContent = full ? "Не больше " + MAXB + " ванн" : "+ Добавить ванну";
   }
 
   // ---------- вывод ----------
@@ -8709,8 +8711,8 @@ body.pool-mode main{max-width:1440px}
     row("Приток", go && !R.dryFail ? u(R.Vsup, 0, "м³/ч") : "—", go && !R.dryFail ? BYNAME[R.by] : "");
     row("Вытяжка", go && !R.dryFail ? u(R.Vex, 0, "м³/ч") : "—", "п. 5.11: до 5 % больше притока; установку считают без дисбаланса");
     row("Кратность", go && !R.dryFail ? u(R.n, 2, "1/ч") : "—", "п. 5.9: от 4 до 15 1/ч");
-    row("Наружный воздух зимой", go ? u(R.VoutW, 0, "м³/ч") : "—", "больший из холодного периода и нормы на людей");
-    row("Тепло на нагрев наружного воздуха зимой", go ? u(R.Qw, 1, "кВт") : "—", "только нагрев этого воздуха от tн,х до tв; без рециркуляции, теплопотерь зала и испарения");
+    row("Наружный воздух зимой", go && !R.dryFail ? u(R.VoutW, 0, "м³/ч") : "—", "больший из холодного периода и нормы на людей");
+    row("Тепло на нагрев наружного воздуха зимой", go && !R.dryFail ? u(R.Qw, 1, "кВт") : "—", "только нагрев этого воздуха от tн,х до tв; без рециркуляции, теплопотерь зала и испарения");
     rows.push('<tr class="sub"><td colspan="2">Для сравнения</td></tr>');
     row("Кратность 4 1/ч", R.ok ? u(R.V4, 0, "м³/ч") : "—", "нижняя граница п. 5.9");
     row("По п. 6.4: x<sub>D.A</sub> 9 г/кг, x<sub>D.L</sub> 14,3 г/кг", go ? u(R.Vavok, 0, "м³/ч") : "—", "упрощённо для холодного и переходного периодов");
@@ -8834,7 +8836,7 @@ body.pool-mode main{max-width:1440px}
     var b = e.target.closest("[data-rm]"); if (!b) return;
     S.baths.splice(+b.dataset.rm, 1); buildBaths(); update();
   });
-  $("pk-add").addEventListener("click", () => { S.baths.push({ name: "Ванна " + (S.baths.length + 1), A: "", bt: "deep", beta: "" }); buildBaths(); update(); });
+  $("pk-add").addEventListener("click", () => { if (S.baths.length >= MAXB) return; S.baths.push({ name: "Ванна " + (S.baths.length + 1), A: "", bt: "deep", beta: "" }); buildBaths(); update(); });
   $("pk-how").addEventListener("toggle", () => update());
   $("pk-example").addEventListener("click", () => { if (confirm("Заменить данные примером?")) { var c = S.pdw; S = clean(PC.example(), false); S.pdw = c; rebuild(); } });
   $("pk-clear").addEventListener("click", () => { if (!confirm("Очистить зал, ванны и название? Наружный воздух и нормы останутся.")) return; ["obj", "Vz", "Nsw", "Vcl"].forEach((k) => { S.p[k] = ""; }); S.baths = [{ name: "Ванна 1", A: "", bt: "deep", beta: "" }]; rebuild(); });

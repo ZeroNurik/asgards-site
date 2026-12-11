@@ -97,3 +97,12 @@ test("влажный наружный воздух: период без осуш
   assert.equal(R.per[0].dry, true);
   assert.equal(R.dryFail, true);
 });
+
+test("холодный период не удаляет влагу — зимний расход и тепло не считаются", () => {
+  const s = PC.example();
+  s.pdw = "air";
+  Object.assign(s.p, { tX: "26", phX: "90", EX: "3361" });
+  const R = PC.calc(s);
+  assert.ok(R.ok && R.dryFail);
+  assert.ok(Number.isNaN(R.VoutW) && Number.isNaN(R.Qw));
+});
