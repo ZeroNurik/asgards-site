@@ -165,3 +165,27 @@ test("Comfort Air, схема Г: Vx и Δtx в пределах 1,5 %", () => {
     near(R.dtx / dt, 1, 0.015, `Δtx t0 = ${t0}`);
   }
 });
+
+test("допустимые Vx и Δtx: СП РК 4.02-101-2012*, п. 5.3, табл. А.1 и Е.1", () => {
+  const n = (o) => AC.norms(Object.assign({ doc: "rk", micro: "allow", room: "pub", work: "light", zone: "main", vn: 0.3, regime: "cold" }, o));
+  // Kп, табл. А.1: допустимые — 1 / 1,4 / 1,6 / 1,4 (лёгкие) и 1 / 1,8 / 2 / 1,8 (IIа–III); оптимальные — 1 / 1,2 / 1,2 / 1,2
+  const kp = { init: [1, 1], main: [1.4, 1.8], out: [1.6, 2], ret: [1.4, 1.8] };
+  for (const [zone, [l, h]] of Object.entries(kp)) {
+    assert.equal(n({ zone }).Kp, l, `допустимые, лёгкие, ${zone}`);
+    assert.equal(n({ zone, work: "heavy" }).Kp, h, `допустимые, тяжёлые, ${zone}`);
+  }
+  for (const zone of ["main", "out", "ret"]) assert.equal(n({ micro: "opt", zone, work: "heavy" }).Kp, 1.2, `оптимальные, ${zone}`);
+  near(n({}).vx, 0.42, 1e-9, "vx = 1,4 · 0,3");
+  // Δt, табл. Е.1: Δt1 3 / 3,5 и Δt2 1,5 / 2 — общественные; Δt1 5 / 6 и Δt2 2 / 2,5 — производственные; оптимальные Δt1 1 / 1,5, Δt2 1 / 1
+  assert.equal(n({ regime: "warm" }).dt, 3); assert.equal(n({ regime: "warm", zone: "out" }).dt, 3.5);
+  assert.equal(n({}).dt, 1.5); assert.equal(n({ zone: "out" }).dt, 2);
+  assert.equal(n({ room: "ind", regime: "warm" }).dt, 5); assert.equal(n({ room: "ind", regime: "warm", zone: "out" }).dt, 6);
+  assert.equal(n({ room: "ind" }).dt, 2); assert.equal(n({ room: "ind", zone: "out" }).dt, 2.5);
+  assert.equal(n({ micro: "opt", regime: "warm" }).dt, 1); assert.equal(n({ micro: "opt", regime: "warm", zone: "out" }).dt, 1.5);
+  assert.equal(n({ micro: "opt" }).dt, 1); assert.equal(n({ micro: "opt", zone: "out" }).dt, 1);
+  assert.equal(n({ regime: "iso" }).dt, null);
+  // СП 60.13330.2020, табл. Д.2: отличается только Δt2 вне зоны при оптимальных параметрах — 1,5
+  assert.equal(n({ doc: "sp60", micro: "opt", zone: "out" }).dt, 1.5);
+  assert.equal(n({ doc: "sp60", zone: "out" }).dt, 2);
+  assert.equal(n({ vn: 0 }).ok, false);
+});
