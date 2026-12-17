@@ -679,6 +679,9 @@ body.pool-mode main{max-width:1440px}
 #arktos-panel .ark-src{border:1px solid var(--ark-b);border-radius:10px;padding:10px 10px 4px;background:#fbfcfe;min-width:0}
 #arktos-panel .ark-src-t{font-size:.6875rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:0 0 10px}
 #arktos-panel .ark-more{margin:2px 0 6px}
+#arktos-panel .ark-method{margin-bottom:10px}
+#arktos-panel .ark-method select{font-size:.8125rem}
+#arktos-panel #ark-kvtab{padding-left:16px}
 #arktos-panel .ark-more summary{font-size:.75rem;font-weight:600;color:var(--muted);padding:6px 0;cursor:pointer}
 #arktos-panel .ark-more[open] summary{margin-bottom:6px}
 #ark-svg .ark-room{fill:#fff}
@@ -769,7 +772,7 @@ body.pool-mode main{max-width:1440px}
 #arktos-panel .ark-scans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
 #arktos-panel .ark-scans figure{margin:0}
 #arktos-panel .ark-scans img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
-@media (max-width:1120px){#arktos-panel .ark-grid{grid-template-columns:300px minmax(0,1fr)}#arktos-panel .ark-product{grid-template-columns:96px minmax(0,1fr)}#arktos-panel .ark-scheme-body{grid-template-columns:1fr}#arktos-panel .ark-src{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}#arktos-panel .ark-src-t,#arktos-panel .ark-src .ark-check,#arktos-panel .ark-more,#arktos-panel #ark-temps{grid-column:1/-1}#arktos-panel #ark-temps:not([hidden]),#arktos-panel .ark-more[open]{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}#arktos-panel .ark-more summary{grid-column:1/-1}#arktos-panel .ark-readouts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1120px){#arktos-panel .ark-grid{grid-template-columns:300px minmax(0,1fr)}#arktos-panel .ark-product{grid-template-columns:96px minmax(0,1fr)}#arktos-panel .ark-scheme-body{grid-template-columns:1fr}#arktos-panel .ark-src{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}#arktos-panel .ark-src-t,#arktos-panel .ark-method,#arktos-panel .ark-src .ark-check,#arktos-panel .ark-more,#arktos-panel #ark-temps,#arktos-panel #ark-kvtab{grid-column:1/-1}#arktos-panel #ark-temps:not([hidden]),#arktos-panel .ark-more[open]{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}#arktos-panel .ark-more summary{grid-column:1/-1}#arktos-panel .ark-readouts{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:880px){#arktos-panel .ark-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"grille" "scheme" "result" "norms" "log";padding:12px;gap:12px}#arktos-panel .ark-fold-grid{grid-template-columns:1fr;gap:10px}#arktos-panel .ark-scans{grid-template-columns:1fr}#arktos-panel .ark-product{grid-template-columns:150px minmax(0,260px)}}
 @media (max-width:600px){#arktos-panel .ark-bar{padding:12px 14px;flex-wrap:wrap;gap:8px 12px}#arktos-panel .ark-brand{flex:1 1 220px}#arktos-panel .ark-pill{font-size:.75rem;padding:5px 11px;margin-left:auto}#arktos-panel .ark-product{grid-template-columns:112px minmax(0,1fr)}#arktos-panel .ark-brand b{font-size:.9375rem}#arktos-panel .ark-brand small{display:none}#arktos-panel .ark-logo{width:30px;height:30px}#arktos-panel .ark-box{padding:13px}#arktos-panel .ark-readouts{grid-template-columns:1fr 1fr}#arktos-panel .ark-ro strong{font-size:1.4rem}#arktos-panel .ark-schemes span{grid-template-columns:1fr;justify-items:center;text-align:center;gap:3px;padding:7px 4px}#arktos-panel .ark-schemes b{display:none}#arktos-panel .ark-src,#arktos-panel #ark-temps:not([hidden]),#arktos-panel .ark-more[open]{grid-template-columns:1fr}#arktos-panel .ark-radios{grid-template-columns:1fr}#arktos-panel .ark-fold{padding:0 14px}#arktos-panel .ark-config{display:none}#ark-svg .ark-sym{font-size:30px}#ark-svg .ark-dim-t{font-size:24px}#ark-svg .ark-zone-t{font-size:20px}#ark-svg .ark-call-t,#ark-svg .ark-mark-t{font-size:20px}#ark-svg .ark-letter{font-size:64px}}
 @media (pointer:coarse){#arktos-panel .ark-kv input,#arktos-panel .ark-f select,#arktos-panel .ark-ab select{font-size:16px;height:42px}#arktos-panel .ark-btn{height:40px}}
@@ -1331,20 +1334,26 @@ body.pool-mode main{max-width:1440px}
 </figure>
 <div class="ark-src">
 <p class="ark-src-t">Исходные данные</p>
+<label class="ark-f ark-method" title="Методика расчёта струи: «Указания по расчёту и применению воздухораспределителей» НИЛАА «Арктос» или СП 60.13330.2020, приложение Ж (норма РФ)">Методика<select name="method"><option value="nilaa" selected>«Указания» НИЛАА</option><option value="sp60">СП 60, прил. Ж (РФ)</option></select></label>
 <label class="ark-kv" data-s="A V" title="Длина модуля по направлению струи"><span class="k">a =</span><input name="a" type="number" min="0.5" max="200" step="any" value="9" inputmode="decimal"><span class="u">м</span></label>
-<label class="ark-kv" data-s="V" title="Ширина модуля помещения на одну струю"><span class="k">b =</span><input name="b" type="number" min="0.5" max="200" step="any" value="6" inputmode="decimal"><span class="u">м</span></label>
+<label class="ark-kv" data-s="V G:sp60" title="Ширина модуля помещения: для схемы В — поперёк струй, для схемы Г — сторона модуля на одну решётку (для табл. Ж.1)"><span class="k">b =</span><input name="b" type="number" min="0.5" max="200" step="any" value="6" inputmode="decimal"><span class="u">м</span></label>
 <label class="ark-kv" data-s="A V G" title="Высота помещения"><span class="k">h =</span><input name="h" type="number" min="1.5" max="50" step="any" value="4" inputmode="decimal"><span class="u">м</span></label>
 <label class="ark-kv" data-s="V G" title="Высота установки решётки"><span class="k">h<sub>0</sub> =</span><input name="h0" type="number" min="0.5" max="50" step="any" value="3" inputmode="decimal"><span class="u">м</span></label>
 <label class="ark-kv" data-s="A V G" title="Высота рабочей (обслуживаемой) зоны"><span class="k">h<sub>оз</sub> =</span><input name="hoz" type="number" min="0.5" max="5" step="any" value="2" inputmode="decimal"><span class="u">м</span></label>
 <p class="ark-kv ark-kv-ro"><span class="k">L<sub>0</sub> =</span><output id="ark-l0">—</output><span class="u">м³/ч</span></p>
-<label class="ark-check ark-check-sm" data-s="A G"><input type="checkbox" name="iso"><span>Изотермическая струя</span></label>
-<div id="ark-temps" data-s="A G">
+<label class="ark-check ark-check-sm" data-s="A V G"><input type="checkbox" name="iso"><span>Изотермическая струя</span></label>
+<div id="ark-temps" data-s="A V G">
 <label class="ark-kv" title="Температура в рабочей зоне"><span class="k">t<sub>оз</sub> =</span><input name="tz" type="number" min="-40" max="60" step="any" value="22" inputmode="decimal"><span class="u">°C</span></label>
 <label class="ark-kv" title="Температура приточного воздуха"><span class="k">t<sub>0</sub> =</span><input name="t0" type="number" min="-40" max="80" step="any" value="18" inputmode="decimal"><span class="u">°C</span></label>
 </div>
 <details class="ark-more"><summary>Коэффициенты</summary>
-<label class="ark-kv" data-s="A G" title="Коэффициент стеснения"><span class="k">K<sub>с</sub> =</span><input name="Kc" type="number" min="0.1" max="1" step="any" value="0.8" inputmode="decimal"><span class="u"></span></label>
-<label class="ark-kv" data-s="A G" title="Коэффициент взаимодействия струй"><span class="k">K<sub>в</sub> =</span><input name="Kv" type="number" min="0.1" max="3" step="any" value="1" inputmode="decimal"><span class="u"></span></label>
+<label class="ark-kv" data-s="A G:nilaa" title="Коэффициент стеснения"><span class="k">K<sub>с</sub> =</span><input name="Kc" type="number" min="0.1" max="1" step="any" value="0.8" inputmode="decimal"><span class="u"></span></label>
+<label class="ark-kv" id="ark-kv-in" title="Коэффициент взаимодействия струй: 1 при равномерной расстановке решёток"><span class="k">K<sub>в</sub> =</span><input name="Kv" type="number" min="0.1" max="3" step="any" value="1" inputmode="decimal"><span class="u"></span></label>
+<label class="ark-check ark-check-sm"><input type="checkbox" name="kvtab"><span>K<sub>в</sub> по табл. Ж.3 — решётки стоят в ряд неравномерно</span></label>
+<div id="ark-kvtab" hidden>
+<label class="ark-kv" title="Число струй в ряду (12 и более — по строке «12»)"><span class="k">N<sub>стр</sub> =</span><input name="kvN" type="number" min="2" max="200" step="1" value="4" inputmode="numeric"><span class="u">шт.</span></label>
+<label class="ark-kv" title="Расстояние между решётками в ряду"><span class="k">l =</span><input name="kvL" type="number" min="0.1" max="50" step="any" value="0.5" inputmode="decimal"><span class="u">м</span></label>
+</div>
 <label class="ark-kv" data-s="V" title="Число решёток поперёк модуля"><span class="k">N =</span><input name="N" type="number" min="1" max="200" step="1" value="1" inputmode="numeric"><span class="u">шт.</span></label>
 </details>
 </div>
@@ -1423,6 +1432,7 @@ body.pool-mode main{max-width:1440px}
 <details class="ark-fold ark-sources"><summary>Источники и сверка с Comfort Air</summary>
 <p class="ark-hint">Каталог «Арктос» «Воздухораспределители», изд. 10: <a href="https://arktoscomfort.ru/wp-content/catalog-VR/ventelyacionnye-reshetki-1.pdf" target="_blank" rel="noopener noreferrer">разд. 01.1, решётки АМН, АМР, АДН, АДР</a> — F₀ с. 01.1.3–01.1.4, таблицы подбора с. 01.1.5–01.1.6; <a href="https://arktoscomfort.ru/wp-content/catalog-VR/ventelyacionnye-reshetki-19.pdf" target="_blank" rel="noopener noreferrer">разд. 01.19, решётки НС</a> — с. 01.19.4–01.19.7; <a href="https://arktoscomfort.ru/wp-content/Kat/air/katalog/2018/11.pdf" target="_blank" rel="noopener noreferrer">разд. 11, «Указания по расчёту и применению воздухораспределителей»</a> — формулы (1), (2), (7), (15)–(18), схемы А, В, Г, таблицы m и n. Фото решёток — из каталога «Арктос».</p>
 <p class="ark-hint">Допустимые значения в струе: СП РК 4.02-101-2012* (ред. на 19.06.2024), п. 5.3, формулы (1)–(3), прил. А, табл. А.1 (Kп) и прил. Е, табл. Е.1 (Δt1, Δt2). СП 60.13330.2020, п. 5.7 и прил. Д, табл. Д.1, Д.2 — норма РФ, в АГСК-1 не входит; от СП РК отличается одним значением: Δt2 вне зоны прямого воздействия при оптимальных параметрах 1,5 °C вместо 1,0 °C. При охлаждённой струе проверяется Δt2, при нагретой — Δt1.</p>
+<p class="ark-hint">Методика СП 60.13330.2020, прил. Ж (норма РФ, в РК не подтверждена) — та же, что в «Указаниях»; переключатель «Методика» меняет два места: отрыв неполной веерной струи в схеме А — 0,4H по (Ж.4) вместо 0,5H, и Kс в схеме Г — по табл. Ж.1 вместо 0,9. В обеих методиках: в схеме В охлаждённая струя считается по Ж.6 — как наклонная при α = 0 (Ж.5): она опускается по y = x³/(3H²) (Ж.12) и входит в рабочую зону на xв = ∛(3H²(h₀ − hоз)); там Vx и Δtx по (Ж.7), (Ж.8) с Kс по табл. Ж.1; при h₀ ≥ 0,75h m и n берутся с множителем 1,4, как для настилающейся струи («Указания», с. 523 и 527). Kв при неравномерной расстановке — по табл. Ж.3 (= табл. П.1 «Указаний»). Скорость обратного потока по рис. Ж.2 совпадает с принятой здесь формулой в пределах 1,5 %. Опечатки прил. Ж, учтённые в расчёте: в (Ж.5) корень должен стоять только над T∞; ссылки «(Ж.9)–(Ж.12)» в Ж.5 и Ж.7 — это (Ж.7)–(Ж.10).</p>
 <p class="ark-hint">v<sub>н</sub> по ГОСТ 30494-2011, табл. 3 (общественные и административные здания): в холодный период для категорий 1, 2, 3а, 3в, 4 — 0,2 м/с оптимальная и 0,3 м/с допустимая. Для тёплого периода редакции расходятся: в тексте 2011 г. 0,3 и 0,5 м/с, в редакции с Изменением № 1 (2022) — 0,15 и 0,25 м/с; уточните, какая редакция применяется на объекте.</p>
 <p class="ark-hint">Как считает раздел. ΔPп = ζ · ρv₀²/2 · K, ρ = 1,2 кг/м³; ζ — по точке таблицы этого типоразмера с наибольшим ΔPп (в каталоге ΔPп округлены до целых Па, отсюда расхождение до 0,6 Па); для типоразмеров вне таблицы — медиана ζ по таблице. LwA — линейная интерполяция по lg L₀ между точками 20, 25, 35, 45 дБ(А); для типоразмеров вне таблицы — аппроксимация таблицы LwA = c₀ + c₁·lg v₀ + c₂·lg F₀. Дальнобойность — по формуле (5) «Указаний» x = m·v₀·√F₀ / Vx; m свободной струи 6,0 (α1 = 0°) и 3,6 (веерно) — те же, что в каталоге; для НС m получен по таблицам каталога.</p>
 <p class="ark-hint">Проверка струи сверена с программой Comfort Air 2020.06 (НИЛАА «Арктос») на решётке АМР 300 × 200 и 600 × 300. Схема А — совпадает. Схема Г — Vx и Δtx ниже на 1 %. Где «Указания» противоречат сами себе, взято то, что считает Comfort Air:</p>
@@ -9279,6 +9289,42 @@ var ArktosCalc = (function () {
   // коэффициент 0,29 из (В.6) пример не воспроизводит. Неполная веерная струя (α1 = 45°): k = 1,32 —
   // по расчётам Comfort Air 2020.06 (НИЛАА «Арктос»), в «Указаниях» отдельной формулы нет.
   var KOBR_FAN = 1.32;
+  // Kс при подаче сверху вниз: СП 60.13330.2020, прил. Ж, табл. Ж.1 (та же таблица — схема Б «Указаний», с. 524).
+  // Строки — F0 / (b·h), столбцы — x / (m·√(b·h)); при F0 / (b·h) < 0,003 Kс = 1.
+  // Между узлами — линейная интерполяция, за краями таблицы — крайние значения (допущение: в СП способ не указан).
+  var KC_ZH1 = {
+    r: [0.003, 0.005, 0.010, 0.050],
+    c: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6],
+    v: [[1, 1, 0.9, 0.85, 0.8, 0.75], [1, 0.9, 0.8, 0.75, 0.7, 0.65], [1, 0.9, 0.7, 0.6, 0.5, 0.4], [1, 0.8, 0.5, 0.4, 0.3, 0.3]]
+  };
+  // Kв при неравномерной расстановке ВР: СП 60.13330.2020, прил. Ж, табл. Ж.3 = табл. П.1 «Указаний» (с. 539).
+  // Строки — число струй 2…12 (12 и более), столбцы — x / l, l — расстояние между ВР. Интерполяция — линейная (допущение).
+  var KV_ZH3 = {
+    c: [10, 20, 30, 40, 50, 60, 80, 100],
+    v: {
+      2: [1, 1.15, 1.3, 1.35, 1.35, 1.4, 1.4, 1.4], 3: [1, 1.2, 1.4, 1.55, 1.6, 1.7, 1.7, 1.7], 4: [1, 1.2, 1.5, 1.65, 1.8, 1.8, 1.9, 2.0],
+      5: [1, 1.2, 1.5, 1.7, 1.9, 2.0, 2.1, 2.1], 6: [1, 1.2, 1.5, 1.7, 1.9, 2.0, 2.2, 2.3], 7: [1, 1.2, 1.5, 1.7, 1.9, 2.1, 2.3, 2.4],
+      8: [1, 1.2, 1.5, 1.7, 1.9, 2.1, 2.3, 2.5], 9: [1, 1.2, 1.5, 1.7, 1.9, 2.1, 2.35, 2.6], 10: [1, 1.2, 1.5, 1.7, 1.9, 2.1, 2.4, 2.6],
+      11: [1, 1.2, 1.5, 1.7, 1.9, 2.1, 2.4, 2.6], 12: [1, 1.2, 1.5, 1.7, 1.9, 2.1, 2.4, 2.7]
+    }
+  };
+  function lerp(xs, ys, v) {
+    if (v <= xs[0]) return ys[0];
+    for (var i = 1; i < xs.length; i++) if (v <= xs[i]) return ys[i - 1] + (ys[i] - ys[i - 1]) * (v - xs[i - 1]) / (xs[i] - xs[i - 1]);
+    return ys[ys.length - 1];
+  }
+  // Fbh — площадь b·h (для схемы В — Fп на одну струю).
+  function kcZh1(F0, Fbh, x, m) {
+    var r = F0 / Fbh, c = x / (m * Math.sqrt(Fbh));
+    if (r < KC_ZH1.r[0]) return { r: r, c: c, Kc: 1 };
+    var col = KC_ZH1.v.map(function (row) { return lerp(KC_ZH1.c, row, c); });
+    return { r: r, c: c, Kc: Math.round(lerp(KC_ZH1.r, col, r) * 1000) / 1000 };
+  }
+  function kvZh3(jets, xl) {
+    var k = Math.min(12, Math.round(jets));
+    if (!(k >= 2) || !(xl > 0)) return 1;
+    return Math.round(lerp(KV_ZH3.c, KV_ZH3.v[k], xl) * 1000) / 1000;
+  }
   var lg = Math.log10;
   var key = function (A, B) { return A + "x" + B; };
 
@@ -9424,37 +9470,55 @@ var ArktosCalc = (function () {
     };
   }
 
-  // Проверка струи по «Указаниям» (НИЛАА «Арктос»): схемы А, В, Г для решёток АМН, АМР, АДН, АДР.
-  // Формулы: (1), (2) — Vx, Δtx; (7) — H; (15), (16) — отрыв; (17), (18) — вершина нагретой струи;
-  // (А.1), (А.2); (В.1)–(В.3), (В.6), (В.8); (Г.1)–(Г.3).
+  // Проверка струи: схемы А, В, Г для решёток АМН, АМР, АДН, АДР.
+  // «Указания» НИЛАА «Арктос»: (1), (2) — Vx, Δtx; (7) — H; (15), (16) — отрыв; (17), (18) — вершина нагретой струи;
+  //   (А.1), (А.2); (В.1)–(В.3), (В.6), (В.8); (Г.1)–(Г.3).
+  // СП 60.13330.2020 (норма РФ), прил. Ж — та же методика; при j.method = "sp60" берутся её отличия:
+  //   схема А — отрыв веерной струи xотр = 0,4H (Ж.4) вместо 0,5H; схема Г — Kс по табл. Ж.1 (Ж.7) вместо 0,9.
+  // В обеих методиках:
+  //   схема В, охлаждённый воздух — СП 60, Ж.6: «расчет производится для схемы подачи воздуха наклонными струями
+  //     при условии α=0» (Ж.5): y = x³ / (3H²) (Ж.12), струя входит в рабочую зону на xв = ∛(3H²·(h0 − hоз)),
+  //     Vx и Δtx по (Ж.7), (Ж.8) при x = xв, Kн^v = 1 (струя идёт по направлению силы тяжести), Kн^t = 1 / cos 0 = 1,
+  //     Kс по табл. Ж.1 (b·h → Fп на одну струю); при h0 ≥ 0,75h струя настилается на потолок — m и n умножаются
+  //     на 1,4 (допущение: «Указания», с. 527, mнаст = 1,4m для точки внедрения; с. 523, примечание 1 — m и n
+  //     настилающейся струи «увеличены в 1,4 раза»); условие (Ж.13) x = (0,3÷0,7)a — справочно;
+  //   Kв по табл. Ж.3 = П.1, если заданы число струй j.kvN и шаг решёток j.kvL.
+  // H по (7) «Указаний»: H = m·V0·⁴√F0·√(T / (n·Δt0·g)). В (Ж.5) СП 60 корень напечатан над T·m·V0·⁴√F0 — опечатка.
   function jet(g, j) {
     if (!g || !g.ok) return { ok: false, reason: "Сначала задайте решётку." };
     if (!SERIES[g.series].louvre) return { ok: false, reason: "Для решёток НС в «Указаниях» нет коэффициентов m и n." };
     if (g.mode !== "supply") return { ok: false, reason: "Проверка струи — только для приточных решёток." };
-    var sc = j.scheme, compact = g.alpha === 0;
+    var sc = j.scheme, compact = g.alpha === 0, method = j.method === "sp60" ? "sp60" : "nilaa";
     var mn = MN[sc][compact ? "a0" : "a45"], m = mn[0], n = mn[1];
     var dt0 = j.t0 - j.tz, adt = Math.abs(dt0), regime = adt < 0.05 ? "iso" : dt0 < 0 ? "cold" : "warm";
     var T = j.tz + 273.15, sF = Math.sqrt(g.F0);
-    var H = regime === "iso" ? Infinity : Math.sqrt(T) * m * g.V0 * Math.pow(g.F0, 0.25) / Math.sqrt(n * adt * G);
-    var Kc = j.Kc, Kv = j.Kv, R = { ok: true, scheme: sc, m: m, n: n, regime: regime, dt0: dt0, T: T, H: H, Kc: Kc, Kv: Kv, checks: [], notes: [] };
-    function vx(x, Kn, mm) { return (mm || m) * g.V0 * sF / x * Kc * Kv * Kn; }
-    function dtx(x, Kn) { return regime === "iso" ? 0 : n * adt * sF / x * Kv / (Kc * Kn); }
+    function geomH(mm, nn) { return mm * g.V0 * Math.pow(g.F0, 0.25) * Math.sqrt(T / (nn * adt * G)); }
+    var H = regime === "iso" ? Infinity : geomH(m, n);
+    var R = { ok: true, scheme: sc, method: method, m: m, n: n, regime: regime, dt0: dt0, T: T, H: H, Kc: j.Kc, Kv: j.Kv, KcSrc: "input", KvSrc: "input", checks: [], notes: [] };
+    var kvTab = j.kvN >= 2 && j.kvL > 0;
+    function kvAt(x) { return kvTab ? kvZh3(j.kvN, x / j.kvL) : j.Kv; }
+    function setKv(x) { R.Kv = kvAt(x); if (kvTab) { R.KvSrc = "Ж.3"; R.kvXL = x / j.kvL; R.kvN = Math.min(12, Math.round(j.kvN)); } }
+    function vx(x, Kn, mm, kc, kv) { return mm * g.V0 * sF / x * kc * kv * Kn; }
+    function dtx(x, Kn, nn, kc, kv) { return regime === "iso" ? 0 : nn * adt * sF / x * kv / (kc * Kn); }
     if (sc === "A") {
       var xIso = j.a + j.h - j.hoz;
       R.xIso = xIso;
       R.x = xIso; R.Kn = 1;
       if (regime === "cold") {
-        // (15): xотр = 0,5H. Формула (16) (0,4H) — для плоских и полных веерных струй; неполную веерную
-        // струю решётки при α1 = 45° Comfort Air 2020.06 считает по (15), так же и здесь.
-        R.xotr = 0.5 * H;
+        // (15): xотр = 0,5H — компактная струя. (16) «Указаний» и (Ж.4) СП 60: 0,4H «для плоских и веерных струй».
+        // Неполную веерную струю (α1 = 45°) Comfort Air 2020.06 считает по (15) — так и в методике «Указаний»;
+        // в методике СП 60 веерная струя — по (Ж.4).
+        R.kotr = method === "sp60" && !compact ? 0.4 : 0.5;
+        R.xotr = R.kotr * H;
         if (R.xotr < j.a) { R.x = R.xotr + j.h - j.hoz; R.detached = true; }
       }
       if (regime === "warm") R.notes.push("Для подачи нагретого воздуха «Указания» рекомендуют схемы Б и Г.");
-      R.Vx = vx(R.x, 1); R.dtx = dtx(R.x, 1);
-      R.F0need = Math.pow(m * g.q / (j.Vn * R.x * 3600) * Kc * Kv, 2);
+      setKv(R.x);
+      R.Vx = vx(R.x, 1, m, R.Kc, R.Kv); R.dtx = dtx(R.x, 1, n, R.Kc, R.Kv);
+      R.F0need = Math.pow(m * g.q / (j.Vn * R.x * 3600) * R.Kc * R.Kv, 2);
     } else if (sc === "V") {
-      var Fp = j.b * j.h / j.N, mUse = j.h0 >= 0.75 * j.h ? 1.4 * m : m;
-      R.Fp = Fp; R.mUse = mUse; R.mNast = mUse !== m;
+      var Fp = j.b * j.h / j.N, nast = j.h0 >= 0.75 * j.h, mUse = nast ? 1.4 * m : m, nUse = nast ? 1.4 * n : n;
+      R.Fp = Fp; R.mUse = mUse; R.mNast = nast;
       R.checks.push({ id: "В.1", text: "h0 > hо.з.", ok: j.h0 > j.hoz });
       R.checks.push({ id: "В.2", text: "h0 ≥ 0,5·h", ok: j.h0 >= 0.5 * j.h });
       R.aMin = 0.5 * mUse * Math.sqrt(Fp);
@@ -9464,16 +9528,41 @@ var ArktosCalc = (function () {
       R.kobr = compact ? 0.25 * m : KOBR_FAN;
       R.Vobr = R.kobr * g.V0 * Math.sqrt(g.F0 / Fp);
       R.Vx = R.Vobr; R.governs = "obr";
-      if (!R.checks[2].ok) {
+      if (regime === "cold") {
+        var Hf = geomH(mUse, nUse), yv = j.h0 - j.hoz;
+        var F = { m: mUse, n: nUse, H: Hf, yv: yv, x: Math.cbrt(3 * Hf * Hf * yv) };
+        R.fall = F;
+        if (F.x < j.a) {
+          F.inZone = true;
+          F.xa = F.x / j.a; F.zh13 = F.xa >= 0.3 && F.xa <= 0.7;
+          var kz = kcZh1(g.F0, Fp, F.x, mUse);
+          F.Kc = kz.Kc; F.kcR = kz.r; F.kcC = kz.c;
+          setKv(F.x); F.Kv = R.Kv;
+          F.Vx = vx(F.x, 1, mUse, F.Kc, F.Kv); F.dtx = dtx(F.x, 1, nUse, F.Kc, F.Kv);
+          R.dtx = F.dtx;
+          if (F.Vx > R.Vx) { R.Vx = F.Vx; R.governs = "fall"; }
+          R.notes.push("Охлаждённая струя опускается в рабочую зону на расстоянии xв = " + F.x.toFixed(1).replace(".", ",") + " м от решётки, раньше противоположной стены (СП 60.13330.2020, Ж.6 и Ж.5 при α = 0). В норму должны укладываться и скорость там, и скорость обратного потока.");
+        } else {
+          F.inZone = false;
+          R.notes.push("Охлаждённая струя опустилась бы до рабочей зоны только на xв = " + F.x.toFixed(1).replace(".", ",") + " м — дальше противоположной стены (a = " + String(j.a).replace(".", ",") + " м).");
+        }
+      }
+      if (regime === "warm") R.notes.push("Нагретая горизонтальная струя поднимается к потолку и в рабочую зону не опускается (Ж.5 при α = 0): рабочую зону омывает обратный поток.");
+      if (!R.checks[2].ok && !(R.fall && R.fall.inZone)) {
         R.xWall = j.a + j.h0 - j.hoz;
         R.VxWall = mUse * g.V0 * sF / R.xWall;
-        if (R.VxWall > R.Vobr) { R.Vx = R.VxWall; R.governs = "wall"; }
+        if (regime === "cold") R.dtx = R.dtxWall = nUse * adt * sF / R.xWall;
+        if (R.VxWall > R.Vx) { R.Vx = R.VxWall; R.governs = "wall"; }
         R.notes.push("Условие (В.3) не выполнено: струя доходит до противоположной стены и опускается в рабочую зону. Скорость в месте внедрения посчитана как в схеме А, в норму должна укладываться бо́льшая из двух скоростей.");
       }
-      if (regime !== "iso") R.notes.push("Скорость обратного потока по (В.6), (В.8) — для изотермической подачи.");
+      if (regime !== "iso") R.notes.push("Скорость обратного потока по (В.6), (В.8) и рис. Ж.2 СП 60 получена для изотермической подачи.");
     } else {
       R.x = j.h0 - j.hoz;
       var k = compact ? 3 : 1.5;
+      if (method === "sp60") {
+        var kg = kcZh1(g.F0, j.b * j.h, R.x, m);
+        R.Kc = kg.Kc; R.KcSrc = "Ж.1"; R.kcR = kg.r; R.kcC = kg.c;
+      }
       R.Kn = 1;
       if (regime === "cold") R.Kn = Math.cbrt(1 + k * Math.pow(R.x / H, 2));
       if (regime === "warm") {
@@ -9481,12 +9570,14 @@ var ArktosCalc = (function () {
         if (R.x >= R.xv) { R.stall = true; R.Kn = null; }
         else R.Kn = Math.cbrt(1 - k * Math.pow(R.x / H, 2));
       }
+      setKv(R.x);
       if (R.stall) { R.Vx = null; R.dtx = null; R.notes.push("Нагретая струя тормозится на " + R.xv.toFixed(1).replace(".", ",") + " м и не доходит до рабочей зоны: возьмите меньший типоразмер или опустите решётку."); }
-      else { R.Vx = vx(R.x, R.Kn); R.dtx = dtx(R.x, R.Kn); }
+      else { R.Vx = vx(R.x, R.Kn, m, R.Kc, R.Kv); R.dtx = dtx(R.x, R.Kn, n, R.Kc, R.Kv); }
     }
     if (sc !== "V" && R.x <= 0) return { ok: false, reason: "Расчётная длина струи x ≤ 0: проверьте высоты." };
     R.okV = R.Vx != null && R.Vx <= j.Vn;
-    R.okT = sc === "V" || R.dtx == null || regime === "iso" ? null : R.dtx <= j.dtn;
+    var hasT = sc === "V" ? !!(R.fall && R.fall.inZone) || R.dtxWall != null : R.dtx != null && regime !== "iso";
+    R.okT = hasT ? R.dtx <= j.dtn : null;
     return R;
   }
 
@@ -9521,7 +9612,7 @@ var ArktosCalc = (function () {
     return { ok: true, Kp: Kp, vx: Kp * o.vn, dt: dt, kind: kind, zoneText: ZONE_TEXT[o.zone] };
   }
 
-  return { D: D, SIDES: SIDES, SERIES: SERIES, RR: RR, MN: MN, KOBR_FAN: KOBR_FAN, KP: KP, DT: DT, RHO: RHO, tableFor: tableFor, f0: f0, sizesFor: sizesFor, calc: calc, jet: jet, norms: norms, fit: fit, mCatalogue: mCatalogue, zetaRow: zetaRow };
+  return { D: D, SIDES: SIDES, SERIES: SERIES, RR: RR, MN: MN, KOBR_FAN: KOBR_FAN, KP: KP, DT: DT, RHO: RHO, tableFor: tableFor, f0: f0, sizesFor: sizesFor, calc: calc, jet: jet, norms: norms, KC_ZH1: KC_ZH1, KV_ZH3: KV_ZH3, kcZh1: kcZh1, kvZh3: kvZh3, fit: fit, mCatalogue: mCatalogue, zetaRow: zetaRow };
 })();
 </script>
 <script>
@@ -9654,30 +9745,34 @@ var ArktosCalc = (function () {
   // ---------- схема подачи ----------
   var SCHEME_HINT = {
     A: "Решётка под потолком на торцевой стене. Струя настилается на потолок и опускается в рабочую зону у противоположной стены: x = a + h − hоз (А.1). Охлаждённая струя может оторваться от потолка раньше: x = xотр + h − hоз (А.2).",
-    V: "Струя идёт горизонтально выше рабочей зоны, рабочую зону омывает обратный поток. Если струя добивает до противоположной стены (не выполнено (В.3)), проверяется и скорость там, где она опускается в рабочую зону.",
+    V: "Струя идёт горизонтально выше рабочей зоны, рабочую зону омывает обратный поток. Охлаждённая струя опускается и входит в рабочую зону на расстоянии xв (СП 60, Ж.6 и Ж.5 при α = 0). Если струя добивает до противоположной стены (не выполнено (В.3)), проверяется скорость там, где она опускается в рабочую зону.",
     G: "Струя идёт сверху вниз: x = h₀ − hоз (Г.1). Холодная струя ускоряется, нагретая тормозится и может не дойти до рабочей зоны."
   };
   var lastScheme = null;
   function num(f, k) { return Number(f.get(k)); }
   function getJet() {
-    const f = new FormData(jform), iso = f.get("iso") === "on", sc = f.get("scheme");
-    return { scheme: sc, iso, a: num(f, "a"), b: num(f, "b"), h: num(f, "h"), h0: num(f, "h0"), hoz: num(f, "hoz"), N: Math.max(1, Math.round(num(f, "N"))), tz: num(f, "tz"), t0: sc === "V" || iso ? num(f, "tz") : num(f, "t0"), Kc: num(f, "Kc"), Kv: num(f, "Kv") };
+    const f = new FormData(jform), iso = f.get("iso") === "on", sc = f.get("scheme"), kvtab = f.get("kvtab") === "on";
+    return { scheme: sc, method: f.get("method") === "sp60" ? "sp60" : "nilaa", iso, kvtab, a: num(f, "a"), b: num(f, "b"), h: num(f, "h"), h0: num(f, "h0"), hoz: num(f, "hoz"), N: Math.max(1, Math.round(num(f, "N"))), tz: num(f, "tz"), t0: iso ? num(f, "tz") : num(f, "t0"), Kc: num(f, "Kc"), Kv: num(f, "Kv"), kvN: kvtab ? Math.round(num(f, "kvN")) : 0, kvL: kvtab ? num(f, "kvL") : 0 };
   }
   // Допустимые Vx, Δtx: СП РК 4.02-101-2012* п. 5.3 / СП 60.13330.2020 прил. Д, или вручную.
-  function getNorm(j, wall) {
+  function getNorm(j, direct) {
     const f = new FormData(jform), doc = f.get("ndoc");
     if (doc === "manual") return { manual: true, Vn: num(f, "Vn"), dtn: num(f, "dtn") };
     let zone = f.get("nzone");
     const auto = zone === "auto";
-    if (auto) zone = j.scheme === "V" && !wall ? "ret" : "main";
+    if (auto) zone = j.scheme === "V" && !direct ? "ret" : "main";
     const d = j.t0 - j.tz, regime = Math.abs(d) < 0.05 ? "iso" : d < 0 ? "cold" : "warm";
     const N = AC.norms({ doc, micro: f.get("nmicro"), room: f.get("nroom"), work: f.get("nwork"), zone, vn: num(f, "vn"), regime });
     if (!N.ok) return { ok: false, Vn: NaN, dtn: NaN };
     return Object.assign(N, { doc, auto, zone, vn: num(f, "vn"), Vn: N.vx, dtn: N.dt == null ? 99 : N.dt });
   }
   function syncJet(j) {
-    app.querySelectorAll("[data-s]").forEach((el) => { el.hidden = !el.dataset.s.split(" ").includes(j.scheme); });
-    if (j.scheme !== "V") $("ark-temps").hidden = j.iso;
+    // data-s: схемы, где поле нужно; "G:sp60" — только в схеме Г по методике СП 60.
+    app.querySelectorAll("[data-s]").forEach((el) => {
+      el.hidden = !el.dataset.s.split(" ").some((t) => { const p = t.split(":"); return p[0] === j.scheme && (!p[1] || p[1] === j.method); });
+    });
+    $("ark-temps").hidden = j.iso;
+    $("ark-kvtab").hidden = !j.kvtab; $("ark-kv-in").hidden = j.kvtab;
     $("ark-scheme-hint").textContent = SCHEME_HINT[j.scheme];
     if (lastScheme && lastScheme !== j.scheme) {
       const kc = jform.elements.namedItem("Kc");
@@ -9766,7 +9861,7 @@ var ArktosCalc = (function () {
     svg.append(defs, ...room, label, letter);
     const box = { x0: X0, x1: X1, y0: Y0, y1: Y1 };
     let px = null, py = yz, text = "";
-    const vtxt = (name) => R && R.ok && R.Vx != null ? `${name} = ${f2.format(R.Vx)} м/с${R.scheme !== "V" && R.regime !== "iso" && R.dtx != null ? ` · Δtx = ${R.regime === "cold" ? "−" : "+"}${fr(R.dtx, 1)} °C` : ""}` : "";
+    const vtxt = (name) => R && R.ok && R.Vx != null ? `${name} = ${f2.format(R.Vx)} м/с${R.okT != null ? ` · Δtx = ${R.regime === "cold" ? "−" : "+"}${fr(R.dtx, 1)} °C` : ""}` : "";
 
     if (j.scheme === "A") {
       const a = ok(j.a) ? j.a : 9, t0 = 12, gy = Y0 + 1;
@@ -9804,8 +9899,20 @@ var ArktosCalc = (function () {
     } else if (j.scheme === "V") {
       const h0 = ok(j.h0) ? j.h0 : 3, y0 = yOf(h0), a = ok(j.a) ? j.a : 9;
       svg.append(el("rect", { x: X0 - 4, y: y0 - 12, width: 9, height: 24, rx: 1.5, class: "ark-grille" }));
-      const wall = R && R.ok && R.VxWall != null;
-      if (wall) {
+      const wall = R && R.ok && R.VxWall != null, fall = R && R.ok && R.fall && R.fall.inZone;
+      if (fall) {
+        // охлаждённая струя опускается по y = x³ / (3H²) и входит в рабочую зону на xв
+        const xe = X0 + Math.max(0.16, Math.min(0.9, R.fall.xa)) * W, L = xe - X0, dy = yz - y0;
+        const yAt = (t) => y0 + dy * t * t * t, P = (t, o) => `${X0 + 4 + (L - 4) * t},${yAt(t) + o * (0.25 + t)}`;
+        const pts = (o) => [0, 0.2, 0.4, 0.55, 0.7, 0.82, 0.92, 1].map((t) => P(t, o));
+        gdefs += grad("ark-pl", X0, y0, xe, yz);
+        const up = pts(-14), dn = pts(14).reverse();
+        svg.append(el("path", { d: `M${X0 + 4},${y0 - 6} L${up.slice(1).join(" L")} L${dn.join(" L")} L${X0 + 4},${y0 + 6} Z`, fill: "url(#ark-pl)", "stroke-linejoin": "round" }));
+        streams(svg, [-0.5, 0, 0.5].map((o) => `M${pts(o * 12).join(" L")}`));
+        svg.append(el("path", { d: `M${xe - 8},${yz - 30} L${xe},${yz + 8}`, class: "ark-axis", "marker-end": "url(#ark-ja)" }));
+        svg.append(el("line", { x1: xe, y1: yz, x2: xe, y2: Y1 + 2, class: "ark-mark" }),
+          el("text", { x: xe + 6, y: Y1 - 8, class: "ark-mark-t" }, `xв = ${fr(R.fall.x, 1)} м`));
+      } else if (wall) {
         const T = 40, r = 50, xo = X1 - 1, top = Math.max(Y0 + 4, y0 - 26);
         gdefs += grad("ark-pl", X0, y0, X1, yz);
         svg.append(el("path", { d: `M${X0 + 4},${y0 - 6} L${xo - r},${top} Q${xo},${top} ${xo},${top + r} L${xo},${yz} L${xo - T},${yz} L${xo - T},${Math.min(yz - 4, y0 + 30)} Q${xo - T - 6},${y0 + 12} ${xo - T - 40},${y0 + 12} L${X0 + 4},${y0 + 6} Z`, fill: "url(#ark-pl)" }));
@@ -9821,13 +9928,14 @@ var ArktosCalc = (function () {
       }
       const yr = Math.min(Y1 - 26, yz + (Y1 - yz) * 0.5);
       [0.78, 0.5, 0.22].forEach((f) => svg.append(el("path", { d: `M${X0 + W * f + 34},${yr} L${X0 + W * f - 30},${yr}`, class: "ark-curl", "marker-end": "url(#ark-ca)" })));
-      if (!wall) curl(svg, `M${X1 - 24},${y0 + 26} Q${X1 - 16},${yr} ${X1 - 52},${yr}`);
+      if (!wall && !fall) curl(svg, `M${X1 - 24},${y0 + 26} Q${X1 - 16},${yr} ${X1 - 52},${yr}`);
       curl(svg, `M${X0 + 40},${yr - 4} q-26,-20 -8,-${Math.max(30, (yr - y0) * 0.6)}`);
       sym(svg, X0 + 14, y0 - 18, [["L", "0"]]);
       dimH(svg, X0, X1, Y0 - 26, ["a = ", fr(a, 2), " м,  b = ", fr(ok(j.b) ? j.b : 6, 2), " м"]);
       dimV(svg, X1 + 34, Y0, Y1, ["h = ", fr(H, 2), " м"], "r");
       dimV(svg, X0 - 34, y0, Y1, [["h", "0"], " = ", fr(h0, 2), " м"], "l");
       if (R && R.ok && R.governs === "wall") { px = X1 - 21; py = yz; text = vtxt("Vx у стены"); }
+      else if (fall && R.governs === "fall") { px = X0 + Math.max(0.16, Math.min(0.9, R.fall.xa)) * W; py = yz; text = vtxt("Vx"); }
       else { px = X0 + W * 0.5; py = yr; text = R && R.ok && R.Vobr != null ? `Vобр = ${f2.format(R.Vobr)} м/с` : ""; }
       svg.append(el("text", { x: X1 - 10, y: yz + 16, class: "ark-zone-t", "text-anchor": "end" }, `hоз = ${fr(hoz, 2)} м`));
     } else {
@@ -9892,13 +10000,14 @@ var ArktosCalc = (function () {
     let R = AC.jet(g, Object.assign({}, j, { Vn: N.Vn, dtn: N.dtn }));
     const gNotes = g && g.ok ? g.notes.slice() : [];
     if (!R.ok) { notes(gNotes); return jetBlank(R.reason, j); }
-    if (!N.manual && N.auto && R.scheme === "V" && R.governs === "wall") {
+    if (!N.manual && N.auto && R.scheme === "V" && (R.governs === "wall" || R.governs === "fall")) {
       N = getNorm(j, true);
       R = AC.jet(g, Object.assign({}, j, { Vn: N.Vn, dtn: N.dtn }));
     }
     const vis = (k) => { const i = jform.elements.namedItem(k); return i && !i.closest("[hidden]"); };
     const bad = ["a", "b", "h", "h0", "hoz", "Kc", "Kv"].filter((k) => vis(k) && !(j[k] > 0));
     if (bad.length || !Number.isFinite(j.tz) || !Number.isFinite(j.t0)) { notes(gNotes); return jetBlank("Заполните исходные данные: размеры и коэффициенты больше нуля.", j); }
+    if (j.kvtab && !(j.kvN >= 2 && j.kvL > 0)) { notes(gNotes); return jetBlank("Для Kв по табл. Ж.3 задайте число струй от 2 и шаг решёток l больше нуля.", j); }
     if (!(N.Vn > 0) || !(N.dtn > 0)) { notes(gNotes); return jetBlank("Задайте нормируемую скорость vн или допустимые Vx и Δtx больше нуля.", j); }
     if ((j.scheme === "V" || j.scheme === "G") && j.h0 > j.h) { notes(gNotes); return jetBlank("Решётка выше потолка: h₀ должна быть не больше h.", j); }
     if (j.hoz >= j.h) { notes(gNotes); return jetBlank("Рабочая зона выше потолка: hоз должна быть меньше h.", j); }
@@ -9907,12 +10016,17 @@ var ArktosCalc = (function () {
     const okAll = !R.stall && R.okV && R.okT !== false && R.checks.every((c) => c.ok);
     setStatus(`Схема ${SNAME[R.scheme]} · ${R.stall ? "струя не доходит" : okAll ? "в норме" : "не проходит"}`, okAll ? "ok" : "bad");
     const vLim = `${R.okV ? "≤" : ">"} ${fr(N.Vn, 2)} м/с` + (N.manual ? "" : ` = ${fr(N.Kp, 1)} · ${fr(N.vn, 2)}`);
-    $("ark-l-vx").innerHTML = R.scheme === "V" ? (R.governs === "wall" ? "V<sub>x</sub> струи у стены" : "V<sub>обр</sub> обратного потока") : "V<sub>x</sub> на входе в р. з.";
+    $("ark-l-vx").innerHTML = R.scheme === "V" ? (R.governs === "wall" ? "V<sub>x</sub> струи у стены" : R.governs === "fall" ? "V<sub>x</sub> струи на входе в р. з." : "V<sub>обр</sub> обратного потока") : "V<sub>x</sub> на входе в р. з.";
     ro("vx", R.Vx == null ? "—" : f2.format(R.Vx) + unit("м/с"), R.Vx == null ? "струя не доходит до рабочей зоны" : vLim, R.Vx == null ? "bad" : R.okV ? "ok" : "bad");
-    const showT = R.scheme !== "V" && R.regime !== "iso" && R.dtx != null;
+    const showT = R.okT != null;
     const tLim = N.manual ? `Δtн = ${fr(N.dtn, 1)} °C` : `Δt${N.kind === "t1" ? "₁" : "₂"} = ${fr(N.dtn, 1)} °C`;
-    ro("dt", showT ? `${R.regime === "cold" ? "−" : "+"}${fr(R.dtx, 1)}` + unit("°C") : "—", R.scheme === "V" ? "в схеме В не считается" : R.regime === "iso" ? "изотермическая подача" : R.dtx == null ? "" : `${R.okT ? "≤" : ">"} ${tLim}`, showT ? (R.okT ? "ok" : "bad") : "");
-    if (R.scheme === "V") {
+    const noT = R.regime === "iso" ? "изотермическая подача" : R.scheme === "V" ? (R.regime === "warm" ? "нагретая струя уходит к потолку" : "струя не опускается в р. з. до стены") : "";
+    ro("dt", showT ? `${R.regime === "cold" ? "−" : "+"}${fr(R.dtx, 1)}` + unit("°C") : "—", showT ? `${R.okT ? "≤" : ">"} ${tLim}` : noT, showT ? (R.okT ? "ok" : "bad") : "");
+    if (R.scheme === "V" && R.fall) {
+      const F = R.fall;
+      $("ark-l-x").innerHTML = "x<sub>в</sub> вход струи в р. з.";
+      ro("x", f1.format(F.x) + unit("м"), F.inZone ? `= ${f2.format(F.xa)}·a${F.zh13 ? ", в пределах (0,3÷0,7)a" : ", вне (0,3÷0,7)a — (Ж.13)"}` : `≥ a = ${fr(j.a, 1)} м — до стены не опускается`, F.inZone && !F.zh13 ? "warn" : "ok");
+    } else if (R.scheme === "V") {
       $("ark-l-x").innerHTML = "a<sub>min</sub> по (В.3)";
       ro("x", f1.format(R.aMin) + unit("м"), `a = ${fr(j.a, 1)} м — ${R.checks[2].ok ? "струя не добивает до стены" : "струя добивает до стены"}`, R.checks[2].ok ? "ok" : "warn");
     } else if (R.scheme === "A" && R.xotr != null) {
@@ -9923,7 +10037,7 @@ var ArktosCalc = (function () {
       ro("x", f1.format(R.xv) + unit("м"), `${R.stall ? "≤" : ">"} x = ${fr(R.x, 1)} м — ${R.stall ? "не доходит" : "доходит"}`, R.stall ? "bad" : "ok");
     } else {
       $("ark-l-x").innerHTML = "x — длина струи";
-      ro("x", f1.format(R.x) + unit("м"), R.scheme === "A" ? "до рабочей зоны, (А.1)" : "до рабочей зоны, (Г.1)");
+      ro("x", f1.format(R.x) + unit("м"), R.scheme === "A" ? `до рабочей зоны, ${R.method === "sp60" ? "(Ж.1)" : "(А.1)"}` : `до рабочей зоны, ${R.method === "sp60" ? "(Ж.20)" : "(Г.1)"}`);
     }
     // нормы
     if (N.manual) $("ark-norm-out").textContent = `Заданы вручную: Vx ≤ ${fr(N.Vn, 2)} м/с, Δtx ≤ ${fr(N.dtn, 1)} °C.`;
@@ -9935,14 +10049,19 @@ var ArktosCalc = (function () {
     drawScheme(R, j);
     lastJet = { R, N, j, okAll };
 
-    const rows = [["Струя", `${reg}, ${g.alpha === 45 ? "неполная веерная" : "компактная"}; m = ${fr(R.m, 1)}, n = ${fr(R.n, 1)}`, `Таблица схемы ${SNAME[R.scheme]} «Указаний»`]];
-    if (R.regime !== "iso") rows.push(["Геометрическая характеристика H", `√${f2.format(R.T)} · ${fr(R.m, 1)} · ${f2.format(g.V0)} · ⁴√${f3.format(g.F0)} / √(${fr(R.n, 1)} · ${fr(Math.abs(R.dt0), 1)} · 9,81) = ${f1.format(R.H)} м`, "Формула (7)"]);
+    const sp = R.method === "sp60";
+    const rows = [["Методика", sp ? "СП 60.13330.2020, прил. Ж" : "«Указания по расчёту и применению воздухораспределителей» НИЛАА «Арктос»", sp ? "Норма РФ, в РК не подтверждена; m, n — по «Указаниям»" : ""],
+      ["Струя", `${reg}, ${g.alpha === 45 ? "неполная веерная" : "компактная"}; m = ${fr(R.m, 1)}, n = ${fr(R.n, 1)}`, `Таблица схемы ${SNAME[R.scheme]} «Указаний»`]];
+    const hRow = (mm, nn, H) => `√${f2.format(R.T)} · ${fr(mm, 2)} · ${f2.format(g.V0)} · ⁴√${f3.format(g.F0)} / √(${fr(nn, 2)} · ${fr(Math.abs(R.dt0), 1)} · 9,81) = ${f1.format(H)} м`;
+    if (R.regime !== "iso" && R.scheme !== "V") rows.push(["Геометрическая характеристика H", hRow(R.m, R.n, R.H), sp ? "Формула (Ж.5)" : "Формула (7)"]);
+    if (R.KvSrc === "Ж.3") rows.push(["Kв по табл. Ж.3", `число струй ${R.kvN}${R.kvN === 12 ? " и более" : ""}, x / l = ${f1.format(R.kvXL)} → Kв = ${f2.format(R.Kv)}`, "СП 60.13330.2020, табл. Ж.3 = табл. П.1 «Указаний», интерполяция по x / l"]);
     if (R.scheme === "A") {
-      if (R.xotr != null) rows.push(["Отрыв от потолка", `xотр = 0,5 · ${f1.format(R.H)} = ${f1.format(R.xotr)} м ${R.detached ? "<" : "≥"} a = ${fr(j.a, 1)} м`, "Формула (15)"]);
-      rows.push(["Длина струи x", R.detached ? `${f1.format(R.xotr)} + ${fr(j.h, 2)} − ${fr(j.hoz, 2)} = ${f1.format(R.x)} м` : `${fr(j.a, 1)} + ${fr(j.h, 2)} − ${fr(j.hoz, 2)} = ${f1.format(R.x)} м`, R.detached ? "Формула (А.2)" : "Формула (А.1)"]);
+      if (R.xotr != null) rows.push(["Отрыв от потолка", `xотр = ${R.kotr === 0.4 ? "0,4" : "0,5"} · ${f1.format(R.H)} = ${f1.format(R.xotr)} м ${R.detached ? "<" : "≥"} a = ${fr(j.a, 1)} м`, R.kotr === 0.4 ? "Формула (Ж.4) — для плоских и веерных струй" : sp ? "Формула (Ж.3)" : "Формула (15)"]);
+      rows.push(["Длина струи x", R.detached ? `${f1.format(R.xotr)} + ${fr(j.h, 2)} − ${fr(j.hoz, 2)} = ${f1.format(R.x)} м` : `${fr(j.a, 1)} + ${fr(j.h, 2)} − ${fr(j.hoz, 2)} = ${f1.format(R.x)} м`, sp ? (R.detached ? "Формула (Ж.2)" : "Формула (Ж.1)") : R.detached ? "Формула (А.2)" : "Формула (А.1)"]);
     }
     if (R.scheme === "G") {
-      rows.push(["Длина струи x", `${fr(j.h0, 2)} − ${fr(j.hoz, 2)} = ${f1.format(R.x)} м`, "Формула (Г.1)"]);
+      rows.push(["Длина струи x", `${fr(j.h0, 2)} − ${fr(j.hoz, 2)} = ${f1.format(R.x)} м`, sp ? "Формула (Ж.20)" : "Формула (Г.1)"]);
+      if (R.KcSrc === "Ж.1") rows.push(["Kс по табл. Ж.1", `F₀ / (b·h) = ${f3.format(g.F0)} / (${fr(j.b, 2)} · ${fr(j.h, 2)}) = ${fr(R.kcR, 4)}; x / (m·√(b·h)) = ${f1.format(R.x)} / (${fr(R.m, 1)} · ${f2.format(Math.sqrt(j.b * j.h))}) = ${f3.format(R.kcC)} → Kс = ${f2.format(R.Kc)}`, "СП 60.13330.2020, табл. Ж.1; b — сторона модуля, h — высота помещения"]);
       if (R.xv != null) rows.push(["Вершина нагретой струи", `xв = ${g.alpha === 45 ? "0,82" : "0,58"} · ${f1.format(R.H)} = ${f1.format(R.xv)} м ${R.stall ? "≤" : ">"} x`, g.alpha === 45 ? "Формула (18)" : "Формула (17)"]);
       if (R.Kn != null && R.regime !== "iso") rows.push(["Kн", `∛(1 ${R.regime === "cold" ? "+" : "−"} ${g.alpha === 45 ? "1,5" : "3"} · (${f1.format(R.x)} / ${f1.format(R.H)})²) = ${f2.format(R.Kn)}`, g.alpha === 45 ? "Формула (Г.3)" : "Формула (Г.2)"]);
     }
@@ -9958,7 +10077,20 @@ var ArktosCalc = (function () {
       if (R.mNast) rows.push(["m настилающейся", `h₀ ≥ 0,75·h: 1,4 · ${fr(R.m, 1)} = ${fr(R.mUse, 2)}`, "Для условия (В.3) и прямой струи у стены"]);
       R.checks.forEach((c) => rows.push([`Условие (${c.id})`, `${c.text} — ${c.ok ? "выполнено" : "не выполнено"}`]));
       rows.push(["Vобр", `${g.alpha === 45 ? fr(R.kobr, 2) : `0,25 · ${fr(R.m, 1)}`} · ${f2.format(g.V0)} · √(${f3.format(g.F0)} / ${f2.format(R.Fp)}) = ${f2.format(R.Vobr)} м/с`, g.alpha === 45 ? "Коэффициент 1,32 — по Comfort Air 2020.06" : "Как в примере 4ПСМ и Comfort Air, (В.8)"]);
+      if (R.fall) {
+        const F = R.fall;
+        if (R.mNast) rows.push(["m, n охлаждённой струи", `h₀ ≥ 0,75·h, струя настилается: 1,4 · ${fr(R.m, 1)} = ${fr(F.m, 2)}; 1,4 · ${fr(R.n, 1)} = ${fr(F.n, 2)}`, "«Указания», с. 523 (прим. 1) и с. 527"]);
+        rows.push(["Геометрическая характеристика H", hRow(F.m, F.n, F.H), "Формула (7) «Указаний» = (Ж.5) СП 60"]);
+        rows.push(["Вход струи в р. з. xв", `∛(3 · ${f1.format(F.H)}² · (${fr(j.h0, 2)} − ${fr(j.hoz, 2)})) = ${f1.format(F.x)} м ${F.inZone ? "<" : "≥"} a = ${fr(j.a, 1)} м`, "СП 60, Ж.6 → Ж.5 при α = 0: y = x³ / (3H²), (Ж.12)"]);
+        if (F.inZone) {
+          rows.push(["Условие (Ж.13)", `xв / a = ${f2.format(F.xa)} — ${F.zh13 ? "в пределах 0,3…0,7" : "вне 0,3…0,7"}`, "Справочно"]);
+          rows.push(["Kс по табл. Ж.1", `F₀ / Fп = ${fr(F.kcR, 4)}; xв / (m·√Fп) = ${f3.format(F.kcC)} → Kс = ${f2.format(F.Kc)}`, "СП 60.13330.2020, табл. Ж.1"]);
+          rows.push(["Vx струи на входе", `${fr(F.m, 2)} · ${f2.format(g.V0)} · √${f3.format(g.F0)} / ${f1.format(F.x)} · ${f2.format(F.Kc)} · ${f2.format(F.Kv)} = ${f2.format(F.Vx)} м/с`, "(Ж.7), Kн = 1: струя идёт по силе тяжести"]);
+          rows.push(["Δtx струи на входе", `${fr(F.n, 2)} · ${fr(Math.abs(R.dt0), 1)} · √${f3.format(g.F0)} / ${f1.format(F.x)} · ${f2.format(F.Kv)} / ${f2.format(F.Kc)} = ${f2.format(F.dtx)} °C`, "(Ж.8), Kн = 1 / cos 0 = 1"]);
+        }
+      }
       if (R.VxWall != null) rows.push(["Прямая струя у стены", `${fr(R.mUse, 2)} · ${f2.format(g.V0)} · √${f3.format(g.F0)} / (${fr(j.a, 1)} + ${fr(j.h0, 2)} − ${fr(j.hoz, 2)}) = ${f2.format(R.VxWall)} м/с`, "Как в схеме А, Kс = Kв = 1"]);
+      if (R.dtxWall != null) rows.push(["Δtx струи у стены", `${fr(R.mNast ? 1.4 * R.n : R.n, 2)} · ${fr(Math.abs(R.dt0), 1)} · √${f3.format(g.F0)} / ${f1.format(R.xWall)} = ${f2.format(R.dtxWall)} °C`, "Как в схеме А, Kс = Kв = Kн = 1"]);
     }
     if (!N.manual) {
       rows.push(["Допустимая Vx", `Kп · vн = ${fr(N.Kp, 1)} · ${fr(N.vn, 2)} = ${fr(N.Vn, 2)} м/с`, N.doc === "sp60" ? "СП 60.13330.2020, (Д.1), табл. Д.1" : "СП РК 4.02-101-2012*, п. 5.3, (1), табл. А.1"]);
@@ -10001,8 +10133,8 @@ var ArktosCalc = (function () {
     const r = { grille, q: fr(g.q, 0), dp: f1.format(g.dp), lw: g.LwA < 20 ? "<20" : f1.format(g.LwA), sc: "—", vx: "—", dt: "—", res: "—", ok: null };
     if (J) {
       r.sc = SNAME[J.R.scheme];
-      r.vx = J.R.Vx == null ? "—" : f2.format(J.R.Vx) + (J.R.scheme === "V" ? (J.R.governs === "wall" ? " у стены" : " обр.") : "");
-      r.dt = J.R.scheme !== "V" && J.R.regime !== "iso" && J.R.dtx != null ? `${J.R.regime === "cold" ? "−" : "+"}${fr(J.R.dtx, 1)}` : "—";
+      r.vx = J.R.Vx == null ? "—" : f2.format(J.R.Vx) + (J.R.scheme === "V" ? (J.R.governs === "wall" ? " у стены" : J.R.governs === "fall" ? " струя" : " обр.") : "");
+      r.dt = J.R.okT != null ? `${J.R.regime === "cold" ? "−" : "+"}${fr(J.R.dtx, 1)}` : "—";
       r.res = J.R.stall ? "не доходит" : J.okAll ? "в норме" : "не проходит";
       r.ok = J.okAll;
     }
