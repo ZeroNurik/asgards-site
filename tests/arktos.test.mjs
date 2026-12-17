@@ -109,25 +109,59 @@ test("«Указания», схема Г, пример (с. 531): нагрет�
   } finally { AC.MN.G.a0[0] = MN[0]; AC.MN.G.a0[1] = MN[1]; }
 });
 
-test("схема В: скорость обратного потока по (В.6) для примера 4ПСМ (m = 6, F0 = 0,196 м², Fп = 64 м²)", () => {
+test("схема В, пример 4ПСМ (с. 528): m = 6, F0 = 0,196 м², Fп = 64 м² → Vобр = 0,29 м/с", () => {
   const MN = AC.MN.V.a0.slice();
   AC.MN.V.a0[0] = 6; AC.MN.V.a0[1] = 5.1;
   try {
     const g = { ok: true, series: "amn", mode: "supply", alpha: 0, F0: 0.196, q: 2500, V0: 2500 / 3600 / 0.196 };
     const R = AC.jet(g, { scheme: "V", a: 36, b: 8, h: 8, h0: 6, hoz: 2, tz: 20, t0: 20, Vn: 0.5, dtn: 2, Kc: 1, Kv: 1, N: 1 });
-    near(R.Vobr, 0.29 * 6 * (2500 / 3600 / 0.196) * Math.sqrt(0.196 / 64), 1e-9, "Vобр");
+    near(R.Vobr, 0.29, 0.005, "Vобр");
     assert.equal(R.mNast, true);
     assert.ok(R.checks.every((c) => c.ok), "условия (В.1)–(В.3)");
   } finally { AC.MN.V.a0[0] = MN[0]; AC.MN.V.a0[1] = MN[1]; }
 });
 
-test("решётки объекта считаются без ошибок", () => {
-  const obj = JSON.parse(html.match(/var OBJECT = (\[[\s\S]*?\]);/)[1]);
-  assert.equal(obj.length, 53);
-  assert.equal(obj.reduce((s, o) => s + o[6], 0), 168);
-  for (const [sys, series, mode, A, B, L] of obj) {
-    const g = AC.calc({ series, mode, A, B, flow: L, count: 1, alpha: 0, rr: 100 });
-    assert.equal(g.ok, true, `${sys} ${A}x${B}`);
-    assert.ok(g.LwA < 45 && g.dp < 20, `${sys} ${A}x${B} ${L}`);
+// Расчёты в Comfort Air 2020.06 (НИЛАА «Арктос»), 17.12.2026: АМР, РР b = 0°, Kв = 1.
+// Программа выводит Vx с точностью 0,01 м/с, Δtx и xотр — 0,1.
+const ca = (o) => {
+  const g = AC.calc({ series: "amr", mode: "supply", alpha: o.al || 0, rr: 100, A: o.A, B: o.B, flow: o.L, count: 1 });
+  const j = Object.assign({ b: 6, h0: 4, N: 1, Vn: 0.5, dtn: 2, Kc: o.scheme === "A" ? 0.8 : o.scheme === "G" ? 0.9 : 1, Kv: 1, tz: 22, t0: 22 }, o);
+  return [g, AC.jet(g, j)];
+};
+test("Comfort Air, схема А: совпадение Vx, Δtx, xотр", () => {
+  let [g, R] = ca({ scheme: "A", A: 600, B: 300, L: 1000, a: 5, h: 5, hoz: 2, t0: 25 });
+  near(g.dp, 3, 0.5, "ΔP 600×300"); near(R.Vx, 0.56, 0.005, "Vx"); near(R.dtx, 1.4, 0.05, "Δtx");
+  [g, R] = ca({ scheme: "A", A: 300, B: 200, L: 1000, a: 9, h: 4, hoz: 2, t0: 16 });
+  near(g.dp, 25, 0.6, "ΔP 300×200"); near(R.Vx, 0.75, 0.005, "Vx"); near(R.dtx, 1.2, 0.05, "Δtx"); near(R.xotr, 8.5, 0.15, "xотр");
+  [g, R] = ca({ scheme: "A", al: 45, A: 300, B: 200, L: 500, a: 25, h: 4, hoz: 2, t0: 16 });
+  near(R.Vx, 0.45, 0.005, "Vx веерно"); near(R.dtx, 1.4, 0.05, "Δtx веерно"); near(R.xotr, 3.3, 0.05, "xотр веерно, 0,5H");
+});
+test("Comfort Air, схема В: обратный поток и прямая струя у стены", () => {
+  const cases = [
+    [{ A: 300, B: 200, L: 1000, a: 25, b: 5, h: 4, h0: 2.5, hoz: 2 }, 0.40, "obr"],
+    [{ A: 300, B: 200, L: 2000, a: 25, b: 5, h: 4, h0: 2.5, hoz: 2 }, 0.80, "obr"],
+    [{ A: 300, B: 200, L: 500, a: 25, b: 5, h: 4, h0: 2.5, hoz: 2 }, 0.20, "obr"],
+    [{ A: 300, B: 200, L: 1000, a: 25, b: 5, h: 4, h0: 4, hoz: 2 }, 0.40, "obr"],
+    [{ al: 45, A: 300, B: 200, L: 1000, a: 25, b: 5, h: 4, h0: 2.5, hoz: 2 }, 0.35, "obr"],
+    [{ al: 45, A: 300, B: 200, L: 2000, a: 25, b: 5, h: 4, h0: 2.5, hoz: 2 }, 0.70, "obr"],
+    [{ al: 45, A: 300, B: 200, L: 1000, a: 25, b: 20, h: 4, h0: 2.5, hoz: 2 }, 0.18, "obr"],
+    [{ al: 45, A: 300, B: 200, L: 3000, a: 25, b: 5, h: 4, h0: 2.5, hoz: 2 }, 1.05, "obr"],
+    [{ A: 300, B: 200, L: 1000, a: 25, b: 20, h: 4, h0: 2.5, hoz: 2 }, 0.28, "wall"]
+  ];
+  for (const [o, want, gov] of cases) {
+    const [, R] = ca(Object.assign({ scheme: "V" }, o));
+    near(R.Vx, want, 0.006, JSON.stringify(o)); // 0,005 — округление вывода, плюс 0,1 % расхождения
+    assert.equal(R.governs, gov, JSON.stringify(o));
+  }
+  // При h0 ≥ 0,75h «Указания» требуют m = 1,4m для прямой струи; Comfort Air даёт 0,64 (m = 6), здесь 0,90.
+  const [, W] = ca({ scheme: "V", A: 300, B: 200, L: 1000, a: 9, b: 5, h: 4, h0: 4, hoz: 2 });
+  assert.equal(W.governs, "wall");
+  near(W.VxWall, 0.64 * 1.4, 0.01, "прямая струя с mнаст");
+});
+test("Comfort Air, схема Г: Vx и Δtx в пределах 1,5 %", () => {
+  for (const [t0, v, dt] of [[16, 3.23, 3.9], [25, 3.14, 2.0], [35, 3.03, 9.1]]) {
+    const [, R] = ca({ scheme: "G", A: 300, B: 200, L: 1000, h: 4, h0: 4, hoz: 2, t0 });
+    near(R.Vx / v, 1, 0.015, `Vx t0 = ${t0}`);
+    near(R.dtx / dt, 1, 0.015, `Δtx t0 = ${t0}`);
   }
 });

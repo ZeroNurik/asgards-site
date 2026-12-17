@@ -595,25 +595,75 @@ body.pool-mode main{max-width:1440px}
 </style>
 <style id="arktos-style">#arktos-panel .ark-check{display:flex;gap:9px;align-items:flex-start;font-size:.875rem;line-height:1.45;color:#394d65;margin:0 0 18px;cursor:pointer}
 #arktos-panel .ark-check input{margin-top:3px;flex:none}
-#arktos-panel .ark-lead{margin:12px 0 18px}
-#arktos-panel .ark-schemes{flex-wrap:wrap;margin-bottom:10px}
-#arktos-panel .ark-schemes label{flex:1 1 180px}
-#arktos-panel .ark-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:0 14px;margin-top:18px}
-#arktos-panel #ark-jet-metrics{margin-top:4px}
+#arktos-panel tr.ark-near td{background:#eef5ff}
+#arktos-panel .ark-lead{margin:10px 0 16px}
+#arktos-panel .ark-schemes{flex-wrap:wrap;margin-bottom:16px}
+#arktos-panel .ark-schemes label{flex:1 1 150px}
+#arktos-panel .ark-schemes span{display:flex;gap:8px;align-items:center;justify-content:center;padding:9px 10px;font-size:.875rem;line-height:1.3}
+#arktos-panel .ark-schemes b{display:inline-grid;place-items:center;flex:none;width:26px;height:26px;border-radius:6px;background:#dfe8f3;color:#1d4f8c;font-size:.9375rem}
+#arktos-panel .ark-schemes input:checked+span b{background:#1765c1;color:#fff}
+#arktos-panel .ark-jet-body{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+@media (min-width:1180px){#arktos-panel .ark-jet-body{grid-template-columns:minmax(0,1.45fr) minmax(250px,1fr)}}
+#arktos-panel .ark-figure{margin:0;background:linear-gradient(#fbfcfe,#f4f7fb);border:1px solid var(--line);border-radius:12px;padding:10px 10px 12px}
+#arktos-panel .ark-figure svg{display:block;width:100%;height:auto}
+#arktos-panel .ark-figure figcaption{margin:6px 6px 0;font-size:.8125rem;line-height:1.5}
+#arktos-panel .ark-room{fill:none;stroke:#8d9db1;stroke-width:2}
+#arktos-panel .ark-oz{fill:#e8f1fc}
+#arktos-panel .ark-oz-line{stroke:#7fa6d6;stroke-width:1.2;stroke-dasharray:6 5}
+#arktos-panel .ark-grille{fill:#14263d}
+#arktos-panel .ark-duct{stroke:#8d9db1;stroke-width:6}
+#arktos-panel .ark-jet-band{fill:none;stroke:url(#ark-jg);stroke-width:16;stroke-linecap:round;stroke-linejoin:round}
+#arktos-panel .ark-jet-core{fill:none;stroke:#1765c1;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#arktos-panel .ark-ret{fill:none;stroke:#7fa6d6;stroke-width:1.6;stroke-linecap:round}
+#arktos-panel .ark-mark{stroke:#c0392b;stroke-width:1.4;stroke-dasharray:3 3}
+#arktos-panel .ark-dim{stroke:#7d8da1;stroke-width:1}
+#arktos-panel .ark-dim-t,#arktos-panel .ark-lab-s{font:500 12px Inter,Arial,sans-serif;fill:#5b6d83}
+#arktos-panel .ark-lab{font:600 13px Inter,Arial,sans-serif;fill:#14263d}
+#arktos-panel .ark-pt{stroke-width:2.6;fill:#fff;stroke:#1765c1}
+#arktos-panel .ark-pt-ok{stroke:#1f8a4c}
+#arktos-panel .ark-pt-bad{stroke:#c0392b}
+#arktos-panel .ark-pt-t{font:600 13px Inter,Arial,sans-serif;fill:#14263d;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+#arktos-panel .ark-pt-t-ok{fill:#145c32}
+#arktos-panel .ark-pt-t-bad{fill:#a03424}
+#arktos-panel .ark-inputs{display:grid;gap:12px}
+#arktos-panel .ark-group{margin:0;padding:12px 14px 2px;border:1px solid var(--line);border-radius:10px;background:#fff;min-width:0}
+#arktos-panel .ark-group legend{padding:0 6px;margin-left:-6px;font-size:.8125rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+#arktos-panel .ark-group .ark-check{margin:2px 0 12px}
+#arktos-panel .ark-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+#arktos-panel .ark-fields .field{font-size:.8125rem}
+#arktos-panel .ark-more{padding:10px 14px}
+#arktos-panel .ark-more>summary{cursor:pointer;font-size:.8125rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+#arktos-panel .ark-more[open]>summary{margin-bottom:10px}
+#arktos-panel .ark-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 4px}
+@media (max-width:900px){#arktos-panel .ark-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#arktos-panel .ark-tile{border:1px solid var(--line);border-left:4px solid #c3cfdd;border-radius:10px;padding:11px 13px;background:var(--soft);min-width:0}
+#arktos-panel .ark-tile>span,#arktos-panel .ark-tile small{display:block;font-size:.8125rem;line-height:1.35;color:var(--muted)}
+#arktos-panel .ark-tile small{font-size:.75rem;margin-top:2px}
+#arktos-panel .ark-tile strong{display:block;margin:4px 0 2px;font-size:1.5rem;line-height:1.25;font-weight:650;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+#arktos-panel .ark-tile strong .unit{font-size:.9375rem;letter-spacing:0;font-weight:500;color:var(--muted)}
+#arktos-panel .ark-tile.ok{border-left-color:#2f9e5b;background:#f1faf4}
+#arktos-panel .ark-tile.ok strong{color:#145c32}
+#arktos-panel .ark-tile.bad{border-left-color:#d0503a;background:#fff5f2}
+#arktos-panel .ark-tile.bad strong{color:#a03424}
+#arktos-panel .ark-tile.warn{border-left-color:#e0a030;background:#fffaf0}
+#arktos-panel .badge.ark-badge-ok{background:#d9f2df;color:#145c32}
+#arktos-panel .badge.ark-badge-bad{background:#fde4dd;color:#a03424}
+#arktos-panel .ark-howto{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+#arktos-panel .ark-howto>summary{cursor:pointer;font-weight:600;color:var(--ink)}
 #arktos-panel .ark-steps{margin:6px 0 0}
 #arktos-panel .ark-steps dt{padding-top:10px;margin-top:10px;border-top:1px solid var(--line);font-size:.8125rem;color:var(--muted)}
+#arktos-panel .ark-steps dt:first-child{border-top:0;margin-top:0}
 #arktos-panel .ark-steps dd{margin:4px 0 0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;color:var(--ink);font-weight:500}
 #arktos-panel .ark-steps dd small{display:block;margin-top:4px;font-size:.75rem;font-weight:400;line-height:1.45;color:var(--muted)}
-#arktos-panel tr.ark-near td{background:#eef5ff}
-#arktos-panel tr.ark-row{cursor:pointer}
-#arktos-panel tr.ark-row:hover td,#arktos-panel tr.ark-row:focus-visible td{background:#eef5ff}
-#arktos-panel tr.ark-row:focus-visible{outline:2px solid #75acf0;outline-offset:-2px}
 #arktos-panel .ark-sources>summary{list-style:revert}
 #arktos-panel .ark-sources>summary h2{display:inline;margin:0}
 #arktos-panel .ark-sources .hint{margin-top:12px}
+#arktos-panel .ark-list{margin:8px 0 0;padding-left:20px}
+#arktos-panel .ark-list li{margin-top:6px}
 #arktos-panel .ark-sources figure{margin:20px 0 0}
 #arktos-panel .ark-sources img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
-#arktos-panel .ark-sources figcaption{margin-top:6px}</style>
+#arktos-panel .ark-sources figcaption{margin-top:6px}
+@media (max-width:600px){#arktos-panel .ark-dim-t,#arktos-panel .ark-lab-s{font-size:17px}#arktos-panel .ark-lab,#arktos-panel .ark-pt-t{font-size:18px}#arktos-panel .ark-fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}</style>
 </head>
 <body>
 <header class="header"><div class="brand">
@@ -631,7 +681,7 @@ body.pool-mode main{max-width:1440px}
 <li><a href="#schiberg" data-go="tab-quadro">SCHIBERG КВАДРО<small>Потолочные диффузоры</small></a></li>
 <li><a href="#redluk" data-go="tab-redluk">РЭД-ЛУК-MONO<small>Щелевые диффузоры, таблица каталога</small></a></li>
 <li><a href="#rowen" data-go="tab-rsh">РОВЕН РЩ / РЩБ<small>Приточные щелевые решётки, таблица каталога</small></a></li>
-<li><a href="#arktos" data-go="tab-arktos">Арктос АМН, АМР, АДН, АДР · НС<small>Решётки: таблицы каталога и расчёт струи по «Указаниям» НИЛАА</small></a></li>
+<li><a href="#arktos" data-go="tab-arktos">Арктос АМН, АМР, АДН, АДР · НС<small>Решётки: таблицы каталога и схема подачи воздуха по «Указаниям» НИЛАА</small></a></li>
 </ul></div>
 <div class="menu-group"><h2>Воздуховоды</h2><ul>
 <li><a href="#duct-speed" data-go="duct-speed">Скорость воздуха v = f(L)<small>Скорость по расходу для стандартных сечений</small></a></li>
@@ -1159,55 +1209,73 @@ body.pool-mode main{max-width:1440px}
 <p class="hint" id="ark-calc-basis"></p>
 <dl id="ark-calc"></dl>
 </section>
-<section class="results" aria-labelledby="ark-jet-title">
-<div class="result-heading"><h2 id="ark-jet-title">Проверка струи по «Указаниям» НИЛАА</h2><span id="ark-jet-status" class="badge">—</span></div>
-<p class="hint ark-lead">Скорость и избыточная температура струи на входе в рабочую зону по «Указаниям по расчёту и применению воздухораспределителей» (каталог «Арктос», разд. 11). Решётка, расход на одну решётку и F₀ берутся из подбора выше.</p>
+<section class="results ark-jet" aria-labelledby="ark-jet-title">
+<div class="result-heading"><h2 id="ark-jet-title">Схема подачи воздуха</h2><span id="ark-jet-status" class="badge">—</span></div>
+<p class="hint ark-lead">Скорость и температура струи на входе в рабочую зону — по «Указаниям по расчёту и применению воздухораспределителей» НИЛАА «Арктос», как в программе Comfort Air. Решётка и расход на одну решётку — из подбора выше.</p>
 <form id="ark-jet" novalidate>
 <fieldset class="mode ark-schemes"><legend class="sr-only">Схема подачи</legend>
-<label><input type="radio" name="scheme" value="A" checked><span>А · настилающаяся на потолок</span></label><label><input type="radio" name="scheme" value="V"><span>В · горизонтально выше рабочей зоны</span></label><label><input type="radio" name="scheme" value="G"><span>Г · сверху вниз</span></label>
+<label><input type="radio" name="scheme" value="A" checked><span><b>А</b> настилающаяся на потолок</span></label><label><input type="radio" name="scheme" value="V"><span><b>В</b> горизонтально над рабочей зоной</span></label><label><input type="radio" name="scheme" value="G"><span><b>Г</b> сверху вниз</span></label>
 </fieldset>
-<p class="hint" id="ark-scheme-hint"></p>
-<div class="ark-grid">
-<label class="field" data-s="A V">a, длина модуля по струе <span class="unit">м</span><input name="a" type="number" min="0.5" max="200" step="any" value="9" inputmode="decimal"></label>
-<label class="field" data-s="V">b, ширина помещения <span class="unit">м</span><input name="b" type="number" min="0.5" max="200" step="any" value="12" inputmode="decimal"></label>
-<label class="field" data-s="A V">h, высота помещения <span class="unit">м</span><input name="h" type="number" min="1.5" max="50" step="any" value="4" inputmode="decimal"></label>
-<label class="field" data-s="V G">h₀, высота установки <span class="unit">м</span><input name="h0" type="number" min="0.5" max="50" step="any" value="3" inputmode="decimal"></label>
-<label class="field" data-s="A V G">hо.з., высота рабочей зоны <span class="unit">м</span><input name="hoz" type="number" min="0.5" max="5" step="any" value="2" inputmode="decimal"></label>
-<label class="field" data-s="V">N, решёток в ряду поперёк <span class="unit">шт.</span><input name="N" type="number" min="1" max="200" step="1" value="1" inputmode="numeric"></label>
-<label class="field" data-s="A V G">tо.з., рабочая зона <span class="unit">°C</span><input name="tz" type="number" min="-40" max="60" step="any" value="22" inputmode="decimal"></label>
-<label class="field" data-s="A G">t₀, приток <span class="unit">°C</span><input name="t0" type="number" min="-40" max="80" step="any" value="22" inputmode="decimal"></label>
-<label class="field" data-s="A V G">Vн, норма скорости <span class="unit">м/с</span><input name="Vn" type="number" min="0.05" max="5" step="any" value="0.5" inputmode="decimal"></label>
-<label class="field" data-s="A G">Δtн, норма перепада <span class="unit">°C</span><input name="dtn" type="number" min="0.1" max="20" step="any" value="2" inputmode="decimal"></label>
+<div class="ark-jet-body">
+<figure class="ark-figure">
+<svg id="ark-svg" viewBox="0 0 600 310" role="img" aria-labelledby="ark-svg-title"><title id="ark-svg-title">Схема подачи воздуха</title></svg>
+<figcaption class="hint" id="ark-scheme-hint"></figcaption>
+</figure>
+<div class="ark-inputs">
+<fieldset class="ark-group"><legend>Помещение</legend>
+<div class="ark-fields">
+<label class="field" data-s="A V">a, длина модуля <span class="unit">м</span><input name="a" type="number" min="0.5" max="200" step="any" value="9" inputmode="decimal"></label>
+<label class="field" data-s="V">b, ширина модуля <span class="unit">м</span><input name="b" type="number" min="0.5" max="200" step="any" value="6" inputmode="decimal"></label>
+<label class="field" data-s="A V G">h, высота <span class="unit">м</span><input name="h" type="number" min="1.5" max="50" step="any" value="4" inputmode="decimal"></label>
+<label class="field" data-s="V G">h₀, решётка <span class="unit">м</span><input name="h0" type="number" min="0.5" max="50" step="any" value="3" inputmode="decimal"></label>
+<label class="field" data-s="A V G">hо.з., рабочая зона <span class="unit">м</span><input name="hoz" type="number" min="0.5" max="5" step="any" value="2" inputmode="decimal"></label>
+</div>
+</fieldset>
+<fieldset class="ark-group" data-s="A G"><legend>Температура</legend>
+<label class="ark-check"><input type="checkbox" name="iso"><span>Изотермическая струя</span></label>
+<div class="ark-fields" id="ark-temps">
+<label class="field">tо.з. <span class="unit">°C</span><input name="tz" type="number" min="-40" max="60" step="any" value="22" inputmode="decimal"></label>
+<label class="field">t₀, приток <span class="unit">°C</span><input name="t0" type="number" min="-40" max="80" step="any" value="18" inputmode="decimal"></label>
+</div>
+</fieldset>
+<fieldset class="ark-group"><legend>Нормы</legend>
+<div class="ark-fields">
+<label class="field">Vн <span class="unit">м/с</span><input name="Vn" type="number" min="0.05" max="5" step="any" value="0.5" inputmode="decimal"></label>
+<label class="field" data-s="A G" id="ark-dtn-f">Δtн <span class="unit">°C</span><input name="dtn" type="number" min="0.1" max="20" step="any" value="2" inputmode="decimal"></label>
+</div>
+</fieldset>
+<details class="ark-group ark-more"><summary>Коэффициенты</summary>
+<div class="ark-fields">
 <label class="field" data-s="A G">Kс, стеснение<input name="Kc" type="number" min="0.1" max="1" step="any" value="0.8" inputmode="decimal"></label>
 <label class="field" data-s="A G">Kв, взаимодействие<input name="Kv" type="number" min="0.1" max="3" step="any" value="1" inputmode="decimal"></label>
+<label class="field" data-s="V">N, решёток поперёк <span class="unit">шт.</span><input name="N" type="number" min="1" max="200" step="1" value="1" inputmode="numeric"></label>
+</div>
+</details>
+</div>
 </div>
 </form>
 <div id="ark-jet-msg" class="input-errors" role="alert" hidden></div>
-<div class="metrics" id="ark-jet-metrics" aria-live="polite" aria-atomic="true">
-<div class="metric"><span id="ark-j-v-lab">Скорость на входе в р. з. Vx</span><strong id="ark-j-v">—</strong><small id="ark-j-v-cap"></small></div>
-<div class="metric"><span>Избыточная температура Δtx</span><strong id="ark-j-t">—</strong><small id="ark-j-t-cap"></small></div>
-<div class="metric"><span id="ark-j-x-lab">Расчётная длина струи x</span><strong id="ark-j-x">—</strong><small id="ark-j-x-cap"></small></div>
+<div class="ark-tiles" id="ark-jet-metrics" aria-live="polite" aria-atomic="true">
+<div class="ark-tile" id="ark-t-dp"><span>ΔPп решётки</span><strong id="ark-j-dp">—</strong><small id="ark-j-dp-cap"></small></div>
+<div class="ark-tile" id="ark-t-v"><span id="ark-j-v-lab">Vx на входе в р. з.</span><strong id="ark-j-v">—</strong><small id="ark-j-v-cap"></small></div>
+<div class="ark-tile" id="ark-t-t"><span>Δtx на входе в р. з.</span><strong id="ark-j-t">—</strong><small id="ark-j-t-cap"></small></div>
+<div class="ark-tile" id="ark-t-x"><span id="ark-j-x-lab">Длина струи x</span><strong id="ark-j-x">—</strong><small id="ark-j-x-cap"></small></div>
 </div>
-<dl id="ark-jet-calc" class="ark-steps"></dl>
 <div id="ark-jet-notes" class="notes" aria-live="polite"></div>
+<details class="ark-howto"><summary>Ход расчёта</summary><dl id="ark-jet-calc" class="ark-steps"></dl></details>
 </section>
 </div>
-
-<section class="results redluk-compare" aria-labelledby="ark-obj-title">
-<div class="result-heading"><h2 id="ark-obj-title">Объект 1 — решётки проекта</h2><span class="badge" id="ark-obj-badge"></span></div>
-<p class="hint">Решётки «Арктос» одного проекта: расходы — по модели, сгруппированы по системе, типоразмеру и расходу. АМР — с регулятором, открытым на 100 %, жалюзи α1 = 0°. Дальнобойность — свободная струя. Нажмите на строку, чтобы открыть её в подборе.</p>
-<div class="table-scroll quadro-points"><table aria-labelledby="ark-obj-title">
-<thead><tr><th scope="col">Система</th><th scope="col">Решётка</th><th scope="col">A × B,<br>мм</th><th scope="col">L₀ на 1 шт.,<br>м³/ч</th><th scope="col">Шт.</th><th scope="col">v₀,<br>м/с</th><th scope="col">ΔPп,<br>Па</th><th scope="col">LwA,<br>дБ(А)</th><th scope="col">Дальн. при<br>Vx 0,2, м</th></tr></thead>
-<tbody id="ark-obj-body"></tbody>
-</table></div>
-<p class="hint" id="ark-obj-sum"></p>
-</section>
 
 <details class="results redluk-compare ark-sources">
 <summary><h2>Страницы каталога и источники</h2></summary>
 <p class="hint">Каталог «Арктос» «Воздухораспределители», изд. 10: <a href="https://arktoscomfort.ru/wp-content/catalog-VR/ventelyacionnye-reshetki-1.pdf" target="_blank" rel="noopener noreferrer">разд. 01.1, решётки АМН, АМР, АДН, АДР</a> — F₀ с. 01.1.3–01.1.4, таблицы подбора с. 01.1.5–01.1.6; <a href="https://arktoscomfort.ru/wp-content/catalog-VR/ventelyacionnye-reshetki-19.pdf" target="_blank" rel="noopener noreferrer">разд. 01.19, решётки НС</a> — с. 01.19.4–01.19.7; <a href="https://arktoscomfort.ru/wp-content/Kat/air/katalog/2018/11.pdf" target="_blank" rel="noopener noreferrer">разд. 11, «Указания по расчёту и применению воздухораспределителей»</a> — формулы (1), (2), (7), (15)–(18), схемы А, В, Г, таблицы m и n.</p>
 <p class="hint">Как считает раздел. ΔPп = ζ · ρv₀²/2 · K, ρ = 1,2 кг/м³; ζ — по точке таблицы этого типоразмера с наибольшим ΔPп (в каталоге ΔPп округлены до целых Па, отсюда расхождение до 0,6 Па); для типоразмеров вне таблицы — медиана ζ по таблице. LwA — линейная интерполяция по lg L₀ между точками 20, 25, 35, 45 дБ(А); для типоразмеров вне таблицы — аппроксимация таблицы LwA = c₀ + c₁·lg v₀ + c₂·lg F₀. Дальнобойность — по формуле (5) «Указаний» x = m·v₀·√F₀ / Vx; m свободной струи 6,0 (α1 = 0°) и 3,6 (веерно) — те же, что в каталоге; для НС m получен по таблицам каталога.</p>
-<p class="hint">Скорость обратного потока в схеме В — по упрощённым формулам (В.6) и (В.8). Формулы (В.5) и (В.7) в изд. 10 не воспроизводят пример расчёта для 4ПСМ на той же странице (по (В.5) выходит 1,04 м/с вместо 0,29 м/с), поэтому в расчёт не взяты. Для вершины нагретой струи взят коэффициент 0,58 по формуле (17); в примере для ДКВ на с. 531 стоит 0,55.</p>
+<p class="hint">Проверка струи сверена с программой Comfort Air 2020.06 (НИЛАА «Арктос») на решётке АМР 300 × 200 и 600 × 300. Схема А — совпадает. Схема Г — Vx и Δtx ниже на 1 %. Где «Указания» противоречат сами себе, взято то, что считает Comfort Air:</p>
+<ul class="hint ark-list">
+<li>Скорость обратного потока в схеме В: Vобр = k · v₀ · √(F₀ / Fп). Для компактной струи k = 0,25 · m. Так выходит и пример 4ПСМ на с. 528 (0,29 м/с), и Comfort Air. По (В.6) с коэффициентом 0,29 пример не сходится, по (В.5) выходит 1,04 м/с. Для неполной веерной струи (α1 = 45°) k = 1,32 — по расчётам Comfort Air, отдельной формулы в «Указаниях» нет.</li>
+<li>Отрыв охлаждённой струи от потолка в схеме А — xотр = 0,5H по (15) и для веерных жалюзи. Формула (16), 0,4H, в «Указаниях» — для плоских и полных веерных струй.</li>
+</ul>
+<p class="hint">Где «Указания» однозначны, раздел следует им и расходится с Comfort Air. В схеме В при h₀ ≥ 0,75h скорость прямой струи у противоположной стены считается с m = 1,4·m, как требует текст «Указаний»; Comfort Air берёт m свободной струи, и скорость у него ниже. Для вершины нагретой струи взят коэффициент 0,58 по формуле (17); в примере для ДКВ на с. 531 стоит 0,55. Схемы Б, Д–Ж и акустический расчёт помещения Comfort Air здесь не повторяются.</p>
 <figure><img loading="lazy" decoding="async" src="assets/ac9aa4d9aa96cf1a.webp" width="1075" height="1521" alt="Каталог Арктос, с. 01.1.5: таблица подбора АМН, АМР, АДН, АДР при α1 = 0°."><figcaption class="source-caption">С. 01.1.5 — АМН, АМР (α1 = 0°), АДН, АДР (α1 = α2 = 0°), подача и удаление.</figcaption></figure>
 <figure><img loading="lazy" decoding="async" src="assets/23387bb43ad06c29.webp" width="1075" height="1521" alt="Каталог Арктос, с. 01.1.6: таблица подбора решёток при веерном положении жалюзи."><figcaption class="source-caption">С. 01.1.6 — веерное положение жалюзи, подача.</figcaption></figure>
 <figure><img loading="lazy" decoding="async" src="assets/e2202d5d7f588cb0.webp" width="1075" height="1521" alt="Каталог Арктос, с. 01.19.4: таблицы подбора решёток НС Тип 1."><figcaption class="source-caption">С. 01.19.4 — НС Тип 1, подача и удаление.</figcaption></figure>
@@ -9048,6 +9116,11 @@ var ArktosCalc = (function () {
     V: { a0: [6.0, 5.1], a45: [3.6, 3.1] },
     G: { a0: [6.0, 5.1], a45: [3.6, 3.1] }
   };
+  // Схема В, скорость обратного потока Vобр = k · v0 · √(F0 / Fп).
+  // Компактная струя: k = 0,25 · m — так сходятся пример 4ПСМ на с. 528 (0,29 м/с) и Comfort Air 2020.06;
+  // коэффициент 0,29 из (В.6) пример не воспроизводит. Неполная веерная струя (α1 = 45°): k = 1,32 —
+  // по расчётам Comfort Air 2020.06 (НИЛАА «Арктос»), в «Указаниях» отдельной формулы нет.
+  var KOBR_FAN = 1.32;
   var lg = Math.log10;
   var key = function (A, B) { return A + "x" + B; };
 
@@ -9213,7 +9286,9 @@ var ArktosCalc = (function () {
       R.xIso = xIso;
       R.x = xIso; R.Kn = 1;
       if (regime === "cold") {
-        R.xotr = (compact ? 0.5 : 0.4) * H;
+        // (15): xотр = 0,5H. Формула (16) (0,4H) — для плоских и полных веерных струй; неполную веерную
+        // струю решётки при α1 = 45° Comfort Air 2020.06 считает по (15), так же и здесь.
+        R.xotr = 0.5 * H;
         if (R.xotr < j.a) { R.x = R.xotr + j.h - j.hoz; R.detached = true; }
       }
       if (regime === "warm") R.notes.push("Для подачи нагретого воздуха «Указания» рекомендуют схемы Б и Г.");
@@ -9228,13 +9303,14 @@ var ArktosCalc = (function () {
       R.checks.push({ id: "В.3", text: "a ≥ 0,5·m·√Fп", ok: j.a >= R.aMin });
       R.aStag = 0.7 * mUse * Math.sqrt(Fp);
       if (j.a > R.aStag) R.notes.push("Дальше 0,7·m·√Fп от решётки подвижность воздуха мала (застойная зона).");
-      R.formula = m < 6.7 ? "В.6" : "В.8";
-      R.Vobr = (m < 6.7 ? 0.29 : 0.25) * m * g.V0 * Math.sqrt(g.F0 / Fp);
-      R.Vx = R.Vobr;
+      R.kobr = compact ? 0.25 * m : KOBR_FAN;
+      R.Vobr = R.kobr * g.V0 * Math.sqrt(g.F0 / Fp);
+      R.Vx = R.Vobr; R.governs = "obr";
       if (!R.checks[2].ok) {
         R.xWall = j.a + j.h0 - j.hoz;
         R.VxWall = mUse * g.V0 * sF / R.xWall;
-        R.notes.push("Условие (В.3) не выполнено: струя доходит до противоположной стены, скорость в месте её внедрения в рабочую зону — как для схемы А.");
+        if (R.VxWall > R.Vobr) { R.Vx = R.VxWall; R.governs = "wall"; }
+        R.notes.push("Условие (В.3) не выполнено: струя доходит до противоположной стены и опускается в рабочую зону. Скорость в месте внедрения посчитана как в схеме А, в норму должна укладываться бо́льшая из двух скоростей.");
       }
       if (regime !== "iso") R.notes.push("Скорость обратного потока по (В.6), (В.8) — для изотермической подачи.");
     } else {
@@ -9251,23 +9327,21 @@ var ArktosCalc = (function () {
       else { R.Vx = vx(R.x, R.Kn); R.dtx = dtx(R.x, R.Kn); }
     }
     if (sc !== "V" && R.x <= 0) return { ok: false, reason: "Расчётная длина струи x ≤ 0: проверьте высоты." };
-    R.okV = R.Vx != null && R.Vx <= j.Vn && (R.VxWall == null || R.VxWall <= j.Vn);
+    R.okV = R.Vx != null && R.Vx <= j.Vn;
     R.okT = sc === "V" || R.dtx == null || regime === "iso" ? null : R.dtx <= j.dtn;
     return R;
   }
 
-  return { D: D, SIDES: SIDES, SERIES: SERIES, RR: RR, MN: MN, RHO: RHO, tableFor: tableFor, f0: f0, sizesFor: sizesFor, calc: calc, jet: jet, fit: fit, mCatalogue: mCatalogue, zetaRow: zetaRow };
+  return { D: D, SIDES: SIDES, SERIES: SERIES, RR: RR, MN: MN, KOBR_FAN: KOBR_FAN, RHO: RHO, tableFor: tableFor, f0: f0, sizesFor: sizesFor, calc: calc, jet: jet, fit: fit, mCatalogue: mCatalogue, zetaRow: zetaRow };
 })();
 </script>
 <script>
 (function () {
-  // arktos-app.js — раздел «Арктос»: подбор решётки по каталогу, проверка струи, решётки объекта.
+  // arktos-app.js — раздел «Арктос»: подбор решётки по каталогу и проверка струи по схемам А, В, Г.
   var AC = window.ArktosCalc;
   var $ = (id) => document.getElementById(id);
   var form = $("ark-params"), jform = $("ark-jet");
   if (!AC || !form) return;
-  // Объект 1: [система, серия, режим, A, B, L₀ на 1 шт., шт.]
-  var OBJECT = [["П1","amr","supply",400,150,150,1],["П1","amr","supply",800,300,1000,4],["П1","amr","supply",800,350,1500,12],["П2","amr","supply",150,150,100,1],["П2","amr","supply",800,300,820,8],["П2","amr","supply",800,300,1020,10],["П3","amr","supply",150,150,50,2],["П3","amr","supply",150,150,60,4],["П3","amr","supply",250,150,190,1],["П3","amr","supply",250,150,200,1],["П3","amr","supply",400,150,280,1],["П3","amr","supply",400,150,320,2],["П3","amr","supply",400,150,330,3],["П3","amr","supply",400,150,340,6],["П3","amr","supply",400,150,350,1],["П3","amr","supply",400,150,370,1],["П3","amr","supply",400,150,490,1],["П4","amr","supply",150,150,70,1],["П4","amr","supply",250,150,195,4],["П4","amr","supply",350,150,260,2],["П4","amr","supply",350,150,265,10],["П5","amr","supply",250,150,150,1],["П5","amr","supply",250,150,240,1],["П5","amr","supply",400,150,300,2],["В1","amr","extract",400,150,150,1],["В1","amr","extract",800,300,650,2],["В1","amr","extract",800,300,700,1],["В1","amr","extract",800,300,1000,2],["В1","amr","extract",800,450,1750,8],["В1","amr","extract",800,450,2000,2],["В2","amr","extract",150,150,50,1],["В2","amr","extract",800,300,830,16],["В2","amr","extract",800,300,1330,2],["В2","amr","extract",800,300,1340,1],["В3","amr","extract",150,150,50,12],["В3","amr","extract",150,150,100,2],["В3","amr","extract",150,150,130,2],["В3","amr","extract",200,150,155,8],["В3","amr","extract",200,150,160,5],["В3","amr","extract",200,150,165,2],["В3","amr","extract",200,150,170,3],["В3","amr","extract",250,150,140,1],["В3","amr","extract",300,150,250,1],["В4","amr","extract",150,150,90,1],["В4","amr","extract",150,150,110,1],["В5","amr","extract",250,150,160,1],["В5","amr","extract",500,150,400,1],["В7","ns1","extract",200,200,75,4],["В7","ns1","extract",200,200,90,2],["В7","ns1","extract",200,200,140,1],["В7","ns1","extract",200,200,155,2],["В7","ns1","extract",200,200,210,1],["В13","amr","extract",200,100,100,2]];
   var nf = (d) => new Intl.NumberFormat("ru-RU", { maximumFractionDigits: d, minimumFractionDigits: d });
   var f0 = nf(0), f1 = nf(1), f2 = nf(2), f3 = nf(3);
   var fr = (v, d) => new Intl.NumberFormat("ru-RU", { maximumFractionDigits: d }).format(v);
@@ -9387,53 +9461,204 @@ var ArktosCalc = (function () {
 
   // ---- Проверка струи ----
   var SCHEME_HINT = {
-    A: "Решётка у потолка на стене, струя настилается на потолок и опускается у противоположной стены. x = a + h − hо.з. (А.1), у охлаждённой струи — с учётом отрыва (А.2). Kс = 0,8, Kв = 1, Kн = 1.",
-    V: "Горизонтальные стеснённые струи выше рабочей зоны, рабочая зона омывается обратным потоком. Fп = b · h / N — поперечное сечение на одну струю. Скорость обратного потока — (В.6) при m < 6,7, (В.8) при m ≥ 6,7.",
-    G: "Подача сверху вниз. x = h₀ − hо.з. (Г.1); Kн — по (Г.2) для компактной и (Г.3) для неполной веерной струи. Kс = 0,9."
+    A: "Решётка под потолком на торцевой стене. Струя настилается на потолок и опускается в рабочую зону у противоположной стены: x = a + h − hо.з. (А.1). Охлаждённая струя может оторваться от потолка раньше — тогда x = xотр + h − hо.з. (А.2).",
+    V: "Струя идёт горизонтально выше рабочей зоны, а рабочую зону омывает обратный поток. Проверяется скорость обратного потока, а если струя добивает до противоположной стены (не выполнено (В.3)) — и скорость в месте, где она опускается в рабочую зону.",
+    G: "Струя идёт сверху вниз: x = h₀ − hо.з. (Г.1). Холодная струя ускоряется, нагретая тормозится и может не дойти до рабочей зоны."
   };
+  var SNAME = { A: "А", V: "В", G: "Г" };
+  var NS = "http://www.w3.org/2000/svg";
   var lastScheme = null;
   function getJet() {
-    const f = new FormData(jform), n = (k) => Number(f.get(k));
-    return { scheme: f.get("scheme"), a: n("a"), b: n("b"), h: n("h"), h0: n("h0"), hoz: n("hoz"), N: Math.max(1, Math.round(n("N"))), tz: n("tz"), t0: f.get("scheme") === "V" ? n("tz") : n("t0"), Vn: n("Vn"), dtn: n("dtn"), Kc: n("Kc"), Kv: n("Kv") };
+    const f = new FormData(jform), n = (k) => Number(f.get(k)), iso = f.get("iso") === "on", sc = f.get("scheme");
+    return { scheme: sc, iso, a: n("a"), b: n("b"), h: n("h"), h0: n("h0"), hoz: n("hoz"), N: Math.max(1, Math.round(n("N"))), tz: n("tz"), t0: sc === "V" || iso ? n("tz") : n("t0"), Vn: n("Vn"), dtn: n("dtn"), Kc: n("Kc"), Kv: n("Kv") };
   }
-  function syncJet(scheme) {
-    jform.querySelectorAll("[data-s]").forEach((el) => { el.hidden = !el.dataset.s.split(" ").includes(scheme); });
-    $("ark-scheme-hint").textContent = SCHEME_HINT[scheme];
-    if (lastScheme && lastScheme !== scheme) {
+  function syncJet(j) {
+    jform.querySelectorAll("[data-s]").forEach((el) => { el.hidden = !el.dataset.s.split(" ").includes(j.scheme); });
+    $("ark-temps").hidden = j.iso;
+    $("ark-dtn-f").hidden = j.scheme === "V" || j.iso;
+    $("ark-scheme-hint").textContent = SCHEME_HINT[j.scheme];
+    if (lastScheme && lastScheme !== j.scheme) {
       const kc = jform.elements.namedItem("Kc");
-      if (scheme === "A" && kc.value === "0.9") kc.value = "0.8";
-      if (scheme === "G" && kc.value === "0.8") kc.value = "0.9";
+      if (j.scheme === "A" && kc.value === "0.9") kc.value = "0.8";
+      if (j.scheme === "G" && kc.value === "0.8") kc.value = "0.9";
     }
-    lastScheme = scheme;
+    lastScheme = j.scheme;
   }
-  function badJet(msg) {
+
+  // Рисунок схемы: помещение в разрезе, решётка, струя, точка проверки и размеры с текущими значениями.
+  function el(name, attrs, text) {
+    const e = document.createElementNS(NS, name);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function dimH(svg, x1, x2, y, label) {
+    svg.append(el("line", { x1, y1: y, x2, y2: y, class: "ark-dim", "marker-start": "url(#ark-tick)", "marker-end": "url(#ark-tick)" }),
+      el("text", { x: (x1 + x2) / 2, y: y - 7, class: "ark-dim-t", "text-anchor": "middle" }, label));
+  }
+  function dimV(svg, x, y1, y2, label, side) {
+    const tx = side === "l" ? x - 8 : x + 8;
+    svg.append(el("line", { x1: x, y1, x2: x, y2, class: "ark-dim", "marker-start": "url(#ark-tick)", "marker-end": "url(#ark-tick)" }),
+      el("text", { x: tx, y: (y1 + y2) / 2 + 4, class: "ark-dim-t", "text-anchor": side === "l" ? "end" : "start" }, label));
+  }
+  function swirl(svg, x, y, dir) {
+    const d = dir > 0 ? `M${x - 14},${y + 6} q14,-14 28,0` : `M${x + 14},${y + 6} q-14,-14 -28,0`;
+    svg.append(el("path", { d, class: "ark-ret", "marker-end": "url(#ark-arr-s)" }));
+  }
+  function drawScheme(R, j, g) {
+    const svg = $("ark-svg");
+    [...svg.childNodes].forEach((n) => { if (n.nodeName !== "title") n.remove(); });
+    const defs = el("defs", {});
+    defs.innerHTML = '<linearGradient id="ark-jg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1765c1" stop-opacity=".55"/><stop offset="1" stop-color="#1765c1" stop-opacity=".12"/></linearGradient>' +
+      '<linearGradient id="ark-jgv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1765c1" stop-opacity=".55"/><stop offset="1" stop-color="#1765c1" stop-opacity=".12"/></linearGradient>' +
+      '<pattern id="ark-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#c9d6e6" stroke-width="1"/></pattern>' +
+      '<marker id="ark-tick" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M5,0 L5,10" stroke="#7d8da1" stroke-width="1.4"/></marker>' +
+      '<marker id="ark-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1765c1"/></marker>' +
+      '<marker id="ark-arr-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#7fa6d6"/></marker>';
+    svg.append(defs);
+    const X0 = 118, X1 = 500, Y0 = 50, Y1 = 270, W = X1 - X0, Hh = Y1 - Y0;
+    const ok = (v) => Number.isFinite(v) && v > 0;
+    const H = ok(j.h) ? j.h : 4, yOf = (z) => Y1 - Math.max(0, Math.min(1, z / H)) * Hh;
+    const yz = yOf(ok(j.hoz) ? j.hoz : 2);
+    const state = R && R.ok ? (R.stall ? "bad" : R.okV && R.okT !== false ? "ok" : "bad") : "none";
+    // рабочая зона и стены
+    svg.append(el("rect", { x: X0, y: yz, width: W, height: Y1 - yz, class: "ark-oz" }),
+      el("line", { x1: X0, y1: yz, x2: X1, y2: yz, class: "ark-oz-line" }),
+      el("text", { x: X1 - 8, y: Y1 - 10, class: "ark-lab-s", "text-anchor": "end" }, j.scheme === "A" ? "рабочая зона" : `рабочая зона, hо.з. = ${fr(ok(j.hoz) ? j.hoz : 2, 2)} м`),
+      el("rect", { x: X0 - 8, y: Y0 - 8, width: W + 16, height: 8, fill: "url(#ark-hatch)" }),
+      el("rect", { x: X0 - 8, y: Y1, width: W + 16, height: 8, fill: "url(#ark-hatch)" }),
+      el("rect", { x: X0 - 8, y: Y0, width: 8, height: Hh, fill: "url(#ark-hatch)" }),
+      el("rect", { x: X1, y: Y0, width: 8, height: Hh, fill: "url(#ark-hatch)" }),
+      el("rect", { x: X0, y: Y0, width: W, height: Hh, class: "ark-room" }));
+    const fmt = (v) => fr(v, 2);
+    let px = null, py = yz, jetPath = "", core = "", vertical = false, label = "";
+    if (j.scheme === "A") {
+      const gx = X0 + 2, gy = Y0 + 4;
+      svg.append(el("rect", { x: X0 - 2, y: Y0 + 2, width: 9, height: 22, rx: 1.5, class: "ark-grille" }));
+      const a = ok(j.a) ? j.a : 9;
+      let xd = X1 - 18;
+      if (R && R.ok && R.detached) xd = X0 + Math.max(0.12, Math.min(0.9, R.xotr / a)) * W;
+      const attached = !(R && R.detached);
+      if (attached) {
+        jetPath = `M${gx + 6},${gy + 2} L${X1 - 40},${gy + 2} Q${X1 - 4},${gy + 4} ${X1 - 6},${gy + 46} L${X1 - 8},${yz}`;
+        px = X1 - 14;
+      } else {
+        const ex = Math.min(X1 - 14, xd + 0.35 * (yz - gy));
+        jetPath = `M${gx + 6},${gy + 2} L${xd},${gy + 2} Q${ex},${gy + 6} ${ex},${yz}`;
+        px = ex;
+        svg.append(el("line", { x1: xd, y1: Y0 + 2, x2: xd, y2: Y0 + 30, class: "ark-mark" }),
+          el("text", { x: xd - 8, y: Y0 + 26, class: "ark-lab-s", "text-anchor": "end" }, `отрыв: xотр = ${fr(R.xotr, 1)} м`));
+      }
+      core = jetPath;
+      dimH(svg, X0, X1, Y0 - 20, `a = ${fmt(a)} м`);
+      dimV(svg, X1 + 26, Y0, Y1, `h = ${fmt(H)} м`, "r");
+      dimV(svg, X0 - 26, yz, Y1, `hо.з. = ${fmt(j.hoz)} м`, "l");
+      svg.append(el("text", { x: X0 + 14, y: Y0 + 40, class: "ark-lab" }, "L₀, t₀"));
+      swirl(svg, X0 + W * 0.45, Y0 + Hh * 0.55, -1); swirl(svg, X0 + W * 0.2, Y0 + Hh * 0.62, -1); swirl(svg, X0 + W * 0.7, Y0 + Hh * 0.45, 1);
+      label = "Vx, Δtx";
+    } else if (j.scheme === "V") {
+      const y0 = yOf(ok(j.h0) ? j.h0 : 3), a = ok(j.a) ? j.a : 9;
+      svg.append(el("rect", { x: X0 - 2, y: y0 - 11, width: 9, height: 22, rx: 1.5, class: "ark-grille" }));
+      const reach = R && R.ok ? Math.min(1, 0.7 * R.mUse * Math.sqrt(R.Fp) / a) : 0.8;
+      const wall = R && R.ok && R.VxWall != null;
+      const xe = wall ? X1 - 8 : X0 + Math.max(0.25, reach) * W;
+      const spread = Math.min(46, (xe - X0) * 0.12);
+      jetPath = wall
+        ? `M${X0 + 8},${y0} C${X0 + W * 0.45},${y0 - spread * 0.2} ${X1 - 30},${y0} ${X1 - 10},${y0 + 20} L${X1 - 10},${yz}`
+        : `M${X0 + 8},${y0} L${xe},${y0}`;
+      core = jetPath;
+      if (!wall) svg.append(el("path", { d: `M${X0 + 8},${y0 - 4} L${xe},${y0 - spread} L${xe},${y0 + spread} L${X0 + 8},${y0 + 4} z`, fill: "url(#ark-jg)" }));
+      const yr = (yz + Y1) / 2 + 4;
+      for (let i = 0; i < 3; i += 1) { const x = X1 - 40 - i * W * 0.28; svg.append(el("path", { d: `M${x},${yr} L${x - W * 0.18},${yr}`, class: "ark-ret", "marker-end": "url(#ark-arr-s)" })); }
+      svg.append(el("path", { d: `M${X1 - 22},${y0 + 30} Q${X1 - 18},${yz - 8} ${X1 - 40},${yr}`, class: "ark-ret" }));
+      px = wall && R.governs === "wall" ? X1 - 16 : X0 + W * 0.5; py = wall && R.governs === "wall" ? yz : yr;
+      dimH(svg, X0, X1, Y0 - 20, `a = ${fmt(a)} м · b = ${fmt(j.b)} м`);
+      dimV(svg, X1 + 26, Y0, Y1, `h = ${fmt(H)} м`, "r");
+      dimV(svg, X0 - 26, y0, Y1, `h₀ = ${fmt(j.h0)} м`, "l");
+      svg.append(el("text", { x: X0 + 14, y: y0 - 16, class: "ark-lab" }, "L₀"));
+      label = wall && R.governs === "wall" ? "Vx у стены" : "Vобр";
+    } else {
+      const cx = (X0 + X1) / 2, y0 = yOf(ok(j.h0) ? j.h0 : H);
+      if (y0 > Y0 + 1) svg.append(el("line", { x1: cx, y1: Y0, x2: cx, y2: y0, class: "ark-duct" }));
+      svg.append(el("rect", { x: cx - 14, y: y0 - 3, width: 28, height: 8, rx: 1.5, class: "ark-grille" }));
+      let ye = yz;
+      if (R && R.ok && R.stall) ye = y0 + Math.max(0.15, Math.min(0.95, R.xv / (j.h0 - j.hoz))) * (yz - y0);
+      const sp = Math.min(70, (ye - y0) * 0.38);
+      svg.append(el("path", { d: `M${cx - 10},${y0 + 5} L${cx - sp},${ye} L${cx + sp},${ye} L${cx + 10},${y0 + 5} z`, fill: "url(#ark-jgv)" }));
+      jetPath = `M${cx},${y0 + 6} L${cx},${ye}`; core = jetPath; vertical = true;
+      if (R && R.ok && R.stall) svg.append(el("line", { x1: cx - 18, y1: ye + 6, x2: cx + 18, y2: ye + 6, class: "ark-mark" }), el("text", { x: cx, y: ye + 22, class: "ark-pt-t ark-pt-t-bad", "text-anchor": "middle" }, `струя останавливается: xв = ${fr(R.xv, 1)} м`));
+      swirl(svg, X0 + W * 0.18, (Y0 + yz) / 2, 1); swirl(svg, X1 - W * 0.18, (Y0 + yz) / 2, -1);
+      px = cx; py = yz;
+      dimV(svg, X1 + 26, Y0, Y1, `h = ${fmt(H)} м`, "r");
+      dimV(svg, X0 - 26, y0, Y1, `h₀ = ${fmt(j.h0)} м`, "l");
+      svg.append(el("text", { x: cx + 20, y: y0 + 22, class: "ark-lab" }, "L₀, t₀"));
+      label = R && R.ok && R.stall ? "" : "Vx, Δtx";
+    }
+    if (j.scheme !== "G") {
+      if (j.scheme === "A") svg.append(el("path", { d: jetPath, class: "ark-jet-band" }));
+      svg.append(el("path", { d: core, class: "ark-jet-core", "marker-end": "url(#ark-arr)" }));
+    } else svg.append(el("path", { d: core, class: "ark-jet-core", "marker-end": "url(#ark-arr)" }));
+    if (label && px != null) {
+      svg.append(el("circle", { cx: px, cy: py, r: 6, class: `ark-pt ark-pt-${state}` }));
+      const v = R && R.ok && R.Vx != null ? `${label}: ${f2.format(R.Vx)} м/с${R.scheme !== "V" && R.regime !== "iso" && R.dtx != null ? `, ${R.regime === "cold" ? "−" : "+"}${fr(R.dtx, 1)} °C` : ""}` : label;
+      const right = px > (X0 + X1) / 2;
+      svg.append(el("text", { x: right ? px - 12 : px + 12, y: py - 12, class: `ark-pt-t ark-pt-t-${state}`, "text-anchor": right ? "end" : "start" }, v));
+    }
+    svg.querySelector("title").textContent = `Схема ${SNAME[j.scheme]}: ${SCHEME_HINT[j.scheme]}`;
+    return vertical;
+  }
+
+  function tile(id, html, cap, state) {
+    $(id.replace("ark-t-", "ark-j-")).innerHTML = html;
+    $(id).className = "ark-tile" + (state ? " " + state : "");
+    $(id.replace("ark-t-", "ark-j-") + "-cap").textContent = cap || "";
+  }
+  function badJet(msg, j) {
     $("ark-jet-msg").hidden = false; $("ark-jet-msg").textContent = msg;
     $("ark-jet-metrics").hidden = true; $("ark-jet-calc").replaceChildren(); notes($("ark-jet-notes"), []);
-    $("ark-jet-status").textContent = "—";
+    $("ark-jet-status").textContent = "—"; $("ark-jet-status").className = "badge";
+    drawScheme(null, j, current);
   }
   function renderJet() {
     const j = getJet();
-    syncJet(j.scheme);
+    syncJet(j);
     const R = AC.jet(current, j);
-    if (!R.ok) return badJet(R.reason);
+    if (!R.ok) return badJet(R.reason, j);
     const bad = ["a", "b", "h", "h0", "hoz", "Vn", "dtn", "Kc", "Kv"].filter((k) => !(j[k] > 0) && !jform.querySelector(`[name="${k}"]`).closest("label").hidden);
-    if (bad.length || !Number.isFinite(j.tz) || !Number.isFinite(j.t0)) return badJet("Заполните исходные данные: все размеры и нормы больше нуля.");
+    if (bad.length || !Number.isFinite(j.tz) || !Number.isFinite(j.t0)) return badJet("Заполните исходные данные: размеры, нормы и коэффициенты больше нуля.", j);
+    if ((j.scheme === "V" || j.scheme === "G") && j.h0 > j.h) return badJet("Решётка выше потолка: h₀ должна быть не больше h.", j);
+    if (j.hoz >= j.h) return badJet("Рабочая зона выше потолка: hо.з. должна быть меньше h.", j);
     $("ark-jet-msg").hidden = true; $("ark-jet-metrics").hidden = false;
     const g = current, reg = { iso: "изотермическая", cold: "охлаждённая", warm: "нагретая" }[R.regime];
-    const okAll = R.okV && R.okT !== false && R.checks.every((c) => c.ok);
-    $("ark-jet-status").textContent = R.stall ? "Струя не доходит" : okAll ? "В норме" : "Не проходит";
-    $("ark-j-v-lab").textContent = R.scheme === "V" ? "Скорость обратного потока Vобр" : "Скорость на входе в р. з. Vx";
-    metric("ark-j-v", R.Vx == null ? "—" : `${f2.format(R.Vx)} <span class="unit">м/с</span>`);
-    $("ark-j-v-cap").textContent = R.Vx == null ? "" : `${R.okV ? "≤" : ">"} Vн = ${fr(j.Vn, 2)} м/с`;
-    metric("ark-j-t", R.scheme === "V" || R.dtx == null || R.regime === "iso" ? "—" : `${f2.format(R.dtx)} <span class="unit">°C</span>`);
-    $("ark-j-t-cap").textContent = R.scheme === "V" ? "В схеме В не считается" : R.regime === "iso" ? "Изотермическая подача" : R.dtx == null ? "" : `${R.okT ? "≤" : ">"} Δtн = ${fr(j.dtn, 1)} °C`;
-    $("ark-j-x-lab").textContent = R.scheme === "V" ? "Мин. длина модуля 0,5·m·√Fп" : "Расчётная длина струи x";
-    metric("ark-j-x", `${f1.format(R.scheme === "V" ? R.aMin : R.x)} <span class="unit">м</span>`);
-    $("ark-j-x-cap").textContent = R.scheme === "V" ? `a = ${fr(j.a, 1)} м — ${R.checks[2].ok ? "условие выполнено" : "условие не выполнено"}` : R.detached ? "Струя отрывается от потолка" : "";
-    const sF = Math.sqrt(g.F0), rows = [["Струя", `${reg}, ${g.alpha === 45 ? "неполная веерная" : "компактная"}; m = ${fr(R.m, 1)}, n = ${fr(R.n, 1)}`, "Таблица схемы " + { A: "А", V: "В", G: "Г" }[R.scheme] + " «Указаний»"]];
+    const okAll = !R.stall && R.okV && R.okT !== false && R.checks.every((c) => c.ok);
+    const st = $("ark-jet-status");
+    st.textContent = R.stall ? "Струя не доходит" : okAll ? "В норме" : "Не проходит";
+    st.className = "badge " + (okAll ? "ark-badge-ok" : "ark-badge-bad");
+    const S = AC.SERIES[g.series];
+    tile("ark-t-dp", `${f1.format(g.dp)} <span class="unit">Па</span>`, `${g.label} ${g.A} × ${g.B}, ${fr(g.q, 0)} м³/ч${S.rr ? `, РР ${getInput().rr} %` : ""}`);
+    $("ark-j-v-lab").textContent = R.scheme === "V" ? (R.governs === "wall" ? "Vx прямой струи у стены" : "Vобр, обратный поток") : "Vx на входе в р. з.";
+    tile("ark-t-v", R.Vx == null ? "—" : `${f2.format(R.Vx)} <span class="unit">м/с</span>`, R.Vx == null ? "Струя не доходит до рабочей зоны" : `${R.okV ? "≤" : ">"} Vн = ${fr(j.Vn, 2)} м/с`, R.Vx == null ? "bad" : R.okV ? "ok" : "bad");
+    const showT = R.scheme !== "V" && R.regime !== "iso" && R.dtx != null;
+    tile("ark-t-t", showT ? `${R.regime === "cold" ? "−" : "+"}${fr(R.dtx, 1)} <span class="unit">°C</span>` : "—", R.scheme === "V" ? "В схеме В не считается" : R.regime === "iso" ? "Изотермическая подача" : R.dtx == null ? "" : `${R.okT ? "≤" : ">"} Δtн = ${fr(j.dtn, 1)} °C`, showT ? (R.okT ? "ok" : "bad") : "");
+    if (R.scheme === "V") {
+      $("ark-j-x-lab").textContent = "Мин. длина модуля, (В.3)";
+      tile("ark-t-x", `${f1.format(R.aMin)} <span class="unit">м</span>`, `a = ${fr(j.a, 1)} м — ${R.checks[2].ok ? "струя не добивает до стены" : "струя добивает до стены"}`, R.checks[2].ok ? "ok" : "warn");
+    } else if (R.scheme === "A" && R.xotr != null) {
+      $("ark-j-x-lab").textContent = "Отрыв от потолка xотр";
+      tile("ark-t-x", `${f1.format(R.xotr)} <span class="unit">м</span>`, R.detached ? `< a = ${fr(j.a, 1)} м — струя отрывается` : `≥ a = ${fr(j.a, 1)} м — не отрывается`, R.detached ? "warn" : "ok");
+    } else if (R.scheme === "G" && R.xv != null) {
+      $("ark-j-x-lab").textContent = "Вершина нагретой струи xв";
+      tile("ark-t-x", `${f1.format(R.xv)} <span class="unit">м</span>`, `${R.stall ? "≤" : ">"} x = ${fr(R.x, 1)} м — ${R.stall ? "не доходит" : "доходит"} до рабочей зоны`, R.stall ? "bad" : "ok");
+    } else {
+      $("ark-j-x-lab").textContent = "Длина струи x";
+      tile("ark-t-x", `${f1.format(R.x)} <span class="unit">м</span>`, R.scheme === "A" ? "До входа в рабочую зону, (А.1)" : "От решётки до рабочей зоны, (Г.1)");
+    }
+    drawScheme(R, j, g);
+
+    const rows = [["Струя", `${reg}, ${g.alpha === 45 ? "неполная веерная" : "компактная"}; m = ${fr(R.m, 1)}, n = ${fr(R.n, 1)}`, `Таблица схемы ${SNAME[R.scheme]} «Указаний»`]];
     if (R.regime !== "iso") rows.push(["Геометрическая характеристика H", `√${f2.format(R.T)} · ${fr(R.m, 1)} · ${f2.format(g.V0)} · ⁴√${f3.format(g.F0)} / √(${fr(R.n, 1)} · ${fr(Math.abs(R.dt0), 1)} · 9,81) = ${f1.format(R.H)} м`, "Формула (7)"]);
     if (R.scheme === "A") {
-      if (R.xotr != null) rows.push(["Отрыв от потолка", `xотр = ${g.alpha === 45 ? "0,4" : "0,5"} · ${f1.format(R.H)} = ${f1.format(R.xotr)} м ${R.detached ? "<" : "≥"} a = ${fr(j.a, 1)} м`, g.alpha === 45 ? "Формула (16)" : "Формула (15)"]);
+      if (R.xotr != null) rows.push(["Отрыв от потолка", `xотр = 0,5 · ${f1.format(R.H)} = ${f1.format(R.xotr)} м ${R.detached ? "<" : "≥"} a = ${fr(j.a, 1)} м`, "Формула (15)"]);
       rows.push(["Длина струи x", R.detached ? `${f1.format(R.xotr)} + ${fr(j.h, 2)} − ${fr(j.hoz, 2)} = ${f1.format(R.x)} м` : `${fr(j.a, 1)} + ${fr(j.h, 2)} − ${fr(j.hoz, 2)} = ${f1.format(R.x)} м`, R.detached ? "Формула (А.2)" : "Формула (А.1)"]);
     }
     if (R.scheme === "G") {
@@ -9450,50 +9675,13 @@ var ArktosCalc = (function () {
     }
     if (R.scheme === "V") {
       rows.push(["Fп на одну струю", `${fr(j.b, 1)} · ${fr(j.h, 2)} / ${j.N} = ${f2.format(R.Fp)} м²`]);
-      if (R.mNast) rows.push(["m настилающейся", `h₀ ≥ 0,75·h: 1,4 · ${fr(R.m, 1)} = ${fr(R.mUse, 2)}`, "Для условия (В.3) и прямой струи"]);
+      if (R.mNast) rows.push(["m настилающейся", `h₀ ≥ 0,75·h: 1,4 · ${fr(R.m, 1)} = ${fr(R.mUse, 2)}`, "Для условия (В.3) и прямой струи у стены"]);
       R.checks.forEach((c) => rows.push([`Условие (${c.id})`, `${c.text} — ${c.ok ? "выполнено" : "не выполнено"}`]));
-      rows.push(["Vобр", `${R.formula === "В.6" ? "0,29" : "0,25"} · ${fr(R.m, 1)} · ${f2.format(g.V0)} · √(${f3.format(g.F0)} / ${f2.format(R.Fp)}) = ${f2.format(R.Vobr)} м/с`, `Формула (${R.formula})`]);
+      rows.push(["Vобр", `${g.alpha === 45 ? fr(R.kobr, 2) : `0,25 · ${fr(R.m, 1)}`} · ${f2.format(g.V0)} · √(${f3.format(g.F0)} / ${f2.format(R.Fp)}) = ${f2.format(R.Vobr)} м/с`, g.alpha === 45 ? "Коэффициент 1,32 — по Comfort Air 2020.06" : "Как в примере 4ПСМ и Comfort Air, (В.8)"]);
       if (R.VxWall != null) rows.push(["Прямая струя у стены", `${fr(R.mUse, 2)} · ${f2.format(g.V0)} · √${f3.format(g.F0)} / (${fr(j.a, 1)} + ${fr(j.h0, 2)} − ${fr(j.hoz, 2)}) = ${f2.format(R.VxWall)} м/с`, "Как в схеме А, Kс = Kв = 1"]);
     }
     dl($("ark-jet-calc"), rows);
     notes($("ark-jet-notes"), R.notes);
-  }
-
-  // ---- Объект 1 ----
-  function renderObject() {
-    let maxLw = null, maxDp = null, n = 0;
-    $("ark-obj-body").replaceChildren(...OBJECT.map((o) => {
-      const [sys, series, mode, A, B, L, cnt] = o;
-      const g = AC.calc({ series, mode, A, B, flow: L, count: 1, alpha: 0, rr: 100 });
-      const tr = document.createElement("tr");
-      tr.tabIndex = 0; tr.className = "ark-row";
-      const cells = [sys, `${AC.SERIES[series].label} ${mode === "supply" ? "приточная" : "вытяжная"}`, `${A} × ${B}`, fr(L, 0), cnt, f2.format(g.V0), f1.format(g.dp), lwText(g), g.throws ? fr(g.throws[0.2], 1) : "—"];
-      cells.forEach((c) => { const td = document.createElement("td"); td.textContent = c; tr.append(td); });
-      n += cnt;
-      if (maxLw == null || g.LwA > maxLw.v) maxLw = { v: g.LwA, o };
-      if (maxDp == null || g.dp > maxDp.v) maxDp = { v: g.dp, o };
-      const open = () => load(o);
-      tr.addEventListener("click", open);
-      tr.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
-      return tr;
-    }));
-    $("ark-obj-badge").textContent = `${OBJECT.length} групп · ${n} шт.`;
-    $("ark-obj-sum").textContent = `Наибольший шум — ${f1.format(maxLw.v)} дБ(А): ${maxLw.o[0]}, ${maxLw.o[3]} × ${maxLw.o[4]}, ${maxLw.o[5]} м³/ч. Наибольшие потери — ${f1.format(maxDp.v)} Па: ${maxDp.o[0]}, ${maxDp.o[3]} × ${maxDp.o[4]}, ${maxDp.o[5]} м³/ч.`;
-  }
-  function load(o) {
-    const [, series, mode, A, B, L] = o;
-    form.elements.namedItem("series").value = series;
-    form.querySelector(`input[name="mode"][value="${mode}"]`).checked = true;
-    syncForm();
-    if (AC.SERIES[series].louvre) { form.elements.namedItem("A").value = String(A); form.elements.namedItem("B").value = String(B); }
-    else form.elements.namedItem("size").value = `${A}x${B}`;
-    form.elements.namedItem("flow").value = String(L);
-    form.elements.namedItem("count").value = "1";
-    form.elements.namedItem("alpha").value = "0";
-    form.elements.namedItem("rr").value = "100";
-    form.elements.namedItem("surface").checked = false;
-    render();
-    $("ark-in-title").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   fillAB();
@@ -9506,7 +9694,6 @@ var ArktosCalc = (function () {
   jform.addEventListener("change", renderJet);
   jform.addEventListener("submit", (e) => e.preventDefault());
   render();
-  renderObject();
 })();
 </script>
 </body>
